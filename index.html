@@ -3186,13 +3186,11 @@ function formationBuffSummaryHTML(i){
  const novaDestroySpeed=Math.round(haifuAllyFactor*100)/100,novaRapidSpeed=Math.round(1.3*haifuAllyFactor*100)/100;
  const totalFactor=aura*haifuAllyFactor*haifuSelfFactor*miraiKAllyFactor*hasturFactor;
  const mobilityFactor=aura*haifuAllyFactor*miraiKAllyFactor*hasturFactor;
- const psychokinesisNonUrCount=c.name==='サイコキネシス木下'&&haifuCtx?haifuCtx.nonUrCount:0;
- const psychokinesisAtkFactor=c.name==='サイコキネシス木下'?1+Math.min(.5,psychokinesisNonUrCount*.1):1;
  const values={
   hp:Math.round(Number(statAt(i,'hp')||0)*totalFactor),
-  atk:isNova?novaDestroyAtk:Math.round(Number(statAt(i,'atk')||0)*totalFactor*psychokinesisAtkFactor),
+  atk:isNova?novaDestroyAtk:Math.round(Number(statAt(i,'atk')||0)*totalFactor),
   range:Math.round(Number(statAt(i,'range')||0)*aura*miraiKAllyFactor),
-  spd:Math.round(Number(statAt(i,'spd')||0)*(c.noFormationSpeedBuff? aura*miraiKAllyFactor*hasturFactor:mobilityFactor)*100)/100,
+  spd:Math.round(Number(statAt(i,'spd')||0)*mobilityFactor*100)/100,
   interval:isNova?novaDestroyInterval:Math.round((Number(statAt(i,'interval')||0)/totalFactor)*100)/100,
   recharge:Math.round((Number(statAt(i,'recharge')||c.recharge||0)/(aura*haifuSelfFactor*miraiKAllyFactor))*100)/100
  };
@@ -3200,7 +3198,6 @@ function formationBuffSummaryHTML(i){
  const pct=(value,original,inverse=false)=>{if(!(original>0))return '';const n=(value/original-1)*100;return (n>=0?'+':'')+Math.round(n)+'%';};
  const rankFactor=rankMode?Number(rankPowerMultiplier()||1)*Number(seasonWeakMultiplier(i)||1):1;
  const tags=[];
- if(c.name==='サイコキネシス木下'){tags.push('UR以外の味方 '+psychokinesisNonUrCount+'体：攻撃力 +'+Math.round((psychokinesisAtkFactor-1)*100)+'%（1体につき+10%、最大+50%）');tags.push('パワーシール・移動速度上昇無効');tags.push('出撃時：攻撃・妨害を1回無効／ヒットバックごとに再装填');tags.push('1回の被ダメージ上限：最大HPの10%');}
  if(tree.hp)tags.push('スキルHP +'+(tree.hp*5)+'%');
  if(tree.atk)tags.push('スキル攻撃 +'+(tree.atk*5)+'%');
  if(tree.range)tags.push('スキル射程 +'+(tree.range*4)+'%');
@@ -3221,8 +3218,8 @@ function formationBuffSummaryHTML(i){
  }
  if(haifuCtx){
   if(isNova)tags.push('覇風：HP・移動速度 +'+Math.round((haifuAllyFactor-1)*100)+'%（攻撃力・攻撃間隔は対象外）');
-  else tags.push(c.noFormationSpeedBuff?'覇風：HP・攻撃力・攻撃間隔 +'+Math.round((haifuAllyFactor-1)*100)+'%（移動速度・射程・再生産時間は対象外）':'覇風：全味方HP・攻撃力・移動速度・攻撃間隔 +'+Math.round((haifuAllyFactor-1)*100)+'%（射程・再生産時間を除く）');
-  if(c.name==='サイコキネシス木下')tags.push('覇風：パワーシールド付与対象外');else tags.push('覇風：パワーシールド '+Math.round(haifuEffectiveAttack(haifuCtx)*.8).toLocaleString());
+  else tags.push('覇風：全味方HP・攻撃力・移動速度・攻撃間隔 +'+Math.round((haifuAllyFactor-1)*100)+'%（射程・再生産時間を除く）');
+  tags.push('覇風：パワーシールド '+Math.round(haifuEffectiveAttack(haifuCtx)*.8).toLocaleString());
   if(c.name==='覇風')tags.push('覇風自身：非UR '+haifuCtx.nonUrCount+'体でHP・攻撃力・攻撃間隔・再生産時間 +'+Math.round((haifuSelfFactor-1)*100)+'%（射程・移動速度は対象外）');
  }
  if(isNova){
@@ -3249,15 +3246,12 @@ function renderFormationBuffSummary(){
  const haifuCtx=haifuFormationContext();
  const hasturCtx=hasturFormationContext();
  const hasturSummary=hasturCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #b69b39;background:#fff9e8"><h3>🟡 最高神:ハスターの編成バフ</h3><div><b>全味方：</b>最高神 '+hasturCtx.highestCount+'体 → 全ステータス +'+Math.round((hasturCtx.allyFactor-1)*100)+'%（1体につき+75%、最大+200%）</div><div><b>最高神：</b>最高神以外 '+hasturCtx.otherCount+'体 → 全ステータス +'+Math.round((hasturCtx.highestFactor-1)*100)+'%（1体につき+55%、最大+350%）</div></article>':'';
- const psychokinesisIndex=ids.find(i=>(activeCard(i)||cards[i])?.name==='サイコキネシス木下');
- const psychokinesisNonUrCount=haifuCtx?haifuCtx.nonUrCount:ids.filter(i=>(activeCard(i)||cards[i])?.rarity!=='UR').length;
- const psychokinesisSummary=psychokinesisIndex!=null?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #0f766e;background:#ecfdf5"><h3>🌀 サイコキネシス木下の編成効果</h3><div><b>UR以外の味方：</b>'+psychokinesisNonUrCount+'体 → 攻撃力 +'+Math.round(Math.min(.5,psychokinesisNonUrCount*.1)*100)+'%（1体につき+10%、最大+50%）</div><div><b>無効：</b>パワーシール・覇風の移動速度上昇・覇風のパワーシールド</div><div><b>念動防壁：</b>出撃時に攻撃・妨害を1回無効。ヒットバックごとに再装填</div><div><b>被ダメージ上限：</b>1回につき最大HPの10%</div></article>':'');
  const haifuSummary=haifuCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #0ea5e9;background:#ecfeff"><h3>🌪️ 覇風の編成バフ</h3><div><b>全味方：</b>UR '+haifuCtx.urCount+'体 → HP・攻撃力・移動速度・攻撃間隔 +'+Math.round((haifuCtx.allyFactor-1)*100)+'%（1体につき+35%、最大+95%。射程・再生産時間は対象外）</div><div><b>覇風自身：</b>非UR '+haifuCtx.nonUrCount+'体 → HP・攻撃力・攻撃間隔・再生産時間 +'+Math.round((haifuCtx.selfFactor-1)*100)+'%（射程・移動速度は対象外）</div><div><b>全味方：</b>パワーシールド '+Math.round(haifuEffectiveAttack(haifuCtx)*.8).toLocaleString()+' 耐久</div><div><b>戦場効果：</b>覇風が出撃中、敵の攻撃力 −35%（複数体で最大 −70%）</div></article>':'';
  const miraiKCtx=miraiKFormationContext();
  const miraiKSummary=miraiKCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #a78bfa;background:#f5f3ff"><h3>🌗 MiraiKの編成バフ</h3><div><b>天使属性の味方：</b>HP・攻撃力・射程・移動速度など全ステータス +10%（攻撃間隔・再生産時間も1.1倍速で短縮）</div><div><b>MiraiK自身：</b>自身以外の天使属性 '+miraiKCtx.angelCount+'体 → 与ダメージ +'+Math.round((miraiKCtx.damageFactor-1)*100)+'%（最大+55%）</div></article>':'';
  const rageCtx=rageKinoshitaFormationContext();
  const rageSummary=rageCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #7c3aed;background:#f5f3ff"><h3>🌌 狂乱の強化木下の編成・戦闘能力</h3><div><b>編成効果：</b>宇宙属性 '+rageCtx.cosmicCount+'体 → 攻撃力 +'+Math.round((rageCtx.attackFactor-1)*100)+'%（1体につき+15%、最大+100%）</div><div><b>戦闘中：</b>敵撃破ごとに攻撃力 +5%（最大+50%）・最大HPの1%回復。HP50%以上で攻撃力 +15%</div><div><b>特性：</b>天使・赤・浮・黒に3倍ダメージ。同属性からの被ダメージ25%軽減</div><div><b>耐性・攻撃：</b>呪い・停止・烈波・吹っ飛ばす無効。攻撃時25%で烈波Lv2</div></article>':'';
- el.innerHTML=angelGodSummary+novaSummary+psychokinesisSummary+haifuSummary+hasturSummary+miraiKSummary+rageSummary+(formation.map(i=>formationBuffSummaryHTML(i)).join('')||'<div style="grid-column:1/-1;text-align:center;padding:12px;color:#64748b;background:#f8fafc;border-radius:8px">編成キャラを追加すると、ステータスとバフがここに表示されます。</div>');
+ el.innerHTML=angelGodSummary+novaSummary+haifuSummary+hasturSummary+miraiKSummary+rageSummary+(formation.map(i=>formationBuffSummaryHTML(i)).join('')||'<div style="grid-column:1/-1;text-align:center;padding:12px;color:#64748b;background:#f8fafc;border-radius:8px">編成キャラを追加すると、ステータスとバフがここに表示されます。</div>');
 }
 function renderFormation(){
  normalizeFormation();
@@ -3626,7 +3620,7 @@ function applyHaifuFormationEffects(unit){
  unit.interval=Math.max(.05,Number(unit.interval||1)/attackIntervalFactor);
  unit.recharge=Math.max(1,Number(unit.recharge||1)/selfFactor);
  const shield=Math.max(0,Math.round(haifuEffectiveAttack(ctx)*.8));
- if(unit.name==='サイコキネシス木下'){unit.powerShieldMax=0;unit.powerShield=0;}else{unit.powerShieldMax=shield;unit.powerShield=shield;}
+ unit.powerShieldMax=shield;unit.powerShield=shield;
  unit.haifuFormationBuffApplied=true;unit.haifuFormationAllyFactor=ctx.allyFactor;unit.haifuFormationSelfFactor=selfFactor;
  if(unit.el){const hpFill=unit.hpFillEl;if(hpFill)hpFill.style.width=Math.max(0,unit.hp/Math.max(1,unit.maxhp)*100)+'%';}
  updatePowerShieldDisplay(unit);
