@@ -50,6 +50,14 @@ function evaluate(source, context = {}) {
     ...context,
   };
   sandbox.Math.random = () => 0;
+  // Load the same shared deterministic runtime used by the browser engine.
+  // Its classic-script globalThis export is attached to this VM sandbox.
+  const battleCorePath = path.join(__dirname, '..', 'battle-core.js');
+  const battleCoreSource = fs.readFileSync(battleCorePath, 'utf8');
+  vm.runInNewContext(battleCoreSource, sandbox, { filename: 'battle-core.js' });
+  sandbox.entityHasTrait = (entity, trait) => sandbox.KinoshitaBattleCore.hasTrait(entity, trait);
+  sandbox.entityTraitMatch = (entity, rules) => sandbox.KinoshitaBattleCore.matchesTrait(entity, rules);
+  sandbox.traitMultiplier = sandbox.KinoshitaBattleCore.traitMultiplier;
   vm.runInNewContext(source + '\nthis.__result = typeof result !== "undefined" ? result : undefined;', sandbox);
   return sandbox;
 }
