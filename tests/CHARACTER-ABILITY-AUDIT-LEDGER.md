@@ -129,15 +129,15 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 118 | ヒットマン木下 | 伝説レア | — | — | 未監査 |
 | 119 | アイスワイバーン | UR | — | — | 未監査 |
 | 120 | 最高神:ゼウス | UR | — | — | 未監査 |
-| 121 | 最高神:ハスター | UR | — | — | 未監査 |
+| 121 | 最高神:ハスター | UR | 黄衣の王／触手／狂気／属性特効・耐性／成長／肩代わり | `hastur.js` source inspected. Runtime module is added by roster exporter but is not referenced by main `index.html` script tags: **production integration gap**. | 実装追跡（未接続） |
 | 122 | 紅蓮プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 123 | 深淵プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 124 | 聖環プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 125 | 天翔プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 126 | 星界プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 127 | 万象プリズム木下 | LR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 128 | 悪の木下 | UR | 次元支配（敵・味方縮退版）／形態変化／攻撃成長／停止／ポータル／召喚／ビーム／被弾反撃 | `evil-kinoshita.js` traced; `tests/evil-kinoshita.test.js` covers phase changes, portals, shields, summons, shared damage, beams, and ally procs; test has fixture/mock limitations. See note. | 実装追跡 |
-| 129 | サイコキネシス木下 | UR | 超念動・20段反撃／念動防壁／三属性超念動／封印破砕／UR以外の共鳴／反撃加速／加速 | `psychokinesis.js` runtime wrappers traced; `tests/psychokinesis.test.js` uses mocked callbacks and does not fully prove browser runtime integration. See audit note below. | 実装追跡 |
+| 128 | 悪の木下 | UR | 形態変化／攻撃成長／停止／ポータル／召喚／ビーム／被弾反撃 | `evil-kinoshita.js` traced; exporter loads it, main `index.html` does not. Test fixture/mock limitations. **Production integration gap.** | 実装追跡（未接続） |
+| 129 | サイコキネシス木下 | UR | 超念動・20段反撃／念動防壁／三属性超念動／封印破砕／UR以外の共鳴／反撃加速／加速 | `psychokinesis.js` traced; exporter loads it, main `index.html` does not. Existing test uses mocks. **Production integration gap.** | 実装追跡（未接続） |
 
 
 ## First character trace: ID 129 サイコキネシス木下
@@ -179,3 +179,12 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 - **Test scope:** `tests/prism-adaptation.test.js` verifies six registered characters, rarity/series, six skill entries and adaptation data presence, ID order after Wamuu, saved ownership/formation restoration and shop integration. It does **not** simulate enemy hits or attacks, so it does not verify adaptation chance, per-attribute cooldown, duration, outgoing/incoming multipliers, critical, wave, slow/stop, or barrier break.
 - **Shared-runtime dependency:** `prism.js` defines character data only; ability effects depend on shared battle runtime. Must test those effects against real runtime functions, not this registration-only VM fixture.
 - **Known verification gap:** skills descriptions and data values differ across several entries and must be reconciled against the actual shared runtime's interpretation (e.g. adaptation `incomingFactor`/`outgoingFactor` semantics); no balance changes in this audit.
+
+
+## Roster-wide source and production-entrypoint audit (130/130)
+- The roster contains 130 unique IDs and 130 unique names. IDs 0–9 have rarity `未設定` and need authoritative rarity confirmation.
+- Source grouping found: IDs 0–90 and 101–115 are primarily inline character definitions; IDs 91–100 are KBR-specific inline data; IDs 116–120 are modules loaded by the main entrypoint; IDs 121–129 are external modules added by the roster exporter.
+- **Confirmed integration concern:** main `index.html` script tags currently include `battle-core.js`, `trade.js`, `genesis.js`, `hitman.js`, `zeus.js`, `equipment.js`, and `mythology-chapter2-data.js`. It does not include `hastur.js`, `prism.js`, `evil-kinoshita.js`, or `psychokinesis.js`. The roster exporter manually injects these four modules for roster export, so the generated roster can contain characters absent from the actual main-game runtime. This is not merely an ability-test gap; verify production loading before any gameplay fix.
+- IDs 121–129 therefore remain **unverified in the live entrypoint**. No scripts were added in this audit because adding modules without dependency/initialization testing could cause the previous all-buttons/stage regression.
+- **ID-order note:** the current roster/exporter order puts Evil Kinoshita at 128 and Psychokinesis at 129; the v1.9.94 update-log wording in `index.html` appears to state the opposite. Treat that update-log line as a documentation mismatch; runtime ID alignment still requires verification.
+- Source coverage is not behavioral verification. All 130 require positive/negative path tests and a real browser battle check before marked 合格.
