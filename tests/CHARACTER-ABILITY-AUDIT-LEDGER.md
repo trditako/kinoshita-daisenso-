@@ -252,3 +252,18 @@ Source: `battle-core.js` on main, blob `74935656c5082dc1f3ad7e1db14c2e7b2dcf5fa0
 - Followed up the nine fields not referenced in the KWL spectator engine: `haifuBalance`, `novaBalance`, the five `genesisCounter*` fields, `evilKinoshitaAlly`, and `powerSealImmune`.
 - Source references found: `hastur.js` (haifuBalance/novaBalance), `genesis.js` (all genesisCounter fields), `evil-kinoshita.js` (evilKinoshitaAlly), and `psychokinesis.js` (powerSealImmune). These are dedicated implementation modules, so the spectator engine absence is not evidence of a missing implementation.
 - Result: no confirmed missing implementation from this trace. Still pending: full live-game call-path verification and behavioral tests for each specialized field.
+
+
+## First confirmed description/runtime discrepancies (ID116 創世木下) — 2026-11-30
+Source trace in genesis.js (no gameplay edits):
+- Ability 10 「全能の呪縛」: description says attack -50% and movement -50% for 10s; runtime applies attack factor 0.65 (−35%), movement factor 0.4 (−60%) for 6s, while interval doubling timestamp is 10s. Confirmed mismatch in two effect magnitudes/duration.
+- Ability 11 「能力封印」: description says 20% chance for 5s; runtime proc chance 10%, duration 3s. Confirmed mismatch.
+- Ability 12 「重力支配」: description says movement -80% for 5s; runtime uses factor 0.4 (−60%) for 3s. Confirmed mismatch.
+- Ability 30 「空間封鎖」: description says movement/warp seal 8s; runtime calls genesisSeal(target,8); this appears to be ability-seal duration rather than warp/movement seal. Semantic match is not yet proven; mark as verification concern, not confirmed bug.
+- Ability 31 「永久刻印」: runtime vulnerability expires after 6s but status mark is displayed for 10s; confirmed UI duration mismatch (mark may overstate active effect).
+- Ability 8 「ダメージ変換」: description says heal 5% of actual HP damage; runtime does heal 5%, so matches. A nearby code comment says 10% and is stale; not a behavior discrepancy.
+- Ability 7 「不滅の創世」: description and runtime both revive at 25% HP; nearby code comment says 50%, stale comment only.
+- Ability 18 「天罰の雷」: description is 8 attack-actions and 150% atk; runtime counter %8 and 1.5x atk match. Inline comment incorrectly says 5 hits/300%, stale comment only.
+- Existing tests/genesis-kinoshita.test.js verifies ability IDs/names and source-pattern/stage wiring, but does not exercise these individual effects in battle. Findings above are source-trace confirmed, not automated battle behavior tests.
+
+Priority for future fix (requires separate user authorization): align ID116 ability 10/11/12/31 descriptions or values, then correct stale comments; test exact chance, duration, and factors via runtime tests. No gameplay code changed.
