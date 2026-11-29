@@ -1,9 +1,9 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
-const cards=Array.from({length:129},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
+const cards=Array.from({length:128},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
 const units=[],enemies=[{name:'counter-target',hp:1000000,maxhp:1000000,x:480,cd:0,isEnemy:true,kb:4,el:{classList:{add(){},remove(){}}}}];
-const formation=[0,1,2,3,4],ownedFlags=Array(129).fill(false),charLevel=Array(129).fill(1),charMaxLevel=Array(129).fill(20),charForm=Array(129).fill(1),normalEvolved=Array(129).fill(false),rechargeLeft=Array(129).fill(0);
+const formation=[0,1,2,3,4],ownedFlags=Array(128).fill(false),charLevel=Array(128).fill(1),charMaxLevel=Array(128).fill(20),charForm=Array(128).fill(1),normalEvolved=Array(128).fill(false),rechargeLeft=Array(128).fill(0);
 let speedApplied=0, waveCount=0, statusCount=0;
 const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,charForm,normalEvolved,rechargeLeft,
  ownedCharacterNamesAtBoot:[],formationStableNamesAtBoot:[],formationCharacterNamesAtBoot:[],CURRENT_CHARACTER_COUNT:129,
@@ -15,7 +15,7 @@ const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,c
  applyHaifuFormationEffects(u){u.haifuFormationBuffApplied=true;u.haifuFormationAllyFactor=2;u.spd*=2;u.cardSpeed=u.spd;speedApplied++;}
 };
 context.window=context;vm.runInNewContext(fs.readFileSync('psychokinesis.js','utf8'),context);
-const c=cards[129];assert.equal(c.name,'サイコキネシス木下');assert.equal(c.rarity,'UR');assert.equal(c.hp,110000);assert.equal(c.atk,119900);assert.equal(c.kb,20);assert.equal(c.interval,7);
+const c=cards[129];assert.equal(c.id,129,'Psychokinesis must be the newest registered character');assert.equal(c.name,'サイコキネシス木下');assert.equal(c.rarity,'UR');assert.equal(c.hp,110000);assert.equal(c.atk,119900);assert.equal(c.kb,20);assert.equal(c.interval,7);
 const u={...c,hp:c.hp,maxhp:c.hp,x:450,spd:c.spd,cardSpeed:c.spd,isEnemy:false,psychicShieldCharges:1,psychicHitbacks:0};units.push(u);
 const enemy=enemies[0];
 context.hit(u,40000,enemy);assert.equal(u.hp,u.maxhp,'deployment shield negates first hit');assert.equal(u.psychicShieldCharges,0);
