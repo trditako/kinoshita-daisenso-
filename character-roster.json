@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "558ead977b5d5f0e0f8bfa22950e7498b61542dd",
-  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "sourceCommit": "bf575a2184b701e41e27f9e7dd00d938d16bcfcd",
+  "generatedAt": "2026-11-29T05:04:30.918Z",
   "count": 130,
   "characters": [
     {
@@ -1286,16 +1286,6 @@
     },
     {
       "id": 128,
-      "name": "悪の木下",
-      "rarity": "UR",
-      "specialReward": true,
-      "chapterReward": null,
-      "eventReward": "悪の木下降臨",
-      "rewardStage": "悪の木下降臨",
-      "series": "悪の木下降臨クリア報酬"
-    },
-    {
-      "id": 129,
       "name": "サイコキネシス木下",
       "rarity": "UR",
       "specialReward": false,
@@ -1303,6 +1293,16 @@
       "eventReward": null,
       "rewardStage": null,
       "series": "PRISM木下s"
+    },
+    {
+      "id": 129,
+      "name": "悪の木下",
+      "rarity": "UR",
+      "specialReward": true,
+      "chapterReward": null,
+      "eventReward": "悪の木下降臨",
+      "rewardStage": "悪の木下降臨",
+      "series": "悪の木下降臨クリア報酬"
     }
   ],
   "eventRewards": [
@@ -1382,7 +1382,7 @@
       "stageName": "最高神:ハスター降臨"
     },
     {
-      "id": 128,
+      "id": 129,
       "name": "悪の木下",
       "stageName": "悪の木下降臨"
     }
