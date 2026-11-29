@@ -130,12 +130,12 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 119 | アイスワイバーン | UR | — | — | 未監査 |
 | 120 | 最高神:ゼウス | UR | — | — | 未監査 |
 | 121 | 最高神:ハスター | UR | — | — | 未監査 |
-| 122 | 紅蓮プリズム木下 | SSR | — | — | 未監査 |
-| 123 | 深淵プリズム木下 | SSR | — | — | 未監査 |
-| 124 | 聖環プリズム木下 | SSR | — | — | 未監査 |
-| 125 | 天翔プリズム木下 | SSR | — | — | 未監査 |
-| 126 | 星界プリズム木下 | SSR | — | — | 未監査 |
-| 127 | 万象プリズム木下 | LR | — | — | 未監査 |
+| 122 | 紅蓮プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 123 | 深淵プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 124 | 聖環プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 125 | 天翔プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 126 | 星界プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 127 | 万象プリズム木下 | LR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
 | 128 | 悪の木下 | UR | 次元支配（敵・味方縮退版）／形態変化／攻撃成長／停止／ポータル／召喚／ビーム／被弾反撃 | `evil-kinoshita.js` traced; `tests/evil-kinoshita.test.js` covers phase changes, portals, shields, summons, shared damage, beams, and ally procs; test has fixture/mock limitations. See note. | 実装追跡 |
 | 129 | サイコキネシス木下 | UR | 超念動・20段反撃／念動防壁／三属性超念動／封印破砕／UR以外の共鳴／反撃加速／加速 | `psychokinesis.js` runtime wrappers traced; `tests/psychokinesis.test.js` uses mocked callbacks and does not fully prove browser runtime integration. See audit note below. | 実装追跡 |
 
@@ -171,3 +171,11 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
   - Ability 33 `全軍蘇生`: runtime revives one ally once at 20%; confirm removal/death lifecycle.
   - Ability 7 `不滅の創世`: runtime comment says 50% revive but code sets 25% max HP; description list says 25%, comment is stale.
 - **Scope note:** this is a source-trace discrepancy list, not yet confirmed runtime defects. Resolve with deterministic tests and then either align implementation to documented descriptions or update descriptions with owner-approved values.
+
+
+## Fourth trace: IDs 122–127 PRISM木下s (6 characters)
+- **Status:** 実装追跡 only; existing test inspected, not executed.
+- **Source:** `prism.js`.
+- **Test scope:** `tests/prism-adaptation.test.js` verifies six registered characters, rarity/series, six skill entries and adaptation data presence, ID order after Wamuu, saved ownership/formation restoration and shop integration. It does **not** simulate enemy hits or attacks, so it does not verify adaptation chance, per-attribute cooldown, duration, outgoing/incoming multipliers, critical, wave, slow/stop, or barrier break.
+- **Shared-runtime dependency:** `prism.js` defines character data only; ability effects depend on shared battle runtime. Must test those effects against real runtime functions, not this registration-only VM fixture.
+- **Known verification gap:** skills descriptions and data values differ across several entries and must be reconciled against the actual shared runtime's interpretation (e.g. adaptation `incomingFactor`/`outgoingFactor` semantics); no balance changes in this audit.
