@@ -188,3 +188,16 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 - IDs 121–129 therefore remain **unverified in the live entrypoint**. No scripts were added in this audit because adding modules without dependency/initialization testing could cause the previous all-buttons/stage regression.
 - **ID-order note:** the current roster/exporter order puts Evil Kinoshita at 128 and Psychokinesis at 129; the v1.9.94 update-log wording in `index.html` appears to state the opposite. Treat that update-log line as a documentation mismatch; runtime ID alignment still requires verification.
 - Source coverage is not behavioral verification. All 130 require positive/negative path tests and a real browser battle check before marked 合格.
+
+
+## Roster-wide data integrity / stat audit (130/130)
+Validated against `supabase/functions/kwl-spectator-battle/character-data.json` and `character-roster.json`:
+- 130 cards; every runtime record ID equals its array index; every ID/name aligns with the roster.
+- No duplicate IDs or duplicate names.
+- Required numeric fields `cost, hp, atk, range, spd, interval, recharge, kb`: **0 missing, non-finite, or negative values**.
+- Every record has an ability object, ability name, and description: **0 missing**.
+- 20 second-form records, 25 skill-array records, and 5 multi-attack records.
+- Observed ranges (not balance recommendations): cost 50–6,000; HP 260–500,000; attack 32–119,900; range 35–900; speed 0–4; interval 0.5–10; recharge 3.8–320; knockback 1–20.
+- High outliers requiring future balance review, not ability-audit changes: 悪の木下 HP500,000; サイコキネシス木下 attack119,900/speed4; 創世討伐兵器・零式 range900; 天使神 recharge320. No changes made.
+- Roster rarity remains 未設定 for IDs 0–9; runtime behavior is not affected by this metadata check, but the source rarity needs confirmation.
+- This file is generated with exporter-injected modules, so its 130-card completeness does **not** prove the live `index.html` loads all 130. See production entrypoint gap above.
