@@ -53,6 +53,8 @@ function evaluate(source, context = {}) {
     applyCurseStatus: () => {},
     isAbilitySealed: () => false,
     KinoshitaBattleCore: { ...sharedBattleCore, now: () => 1000, random: () => 0 },
+    entityHasTrait: (entity, trait) => sharedBattleCore.hasTrait(entity, trait),
+    ivyIsEntity: entity => !!(entity && (entity.name === 'アイヴィ' || entity.ability?.ivySpecialSurgeRange)),
     ...context,
   };
   sandbox.Math.random = () => 0;
