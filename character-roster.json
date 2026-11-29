@@ -1286,16 +1286,6 @@
     },
     {
       "id": 128,
-      "name": "サイコキネシス木下",
-      "rarity": "UR",
-      "specialReward": false,
-      "chapterReward": null,
-      "eventReward": null,
-      "rewardStage": null,
-      "series": "PRISM木下s"
-    },
-    {
-      "id": 129,
       "name": "悪の木下",
       "rarity": "UR",
       "specialReward": true,
@@ -1303,6 +1293,16 @@
       "eventReward": "悪の木下降臨",
       "rewardStage": "悪の木下降臨",
       "series": "悪の木下降臨クリア報酬"
+    },
+    {
+      "id": 129,
+      "name": "サイコキネシス木下",
+      "rarity": "UR",
+      "specialReward": false,
+      "chapterReward": null,
+      "eventReward": null,
+      "rewardStage": null,
+      "series": "PRISM木下s"
     }
   ],
   "eventRewards": [
