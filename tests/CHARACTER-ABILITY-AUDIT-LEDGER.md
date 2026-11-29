@@ -267,3 +267,7 @@ Source trace in genesis.js (no gameplay edits):
 - Existing tests/genesis-kinoshita.test.js verifies ability IDs/names and source-pattern/stage wiring, but does not exercise these individual effects in battle. Findings above are source-trace confirmed, not automated battle behavior tests.
 
 Priority for future fix (requires separate user authorization): align ID116 ability 10/11/12/31 descriptions or values, then correct stale comments; test exact chance, duration, and factors via runtime tests. No gameplay code changed.
+
+
+### Correction to ability 10 timing detail
+The runtime calls are attackDown factor .65 for 6 seconds, slow factor .4 for 4 seconds, and interval doubling remains until its 10-second timestamp. The previous bullet's wording that movement reduction lasts 6 seconds was imprecise; exact source trace is 4 seconds for movement slow. This correction supersedes that timing detail.
