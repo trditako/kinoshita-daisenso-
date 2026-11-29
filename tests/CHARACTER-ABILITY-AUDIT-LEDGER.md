@@ -355,3 +355,10 @@ The runtime calls are attackDown factor .65 for 6 seconds, slow factor .4 for 4 
 - **天使神:木下:** main inline definition and custom damage path retain cap15%, heal/reflection15%, high-HP reduction35%, trait reduction20%, trait bonus8x. Module patch targets cap20%, heal/reflection10%, high-HP reduction25%, trait reduction35%, trait bonus4x. Several combat values are hardcoded in the main damage handler, so data patch alone is insufficient.
 - **MiraiK:** main card HP75,000/ATK3,825 matches the patch and no stat discrepancy found in this pass.
 - These are source/update-log/patch discrepancies, not battle-tested observations. No runtime changes; audit PR remains draft.
+
+
+## Additional confirmed rebalance mismatch: ID 116 創世木下 — 2026-11-30
+- Latest main update-log entry (v1.9.86) reports 創世木下 HP90,000 / ATK20,000.
+- Loaded `genesis.js` currently creates the card at HP450,000 / ATK30,000 (when no preexisting card is found). The source-level discrepancy is confirmed: the card is 5× the logged HP and 1.5× the logged ATK. `genesis.js` is included in main `index.html`, so this is not the same missing-module case.
+- ID117 創世討伐兵器・零式 in `genesis.js` is set to HP65,000 / ATK12,000, matching the v1.9.86 update log; no discrepancy in those two stats found.
+- No code change. This is not battle-tested; actual card initialization/overrides still need a browser run.
