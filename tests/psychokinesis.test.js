@@ -1,12 +1,12 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
-const cards=Array.from({length:129},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
+const cards=Array.from({length:130},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
 const units=[],enemies=[{name:'counter-target',hp:1000000,maxhp:1000000,x:600,cd:0,isEnemy:true,kb:4,el:{classList:{add(){},remove(){}}}}];
-const formation=[0,1,2,3,4],ownedFlags=Array(129).fill(false),charLevel=Array(129).fill(1),charMaxLevel=Array(129).fill(20),charForm=Array(129).fill(1),normalEvolved=Array(129).fill(false),rechargeLeft=Array(129).fill(0);
+const formation=[0,1,2,3,4],ownedFlags=Array(130).fill(false),charLevel=Array(130).fill(1),charMaxLevel=Array(130).fill(20),charForm=Array(130).fill(1),normalEvolved=Array(130).fill(false),rechargeLeft=Array(130).fill(0);
 let speedApplied=0, waveCount=0, statusCount=0;
 const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,charForm,normalEvolved,rechargeLeft,
- ownedCharacterNamesAtBoot:[],formationStableNamesAtBoot:[],formationCharacterNamesAtBoot:[],CURRENT_CHARACTER_COUNT:129,
+ ownedCharacterNamesAtBoot:[],formationStableNamesAtBoot:[],formationCharacterNamesAtBoot:[],CURRENT_CHARACTER_COUNT:130,
  window:null, KinoshitaBattleCore:{now:()=>1000,random:()=>.1},
  syncOwnedCount(){},normalizeFormation(){},saveFormationStableNames(){},save(){},renderCards(){},renderFormation(){},renderGacha(){},
  hasCharacter(){return true;},activeCard(i){return cards[i];},setStatusMark(){statusCount++;},popup(){},attackEffect(){},
