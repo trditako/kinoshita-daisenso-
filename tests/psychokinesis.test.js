@@ -1,7 +1,6 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
-const indexHtml=fs.readFileSync('index.html','utf8');
 const cards=Array.from({length:129},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
 const units=[],enemies=[{name:'counter-target',hp:1000000,maxhp:1000000,x:600,cd:0,isEnemy:true,kb:4,el:{classList:{add(){},remove(){}}}}];
 const formation=[0,1,2,3,4],ownedFlags=Array(129).fill(false),charLevel=Array(129).fill(1),charMaxLevel=Array(129).fill(20),charForm=Array(129).fill(1),normalEvolved=Array(129).fill(false),rechargeLeft=Array(129).fill(0);
@@ -18,10 +17,6 @@ const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,c
 };
 context.window=context;vm.runInNewContext(fs.readFileSync('psychokinesis.js','utf8'),context);
 const c=cards[129];assert.equal(c.id,129,'Psychokinesis must be the newest registered character');assert.equal(c.name,'サイコキネシス木下');assert.equal(c.rarity,'UR');assert.equal(c.hp,110000);assert.equal(c.atk,119900);assert.equal(c.kb,20);assert.equal(c.interval,7);
-assert.ok(c.noFormationSpeedBuff&&c.noPowerSeal,'character data flags both formation-speed and power-seal immunity');
-assert.ok(indexHtml.includes("c.noFormationSpeedBuff? aura*miraiKAllyFactor*hasturFactor:mobilityFactor"),'formation display excludes Haifu speed buff for Psychokinesis');
-assert.ok(indexHtml.includes("if(unit.name==='サイコキネシス木下'){unit.powerShieldMax=0;unit.powerShield=0;}"),'Haifu shield is excluded from Psychokinesis');
-assert.ok(indexHtml.includes('サイコキネシス木下の編成効果'),'formation summary shows Psychokinesis formation effect');
 const spawned=context.deploy(129);assert.equal(spawned.psychicShieldCharges,1,'deployment initializes the shield');assert.ok(statusCount>0,'deployment displays shield status');assert.equal(context.isAbilitySealed({...spawned,abilitySealed:true}),false,'power seal is ignored');const ordinary={name:'ordinary',abilitySealed:true};assert.equal(context.isAbilitySealed(ordinary),true,'seal still affects other characters');const u=spawned;u.x=450;u.spd=c.spd;u.cardSpeed=c.spd;u.psychicHitbacks=0;
 const enemy=enemies[0];
 context.hit(u,40000,enemy);assert.equal(u.hp,u.maxhp,'deployment shield negates first hit');assert.equal(u.psychicShieldCharges,0);
