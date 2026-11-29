@@ -137,4 +137,12 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 126 | 星界プリズム木下 | SSR | — | — | 未監査 |
 | 127 | 万象プリズム木下 | LR | — | — | 未監査 |
 | 128 | 悪の木下 | UR | — | — | 未監査 |
-| 129 | サイコキネシス木下 | UR | — | — | 未監査 |
+| 129 | サイコキネシス木下 | UR | 超念動・20段反撃／念動防壁／三属性超念動／封印破砕／UR以外の共鳴／反撃加速／加速 | `psychokinesis.js` runtime wrappers traced; `tests/psychokinesis.test.js` uses mocked callbacks and does not fully prove browser runtime integration. See audit note below. | 実装追跡 |
+
+
+## First character trace: ID 129 サイコキネシス木下
+- **Status:** 実装追跡 only. No claim of automated or in-browser verification yet.
+- **Source:** `psychokinesis.js`.
+- **Trace:** deployment initializes shield; `hit` wrapper consumes one shield charge and caps enemy-originated damage at 10% max HP; `triggerKnockback` wrapper resets cooldown, increments hitback count, recalculates capped attack bonus, recharges shield, and invokes counter; counter chooses a live attacker or nearest valid enemy, applies damage and knockback and wave; `damageAgainst` wrapper adds non-UR formation bonus (max 50%), hitback bonus (max 150%), and 15x multiplier against power-sealed targets; `removeUnit` wrapper heals 5% max HP on ally death; enemy kills and counter kills can trigger 25% speed +2 for 5 seconds with 15-second cooldown.
+- **Known test gaps:** existing test mocks `hit`, `damageAgainst`, `triggerKnockback`, and `allyWaveAttack`, so it checks wrapper interactions but not actual engine implementation. It does not test probability boundary/failed accel, cooldown, sealed-target 15x, UR-only formation, formation bonus cap, immunity-aware counter target selection, or cleanup after death.
+- **Next verification:** deterministic integration tests against the real wrapped engine functions and browser-level deploy/battle test; retain all checks as unverified until run.
