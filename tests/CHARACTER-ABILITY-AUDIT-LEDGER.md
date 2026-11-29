@@ -126,16 +126,16 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 115 | ノヴァ木下 | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
 | 116 | 創世木下 | UR | 37能力（攻撃追加効果・全体雷撃・連鎖・妨害・復活・編成効果・成長等） | `genesis.js` traced; `tests/genesis-kinoshita.test.js` checks 37 IDs/names and some source patterns, not all 37 runtime behaviors. Major description/runtime mismatches recorded below. | 実装追跡 |
 | 117 | 創世討伐兵器・零式 | UR | 創世木下対策能力（特効／耐性／砲撃） | `genesis.js` source trace; existing test assertions mostly source-pattern checks; behavior not run. | 実装追跡 |
-| 118 | ヒットマン木下 | 伝説レア | — | — | 未監査 |
-| 119 | アイスワイバーン | UR | — | — | 未監査 |
-| 120 | 最高神:ゼウス | UR | — | — | 未監査 |
+| 118 | ヒットマン木下 | 伝説レア | 追跡マーカー／騎乗／転移反撃／神話特効・耐性／反射・撃破成長 | `hitman.js` definition traced and loaded by main entrypoint; test exists but execution/browser battle still pending. | 実装追跡 |
+| 119 | アイスワイバーン | UR | 氷竜の絶対領域／飛行／凍結ビーム／成長・防御／次元断裂 | `hitman.js` module source traced and loaded by main entrypoint; test exists but execution/browser battle still pending. | 実装追跡 |
+| 120 | 最高神:ゼウス | UR | 最高神の雷霆／射程帯攻撃／シールド／回復・反射／召喚者連携／成長 | `zeus.js` source traced and loaded by main entrypoint; test exists but execution/browser battle still pending. | 実装追跡 |
 | 121 | 最高神:ハスター | UR | 黄衣の王／触手／狂気／属性特効・耐性／成長／肩代わり | `hastur.js` source inspected. Runtime module is added by roster exporter but is not referenced by main `index.html` script tags: **production integration gap**. | 実装追跡（未接続） |
-| 122 | 紅蓮プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 123 | 深淵プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 124 | 聖環プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 125 | 天翔プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 126 | 星界プリズム木下 | SSR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
-| 127 | 万象プリズム木下 | LR | 適応／属性特攻・耐性／攻撃時妨害・波動・会心・バリア破壊（キャラ別） | `prism.js` definitions traced; `tests/prism-adaptation.test.js` verifies registration, IDs, ownership persistence and skill-data shape only; no combat behavior tests. | 実装追跡 |
+| 122 | 紅蓮プリズム木下 | SSR | 適応／赤特効／鈍足／会心／波動／バリア破壊 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
+| 123 | 深淵プリズム木下 | SSR | 適応／黒特効・耐性／停止／会心／バリア破壊 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
+| 124 | 聖環プリズム木下 | SSR | 適応／天使特効・耐性／鈍足／停止／波動 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
+| 125 | 天翔プリズム木下 | SSR | 適応／浮特効・耐性／鈍足／会心／波動 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
+| 126 | 星界プリズム木下 | SSR | 適応／宇宙特効・耐性／停止／波動／バリア破壊 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
+| 127 | 万象プリズム木下 | LR | 適応／主要6属性特効・耐性／鈍足／停止／会心／波動／バリア破壊 | `prism.js` source trace; exporter injects it but main entrypoint does not load it. | 実装追跡（未接続） |
 | 128 | 悪の木下 | UR | 形態変化／攻撃成長／停止／ポータル／召喚／ビーム／被弾反撃 | `evil-kinoshita.js` traced; exporter loads it, main `index.html` does not. Test fixture/mock limitations. **Production integration gap.** | 実装追跡（未接続） |
 | 129 | サイコキネシス木下 | UR | 超念動・20段反撃／念動防壁／三属性超念動／封印破砕／UR以外の共鳴／反撃加速／加速 | `psychokinesis.js` traced; exporter loads it, main `index.html` does not. Existing test uses mocks. **Production integration gap.** | 実装追跡（未接続） |
 
