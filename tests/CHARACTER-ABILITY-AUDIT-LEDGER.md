@@ -8,122 +8,122 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 
 | ID | Character | Rarity (roster) | Ability key/name(s) | Evidence / test reference | Status |
 |---:|---|---|---|---|
-| 0 | 木下 | 未設定 | — | — | 未監査 |
-| 1 | 強化木下 | 未設定 | — | — | 未監査 |
-| 2 | マッチョ木下 | 未設定 | — | — | 未監査 |
-| 3 | 木下（野球） | 未設定 | — | — | 未監査 |
-| 4 | 木下（覚醒） | 未設定 | — | — | 未監査 |
-| 5 | 木下（忍者） | 未設定 | — | — | 未監査 |
-| 6 | 木下（博士） | 未設定 | — | — | 未監査 |
-| 7 | 木下（ロボ） | 未設定 | — | — | 未監査 |
-| 8 | 木下（王） | 未設定 | — | — | 未監査 |
-| 9 | 木下（超覚醒） | 未設定 | — | — | 未監査 |
-| 10 | 森の守護木下 | R | — | — | 未監査 |
-| 11 | 森の杖木下 | SR | — | — | 未監査 |
-| 12 | 森王木下 | SSR | — | — | 未監査 |
-| 13 | 木下（電脳） | R | — | — | 未監査 |
-| 14 | 木下（ドローン） | SR | — | — | 未監査 |
-| 15 | 木下（AI） | SSR | — | — | 未監査 |
-| 16 | 星読み木下 | R | — | — | 未監査 |
-| 17 | 流星木下 | SR | — | — | 未監査 |
-| 18 | 星王木下 | SSR | — | — | 未監査 |
-| 19 | 狂乱の木下 | SSR | — | — | 未監査 |
-| 20 | 突撃ハーランド木下 | SR | — | — | 未監査 |
-| 21 | 異常木下 | SSR | — | — | 未監査 |
-| 22 | 吉田 | SR | — | — | 未監査 |
-| 23 | 対無木下 | R | — | — | 未監査 |
-| 24 | 赤狩り木下 | R | — | — | 未監査 |
-| 25 | 黒追撃木下 | R | — | — | 未監査 |
-| 26 | 天使迎撃木下 | R | — | — | 未監査 |
-| 27 | 宇宙観測木下 | R | — | — | 未監査 |
-| 28 | 宇宙突破木下 | SR | — | — | 未監査 |
-| 29 | 赤壁木下 | SR | — | — | 未監査 |
-| 30 | 無敵壁木下 | SR | — | — | 未監査 |
-| 31 | 黒速攻木下 | SR | — | — | 未監査 |
-| 32 | 天使封殺木下 | SR | — | — | 未監査 |
-| 33 | 宇宙砕き木下 | SR | — | — | 未監査 |
-| 34 | 未来探査木下 | SR | — | — | 未監査 |
-| 35 | 攻略隊長木下 | SR | — | — | 未監査 |
-| 36 | 日本防衛木下 | SR | — | — | 未監査 |
-| 37 | 日本制圧木下 | SSR | — | — | 未監査 |
-| 38 | 未来制圧木下 | SSR | — | — | 未監査 |
-| 39 | 四属性討伐木下 | SSR | — | — | 未監査 |
-| 40 | 銀河攻略木下 | SSR | — | — | 未監査 |
-| 41 | 最終攻略木下 | SSR | — | — | 未監査 |
-| 42 | 宇宙決戦木下 | SSR | — | — | 未監査 |
-| 43 | 波動木下 | SSR | — | — | 未監査 |
-| 44 | ファイティング木下 | LR | — | — | 未監査 |
-| 45 | 炎撃木下 | SSR | — | — | 未監査 |
-| 46 | 水帝木下 | SSR | — | — | 未監査 |
-| 47 | 大地木下 | SSR | — | — | 未監査 |
-| 48 | 疾風木下 | SSR | — | — | 未監査 |
-| 49 | 雷光木下 | SSR | — | — | 未監査 |
-| 50 | 木下&吉田 | LR | — | — | 未監査 |
-| 51 | 千年に一歩歩く木下 | SSR | — | — | 未監査 |
-| 52 | ヤバすぎ木下 | SSR | — | — | 未監査 |
-| 53 | 呪木下 | SSR | — | — | 未監査 |
-| 54 | 呪怨木下 | SSR | — | — | 未監査 |
-| 55 | 呪詛木下 | SSR | — | — | 未監査 |
-| 56 | 呪影木下 | SSR | — | — | 未監査 |
-| 57 | 呪王木下 | SSR | — | — | 未監査 |
-| 58 | 呪神木下 | LR | — | — | 未監査 |
-| 59 | パーフェクト木下 | LR | — | — | 未監査 |
-| 60 | 前衛木下 | R | — | — | 未監査 |
-| 61 | 突撃木下 | R | — | — | 未監査 |
-| 62 | 連撃木下 | SR | — | — | 未監査 |
-| 63 | 機甲前線木下 | SSR | — | — | 未監査 |
-| 64 | 電磁砲木下 | SSR | — | — | 未監査 |
-| 65 | 高速機動木下 | SSR | — | — | 未監査 |
-| 66 | 古代掃討砲木下 | SSR | — | — | 未監査 |
-| 67 | 超装甲木下 | SSR | — | — | 未監査 |
-| 68 | 機神木下 | LR | — | — | 未監査 |
-| 69 | 哲学の賢者ゾクラテス | LR | — | — | 未監査 |
-| 70 | 発明の賢者アルキメデェス | SSR | — | — | 未監査 |
-| 71 | 星空の賢者ガリレオ・ガリレェン | SSR | — | — | 未監査 |
-| 72 | 重力の賢者ニュトーン | SSR | — | — | 未監査 |
-| 73 | 芸術の賢者レオナルド・ダ・ピンチ | SSR | — | — | 未監査 |
-| 74 | 教えの賢者コウシィ | SSR | — | — | 未監査 |
-| 75 | フェニックス | 超激レア | — | — | 未監査 |
-| 76 | パンプキン木下 | 超激レア | — | — | 未監査 |
-| 77 | ワイバーン | 超激レア | — | — | 未監査 |
-| 78 | 富豪木下 | LR | — | — | 未監査 |
-| 79 | 異次元木下 | UR | — | — | 未監査 |
-| 80 | アイヴィ | 超激レア | — | — | 未監査 |
-| 81 | 吉田（ハロウィン） | 超激レア | — | — | 未監査 |
-| 82 | マッチョ木下（ハロウィン） | 超激レア | — | — | 未監査 |
-| 83 | 木下（野球・ハロウィン） | 超激レア | — | — | 未監査 |
-| 84 | 異常木下（ハロウィン） | 超激レア | — | — | 未監査 |
-| 85 | 木下（覚醒・ハロウィン） | 超激レア | — | — | 未監査 |
-| 86 | 超越木下・天翔 | SSR | — | — | 未監査 |
-| 87 | 超越木下・冥王 | SSR | — | — | 未監査 |
-| 88 | 超越木下・時空王 | SSR | — | — | 未監査 |
-| 89 | 超越木下・創世神 | LR | — | — | 未監査 |
-| 90 | 天使神:木下 | UR | — | — | 未監査 |
-| 91 | 駆け出しの木下 | レア | — | — | 未監査 |
-| 92 | 白銀の疾走者 | 激レア | — | — | 未監査 |
-| 93 | 荒野の狙撃手 | 激レア | — | — | 未監査 |
-| 94 | 砂塵の機巧騎手 | 激レア | — | — | 未監査 |
-| 95 | 大地の調教師 | 超激レア | — | — | 未監査 |
-| 96 | 紅蓮の突撃騎手 | 超激レア | — | — | 未監査 |
-| 97 | 時渡りの旅人 | 超激レア | — | — | 未監査 |
-| 98 | 黄金の王道騎手 | 超激レア | — | — | 未監査 |
-| 99 | 黒嵐の競争者 | 伝説レア | — | — | 未監査 |
-| 100 | KBRの覇者・木下 | 伝説レア | — | — | 未監査 |
-| 101 | 狂乱の強化木下 | SSR | — | — | 未監査 |
-| 102 | 覇風 | UR | — | — | 未監査 |
-| 103 | MiraiK | UR | — | — | 未監査 |
-| 104 | 狂乱のマッチョ木下 | SSR | — | — | 未監査 |
-| 105 | 木下ガード | R | — | — | 未監査 |
-| 106 | 木下ランナー | R | — | — | 未監査 |
-| 107 | 木下スナイパー | R | — | — | 未監査 |
-| 108 | 赤対策木下 | R | — | — | 未監査 |
-| 109 | 木下ブラスター | R | — | — | 未監査 |
-| 110 | 天使迎撃木下・改 | SR | — | — | 未監査 |
-| 111 | バリア割り木下 | SR | — | — | 未監査 |
-| 112 | 木下ノックバック | SR | — | — | 未監査 |
-| 113 | 木下サポーター | SR | — | — | 未監査 |
-| 114 | 木下シールド隊長 | SR | — | — | 未監査 |
-| 115 | ノヴァ木下 | UR | — | — | 未監査 |
+| 0 | 木下 | 未設定 | 基本攻撃：特殊能力なし | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 1 | 強化木下 | 未設定 | 赤にめっぽう強い：赤属性への攻撃1.5倍・被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 2 | マッチョ木下 | 未設定 | 赤に撃たれ強い：赤属性からの被ダメージ0.4倍 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 3 | 木下（野球） | 未設定 | 赤に超ダメージ：赤属性への攻撃2.2倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 4 | 木下（覚醒） | 未設定 | 赤を遅くする：攻撃時50%で赤属性を40%減速・2.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 5 | 木下（忍者） | 未設定 | 高速再出撃：再生時間が短め。攻撃時25%で敵を20%減速・1.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 6 | 木下（博士） | 未設定 | 範囲攻撃＋赤妨害：攻撃対象の周囲にも60%ダメージ。赤には35%で40%減速・3秒 | `index.html` inline data; effect fields: splash, slow | 定義確認 |
+| 7 | 木下（ロボ） | 未設定 | 装甲：全属性からの被ダメージ0.75倍 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 8 | 木下（王） | 未設定 | 王の威圧：攻撃時35%で全敵を20%減速・2秒 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 9 | 木下（超覚醒） | 未設定 | 超覚醒：赤に超ダメージ＋攻撃時40%で赤を50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 10 | 森の守護木下 | R | 自然の加護：無属性の敵への攻撃1.35倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 11 | 森の杖木下 | SR | 後方狙い：無属性の敵への攻撃1.6倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 12 | 森王木下 | SSR | 森王の号令：攻撃時35%で敵全体を25%減速・2.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 13 | 木下（電脳） | R | 解析：攻撃時25%で敵の攻撃間隔を一時的に遅くする | `index.html` inline data; effect fields: slow | 定義確認 |
+| 14 | 木下（ドローン） | SR | 空中観測：浮属性の敵に攻撃1.8倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 15 | 木下（AI） | SSR | 戦術演算：全属性からの被ダメージ0.8倍＋攻撃時30%で20%減速・2秒 | `index.html` inline data; effect fields: resist, slow | 定義確認 |
+| 16 | 星読み木下 | R | 星読み：赤属性の敵への攻撃1.4倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 17 | 流星木下 | SR | 流星落とし：攻撃時40%で敵を後退させる強力な一撃 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 18 | 星王木下 | SSR | 星王の輝き：赤属性に2倍の攻撃＋攻撃時35%で50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 19 | 狂乱の木下 | SSR | 狂乱の猛攻：攻撃力が高く、攻撃時30%で敵を後退させる | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 20 | 突撃ハーランド木下 | SR | 突撃ハーランド：高速で前線へ進み、範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 21 | 異常木下 | SSR | 異常な力：高HP・高火力・超長射程の単体攻撃 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 22 | 吉田 | SR | 吉田の一撃：短い再出撃時間で範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 23 | 対無木下 | R | 無属性特効：無属性に攻撃1.8倍・被ダメージ0.6倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 24 | 赤狩り木下 | R | 赤属性特効：赤属性に攻撃2倍・被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 25 | 黒追撃木下 | R | 黒追撃：黒属性に攻撃2倍＋攻撃時40%で40%減速・2秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 26 | 天使迎撃木下 | R | 天使迎撃：天使に攻撃2倍・被ダメージ0.55倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 27 | 宇宙観測木下 | R | 宇宙観測：宇宙属性に攻撃2倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 28 | 宇宙突破木下 | SR | バリアブレイク：宇宙属性に強く、バリアを破壊できる | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 29 | 赤壁木下 | SR | 赤の壁：赤属性からの被ダメージ0.4倍 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 30 | 無敵壁木下 | SR | 無の要塞：無属性からの被ダメージ0.35倍 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 31 | 黒速攻木下 | SR | 黒速攻：黒属性に攻撃2.4倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 32 | 天使封殺木下 | SR | 天使封殺：天使に攻撃2.2倍＋50%で50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 33 | 宇宙砕き木下 | SR | 宇宙砕き：宇宙属性に攻撃2.5倍＋バリアブレイク | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 34 | 未来探査木下 | SR | 未来探査：宇宙属性に攻撃2倍・長射程 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 35 | 攻略隊長木下 | SR | 四属性対策：赤・黒・天使・宇宙に攻撃1.7倍 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 36 | 日本防衛木下 | SR | 日本防衛：無・赤属性に攻撃1.8倍、被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 37 | 日本制圧木下 | SSR | 日本制圧：無・赤・黒に攻撃2.2倍、被ダメージ0.55倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 38 | 未来制圧木下 | SSR | 未来制圧：天使・宇宙に攻撃2.3倍＋バリアブレイク | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 39 | 四属性討伐木下 | SSR | 四属性討伐：赤・黒・天使・宇宙に攻撃2.1倍＋50%で50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 40 | 銀河攻略木下 | SSR | 銀河攻略：宇宙属性に攻撃3倍＋バリアブレイク | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 41 | 最終攻略木下 | SSR | 全属性攻略：5属性に攻撃2倍・被ダメージ0.5倍＋バリアブレイク | `index.html` inline data; effect fields: strong, resist, barrierBreak | 定義確認 |
+| 42 | 宇宙決戦木下 | SSR | 宇宙決戦：宇宙属性に攻撃3倍＋バリアブレイク | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 43 | 波動木下 | SSR | 波動Lv3：攻撃後に波動Lv3を放つ。波動のダメージは攻撃力と同じ。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 44 | ファイティング木下 | LR | 三連攻撃：0.1秒間隔の三連撃。各攻撃で33%の確率で波動Lv3、33%の確率で0.5秒停止。波動にも停止判定。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 45 | 炎撃木下 | SSR | 炎撃・灼熱：赤属性に攻撃1.5倍。攻撃時40%の確率で敵を2秒間鈍足にする。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 46 | 水帝木下 | SSR | 水帝・凍流：攻撃時50%の確率で敵を1.5秒停止。射程が長く、遠距離から攻撃できる。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 47 | 大地木下 | SSR | 大地・鉄壁：50%の確率で受けるダメージを半減。攻撃時、敵を確実にノックバックさせる。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 48 | 疾風木下 | SSR | 疾風・連撃：攻撃間隔が短く、攻撃時30%の確率で追加攻撃。移動速度が高い。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 49 | 雷光木下 | SSR | 雷光・感電：攻撃時40%の確率で敵を1秒停止。さらに20%の確率で波動Lv3を放つ。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 50 | 木下&吉田 | LR | 二連撃・波動Lv5：2連続攻撃。1段目が当たると50%で敵を1秒停止。2段目で波動Lv5を放つ。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 51 | 千年に一歩歩く木下 | SSR | 千年に一歩：【専用能力】移動不可。感知射程800。150〜600の遠方範囲を攻撃し、150未満には攻撃不可。攻撃前に3秒間チャージする。チャージ中は専用モーションと攻撃範囲を表示。無・赤・黒に4倍… | `index.html` inline data; effect fields: strong | 定義確認 |
+| 52 | ヤバすぎ木下 | SSR | ヤバヤバLv2・停止無効・攻撃力低下無効：ヤバヤバLv2。停止と攻撃力低下を無効化する。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 53 | 呪木下 | SSR | 呪い・封印：100%の確率で4秒間呪い。呪われた敵は特殊能力を発動できない。30%の確率で2秒間、移動速度を50%にする。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 54 | 呪怨木下 | SSR | 怨念・弱体：40%の確率で4秒間、敵の攻撃力を50%にする。さらに60%の確率で4秒間呪う。自分は被ダメージ20%減少。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 55 | 呪詛木下 | SSR | 呪詛・鈍化：50%の確率で4秒間呪い。30%の確率で2秒間、移動速度を50%にする。呪われた敵への攻撃力は1.3倍。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 56 | 呪影木下 | SSR | 呪影・追撃：40%の確率で4秒間呪う。呪われた敵への攻撃力1.5倍。呪われた敵に20%の確率で1秒間鈍足。自分が呪われている間は攻撃力70%。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 57 | 呪王木下 | SSR | 呪王・重呪：100%の確率で3秒間呪い。40%の確率で3秒間、敵の攻撃力を50%にする。30%の確率で3秒間、移動速度を50%にする。呪われた敵への攻撃力1.4倍。波動無効・烈波無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 58 | 呪神木下 | LR | 呪神・大呪：100%の確率で6秒間呪い。呪われた敵は攻撃力70%、移動速度60%、特殊能力発動不可。呪われた敵への攻撃力1.5倍。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 59 | パーフェクト木下 | LR | 完全対宇宙決戦：呪い無効・波動無効。無/宇宙/赤に与えるダメージ3倍。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 60 | 前衛木下 | R | 前線維持：低コスト・短い再出撃時間で前線を維持する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 61 | 突撃木下 | R | 高速突撃：移動速度が高く、敵前線へ素早く接近する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 62 | 連撃木下 | SR | 二連撃：短い間隔で2回攻撃する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 63 | 機甲前線木下 | SSR | 古代掃討システム・機甲装甲：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。波動無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 64 | 電磁砲木下 | SSR | 古代掃討システム・電磁殲滅：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。攻撃後に波動Lv6。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 65 | 高速機動木下 | SSR | 古代掃討システム・高速機動：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。高速再出撃。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 66 | 古代掃討砲木下 | SSR | 古代掃討システム・長距離殲滅：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。攻撃後に波動Lv8。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 67 | 超装甲木下 | SSR | 古代掃討システム・超装甲：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。被ダメージをさらに30%軽減。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 68 | 機神木下 | LR | 古代掃討システム・機神：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。波動Lv10、停止・攻撃力低下・烈波無効。 | `index.html` inline data; effect fields: wave | 定義確認 |
+| 69 | 哲学の賢者ゾクラテス | LR | 哲学・三距離問答：射程1〜100は3200＋波動Lv2、101〜250は2000＋烈波Lv2、251〜600は1750＋黒・宇宙・無属性への射程低下・呪いを行う。波動反射・呪い無効・停止無効・烈波無効、… | `index.html` inline data; effect fields: wave, strong | 定義確認 |
+| 70 | 発明の賢者アルキメデェス | SSR | 発明・浮力機構：バリアブレイク・波動無効・被ダメージ30%軽減。攻撃時35%で1秒停止、20%で追加攻撃。 | `index.html` inline data; effect fields: barrierBreak | 定義確認 |
+| 71 | 星空の賢者ガリレオ・ガリレェン | SSR | 星空・観測眼：長射程。60%で2秒鈍足、30%で波動Lv3、宇宙に3倍ダメージ。 | `index.html` inline data; effect fields: wave, strong | 定義確認 |
+| 72 | 重力の賢者ニュトーン | SSR | 重力・落下法則：50%で1.5秒停止、30%で吹っ飛ばし、被ダメージ20%軽減。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 73 | 芸術の賢者レオナルド・ダ・ピンチ | SSR | 芸術・万能設計図：40%で1秒停止、30%で2秒鈍足、50%で被ダメージ半減、バリアブレイク。 | `index.html` inline data; effect fields: barrierBreak | 定義確認 |
+| 74 | 教えの賢者コウシィ | SSR | 教え・五徳：100%で4秒呪い、50%で4秒攻撃力50%低下、40%で2秒速度50%低下。呪い・停止・攻撃力低下無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 75 | フェニックス | 超激レア | 不死鳥の炎：攻撃時、命中した敵の数だけLv1烈波を発生。烈波は射程1〜200で、生成元の攻撃力と能力を引き継ぐ。古代・宇宙・天使に50%で3秒呪い。停止無効。鈍足・波動・烈波を無効化。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 76 | パンプキン木下 | 超激レア | パンプキンボム：黒・浮属性に攻撃1.8倍。攻撃時30%で2秒間鈍足。 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 77 | ワイバーン | 超激レア | 竜王の天翔：攻撃時100%で烈波Lv2。全属性へ3秒間の呪い・停止・鈍足。赤・天使・鋼・浮に4倍ダメージ、該当属性からの被ダメージ0.25倍。空中攻撃可能。呪い・停止・鈍足・波動・烈波無効。 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 78 | 富豪木下 | LR | 富豪の資産運用：場にいる間、敵撃破時のお金2倍・2秒ごとに150円獲得（各効果最大2体分まで重複）。呪い無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 79 | 異次元木下 | UR | 異次元の加護：浮いている敵・黒い敵にめっぽう強い。 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 80 | アイヴィ | 超激レア | 感情転移・魂喰い・烈波蓄積：感情転移、魂喰い、烈波蓄積。呪い・停止・攻撃力低下・鈍足・烈波・波動無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 81 | 吉田（ハロウィン） | 超激レア | ジャック・オー・スマッシュ：黒・浮属性に攻撃2倍。攻撃時35%で2秒間鈍足。 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
+| 82 | マッチョ木下（ハロウィン） | 超激レア | パンプキンアーマー：赤・黒属性からの被ダメージを軽減。 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 83 | 木下（野球・ハロウィン） | 超激レア | 満月ホームラン：浮属性に3倍ダメージ。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 84 | 異常木下（ハロウィン） | 超激レア | 呪われた月夜：攻撃時50%で3秒間呪い。黒・古代属性に攻撃1.8倍。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 85 | 木下（覚醒・ハロウィン） | 超激レア | トリック・オア・トリート：赤・浮・黒属性に攻撃2倍。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 86 | 超越木下・天翔 | SSR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 87 | 超越木下・冥王 | SSR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 88 | 超越木下・時空王 | SSR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 89 | 超越木下・創世神 | LR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 90 | 天使神:木下 | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 91 | 駆け出しの木下 | レア | 初陣の突撃：騎乗・悪天候減速軽減・攻撃時20%追加ダメージ（倍率2.1） | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 92 | 白銀の疾走者 | 激レア | 追い風の加護：騎乗・12秒周期で3秒速度1.4倍・向かい風軽減 | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 93 | 荒野の狙撃手 | 激レア | 精密射撃：騎乗・攻撃時30%追加射撃（倍率2.25） | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 94 | 砂塵の機巧騎手 | 激レア | 砂煙幕：騎乗・15秒周期で範囲320、3秒減速（速度0.62倍） | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 95 | 大地の調教師 | 超激レア | 騎手の手当て：騎乗・10秒周期で味方全体HP8%回復 | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 96 | 紅蓮の突撃騎手 | 超激レア | 紅蓮連走：騎乗・攻撃時25%追加攻撃・18秒周期で2.5秒速度1.65倍 | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 97 | 時渡りの旅人 | 超激レア | 時刻の蹄音：騎乗・20秒周期で範囲260に1.1秒停止 | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 98 | 黄金の王道騎手 | 超激レア | 王者の粘り：騎乗・HP50%以下で一度覚醒、能力倍率1.5 | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 99 | 黒嵐の競争者 | 伝説レア | 黒嵐の轟撃：騎乗・攻撃時20%追加攻撃、25秒周期の雷雨（範囲330・4秒） | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 100 | KBRの覇者・木下 | 伝説レア | 終着点を越えて：騎乗・走行時間成長、20秒周期特殊突撃（倍率1.5） | `KBR_CARDS` inline skill data; browser behavior still untested. | 定義確認 |
+| 101 | 狂乱の強化木下 | SSR | 狂乱強化・宇宙共鳴：編成中の宇宙属性1体につき攻撃力+15%（最大+100%）。天使・赤・浮いてる敵・黒に3倍ダメージ、同属性からの被ダメージ25%軽減。呪い・停止・烈波・吹っ飛ばす無効。攻撃時25%で烈… | `index.html` inline data; effect fields: strong, resist | 定義確認 |
+| 102 | 覇風 | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 103 | MiraiK | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
+| 104 | 狂乱のマッチョ木下 | SSR | 狂乱の双腕・覇気：味方全体：神話・天使・赤から受けるダメージ85%軽減、同属性への与ダメージ+150%、波動・停止・吹っ飛ばす・烈波無効。自身：1回の被ダメージは最大HPの7%まで。被弾ごとに防御力+7… | `index.html` inline data; effect fields: heal | 定義確認 |
+| 105 | 木下ガード | R | 堅実な装甲：全属性から受けるダメージを15%軽減する。 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 106 | 木下ランナー | R | 先行突撃：移動速度が高く、低コストで前線へ素早く到着する。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 107 | 木下スナイパー | R | 遠距離射撃：長めの射程から安定した単体攻撃を行う。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 108 | 赤対策木下 | R | 赤の足止め：赤属性の敵を30%の確率で2秒間、移動速度30%低下させる。 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 109 | 木下ブラスター | R | 小範囲攻撃：複数の敵をまとめて攻撃できる扱いやすい前衛。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 110 | 天使迎撃木下・改 | SR | 天使迎撃：天使属性に1.8倍のダメージを与える。 | `index.html` inline data; effect fields: strong | 定義確認 |
+| 111 | バリア割り木下 | SR | バリアブレイク：宇宙属性に少し強く、バリアを破壊できる。 | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
+| 112 | 木下ノックバック | SR | 押し返し：攻撃時20%の確率で敵を後退させる。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 113 | 木下サポーター | SR | 戦術妨害：攻撃時20%の確率で敵の移動速度を20%低下させる（2秒）。 | `index.html` inline data; effect fields: slow | 定義確認 |
+| 114 | 木下シールド隊長 | SR | 防衛指揮：全属性から受けるダメージを10%軽減する。 | `index.html` inline data; effect fields: resist | 定義確認 |
+| 115 | ノヴァ木下 | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
 | 116 | 創世木下 | UR | 37能力（攻撃追加効果・全体雷撃・連鎖・妨害・復活・編成効果・成長等） | `genesis.js` traced; `tests/genesis-kinoshita.test.js` checks 37 IDs/names and some source patterns, not all 37 runtime behaviors. Major description/runtime mismatches recorded below. | 実装追跡 |
 | 117 | 創世討伐兵器・零式 | UR | 創世木下対策能力（特効／耐性／砲撃） | `genesis.js` source trace; existing test assertions mostly source-pattern checks; behavior not run. | 実装追跡 |
 | 118 | ヒットマン木下 | 伝説レア | — | — | 未監査 |
