@@ -271,3 +271,10 @@ Priority for future fix (requires separate user authorization): align ID116 abil
 
 ### Correction to ability 10 timing detail
 The runtime calls are attackDown factor .65 for 6 seconds, slow factor .4 for 4 seconds, and interval doubling remains until its 10-second timestamp. The previous bullet's wording that movement reduction lasts 6 seconds was imprecise; exact source trace is 4 seconds for movement slow. This correction supersedes that timing detail.
+
+
+## PRISM six-character test-scope trace (IDs 122–127) — 2026-11-30
+- Re-read `prism.js` and `tests/prism-adaptation.test.js` on main. The module defines six PRISM characters, IDs 122–127 in the test fixture, each with six skill descriptions and an adaptation object. The test checks registration/count/rarity/series, ownership restoration, formation restoration, persistence, shop text, and ID order.
+- The PRISM-specific test does **not** simulate a hit, deterministic adaptation proc/failure, attribute matching, active duration expiry, cooldown, outgoing damage reduction, barrier break, or each character's other skill triggers. Those are not proven by the roster/ownership assertions.
+- Source-level descriptions and fields appear internally consistent for the adaptation factors (remaining-damage fractions) on the six records; no new confirmed mismatch found in this pass. This is not a behavioral pass.
+- Next coverage priority: deterministic battle-core tests for adaptation proc/no-proc, attribute state isolation, compound-trait match order, expiry, cooldown, and outgoing factor; then character-specific skill behavior tests for IDs 122–127. No game runtime changes.
