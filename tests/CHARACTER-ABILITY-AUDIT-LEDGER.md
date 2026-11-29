@@ -216,3 +216,18 @@ Validated against `supabase/functions/kwl-spectator-battle/character-data.json` 
 - Generic fields include strong/resist, slow, stop, curse, attack-down, knockback, critical, barrierBreak, wave/waveLevel/waveChance, damage caps/reduction/reflection, immunity, trait matching, and special modules.
 - Specialized fields include adaptation, genesis/genesisCounter, hastur, evilKinoshitaAlly, psychokinesis, zeusAlly, angelGod, novaBalance, haifuBalance, kbrMounted, muscle growth/hand systems, ivy transfer/surge, phoenix surge, MiraiK formation, void field, dimensional rend, causality reversal, and iceWyvern.
 - The existing `tests/ability-regression.test.js` is primarily common-helper checks and source assertions; dedicated suites exist for Genesis, Hitman/Ice Wyvern, Zeus, Hastur, Evil Kinoshita, PRISM adaptation, Psychokinesis, Wamuu, and KWL. Their presence does not mean each character's every trigger is tested.
+
+
+## Shared battle-core adaptation/status trace (2026-11-30)
+Source: `battle-core.js` on main, blob `74935656c5082dc1f3ad7e1db14c2e7b2dcf5fa0`.
+- Adaptation is resolved inside `calculateDamageTaken` only for positive incoming damage. It reads chance/duration/cooldown and per-attribute attacker traits; active state applies the stored incoming factor, and successful proc stores incoming/outgoing factors and a per-trait cooldown. Values are clamped to 0.05–1.0. It stops after first matching trait, so compound-attribute attacks adapt to the first trait in the attacker's trait string that qualifies.
+- Adaptation outgoing factor is applied in `calculateAttackDamage` against targets with a matching trait, using the first matching adaptation state that is still active. Expired state is ignored; cooldown state is separate.
+- Generic on-hit status processing (`resolveOnHitEffects`) supports slow, stop, curse, seal, attack-down, and knockback. It uses the injected random source, trait filters for the generic slow rule, immunity flags, and skips if the attacker is ability-sealed or Mythic attacking an Ice-Wyvern target.
+- Critical handling is in `calculateAttackDamage`; metal targets use the critical branch only, otherwise non-critical metal damage is fixed at 1. Critical chance and multiplier are sourced from ability data.
+- Damage mitigation applies resist trait multipliers, adaptation, optional damage-reduction proc, curse factor, then optional cap; `resolveDamage` subsequently absorbs barrier/power shield in configured order and applies remaining HP damage.
+- This trace is source inspection, not an engine integration test. Risks needing targeted tests: compound-trait order/coverage, chance boundaries (0 and 1), cooldown boundary, expiration boundary, sealed attacker, immunity flag aliases, and simultaneous barrier + power-shield absorption.
+
+## PRISM adaptation data/runtime reconciliation
+- IDs 122–127 definitions in `prism.js` are interpreted by the shared `battle-core.js` adaptation routine; the roster test confirms registration/data fields but does not simulate battle damage.
+- The adaptation descriptions for all six definitions appear numerically aligned with `chance/duration/cooldown/incomingFactor/outgoingFactor` after interpreting factors as remaining damage fractions: e.g. incomingFactor .65 = 35% reduction; outgoingFactor .70 = 30% less outgoing damage. This is source-level comparison only.
+- The common runtime stores cooldown separately for each attacker trait and allows an active trait state to apply before checking proc readiness. No confirmed defect recorded from this trace; behavioral verification is pending.
