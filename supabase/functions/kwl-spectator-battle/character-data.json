@@ -5667,7 +5667,121 @@
     ]
   },
   {
-    "id": 128,
+    "name": "サイコキネシス木下",
+    "cost": 1900,
+    "hp": 110000,
+    "atk": 119900,
+    "range": 50,
+    "spd": 4,
+    "interval": 7,
+    "recharge": 45,
+    "icon": "🌀",
+    "motion": "super",
+    "attackType": "area",
+    "kb": 20,
+    "trait": "赤",
+    "rarity": "UR",
+    "series": "PRISM木下s",
+    "limitedExchange": true,
+    "limitedExchangeSeries": "PRISM木下s",
+    "wave": true,
+    "waveLevel": 2,
+    "waveChance": 1,
+    "knockbackChance": 1,
+    "reflectImmune": true,
+    "waveImmune": true,
+    "attackDownImmune": true,
+    "sealImmune": true,
+    "powerSealImmune": true,
+    "curseImmune": true,
+    "stopImmune": true,
+    "slowImmune": true,
+    "warpImmune": true,
+    "surgeImmune": true,
+    "noFormationSpeedBuff": true,
+    "noPowerSeal": true,
+    "ability": {
+      "name": "超念動・20段反撃",
+      "desc": "出撃時に攻撃・妨害を1回無効化。ヒットバックするたびに無効化を再装填し、即時反撃を1回行う。反撃は波動Lv2・100%ふっとばし。神話・天使・氷属性に7倍ダメージ、被ダメージ60%軽減。パワーシール状態の敵に15倍ダメージ。反射・波動・攻撃力低下無効。UR以外の味方1体につき攻撃力10%上昇（最大50%）。5回ヒットバックごと攻撃力50%上昇（最大150%）。味方撃破時に最大HPの5%回復。1回の被ダメージは最大HPの10%。",
+      "strong": {
+        "神話": 7,
+        "天使": 7,
+        "氷": 7
+      },
+      "resist": {
+        "神話": 0.6,
+        "天使": 0.6,
+        "氷": 0.6
+      },
+      "wave": true,
+      "waveLevel": 2,
+      "waveChance": 1,
+      "knockbackChance": 1,
+      "reflectImmune": true,
+      "waveImmune": true,
+      "attackDownImmune": true,
+      "sealImmune": true,
+      "powerSealImmune": true,
+      "curseImmune": true,
+      "stopImmune": true,
+      "slowImmune": true,
+      "warpImmune": true,
+      "surgeImmune": true
+    },
+    "skills": [
+      {
+        "id": "psychokinesis_counter",
+        "name": "20段反撃",
+        "description": "ヒットバックごとに即時反撃を1回行う。通常攻撃間隔7秒を待たない。反撃は波動Lv2と100%ふっとばし。",
+        "trigger": "ヒットバック時"
+      },
+      {
+        "id": "psychokinesis_guard",
+        "name": "念動防壁",
+        "description": "出撃時とヒットバックごとに次の攻撃・妨害を1回無効化。1回の被ダメージ上限は最大HPの10%。",
+        "trigger": "出撃時／ヒットバック時"
+      },
+      {
+        "id": "psychokinesis_trait",
+        "name": "三属性超念動",
+        "description": "神話・天使・氷属性へ7倍ダメージ、対象属性からの被ダメージ60%軽減。",
+        "trigger": "対象属性との戦闘"
+      },
+      {
+        "id": "psychokinesis_seal",
+        "name": "封印破砕",
+        "description": "パワーシール状態の敵へ15倍ダメージ。パワーシールを受けない。",
+        "trigger": "パワーシール状態の敵への攻撃"
+      },
+      {
+        "id": "psychokinesis_formation",
+        "name": "UR以外の共鳴",
+        "description": "編成内のUR以外の味方1体につき攻撃力10%上昇。最大50%。",
+        "trigger": "編成時"
+      },
+      {
+        "id": "psychokinesis_growth",
+        "name": "反撃加速",
+        "description": "5回ヒットバックするごとに攻撃力50%上昇。最大150%。味方撃破時に最大HPの5%回復。",
+        "trigger": "ヒットバック／味方撃破"
+      },
+      {
+        "id": "psychokinesis_accel",
+        "name": "加速",
+        "description": "敵撃破時25%で移動速度+2を5秒間。クールタイム15秒。",
+        "trigger": "敵撃破",
+        "chance": 0.25,
+        "cooldown": 15
+      }
+    ],
+    "psychicShieldCharges": 1,
+    "psychicHitbacks": 0,
+    "psychicAttackBonus": 0,
+    "psychicCounter": true,
+    "id": 128
+  },
+  {
+    "id": 129,
     "name": "悪の木下",
     "cost": 1800,
     "hp": 500000,
