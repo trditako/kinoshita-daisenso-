@@ -239,3 +239,10 @@ Source: `battle-core.js` on main, blob `74935656c5082dc1f3ad7e1db14c2e7b2dcf5fa0
 - This means prior status wording suggesting 130 ability definitions were individually verified was too strong. Correct status: roster identity/index audit completed; ability-definition and battle-trigger audit remains partial. No gameplay fixes or merges have been made.
 - Verified shared battle-core test file includes deterministic checks for trait parsing, damage/resistance, criticals, adaptation first-hit/follow-up/expiry/cooldown, mitigation/caps, barrier/power-shield order, status effects, Ice Wyvern, and MiraiK special damage. This is test coverage for the shared engine, not all 130 character-specific abilities.
 - Next reliable route requires access to the embedded character-definition section(s) in `index.html` via a smaller exported source/segment or a repository checkout, then cross-reference all 130 IDs to ability implementations and add tests for uncovered cases.
+
+
+## Cross-check against KWL spectator mirror (2026-11-30)
+- Retrieved `supabase/functions/kwl-spectator-battle/character-data.json` as an accessible secondary data source. It contains 130 records, IDs 0–129, with an ability name/description for every record and structured ability fields for 120 records (10 appear description-only/basic or custom-runtime cases).
+- Cross-checked ID/name alignment against `character-roster.json`: all 130 IDs and names match.
+- Structural checks on this mirror: no duplicate IDs, no missing IDs, no duplicate names, no missing ability name/description, 20 second-form entries, and no numeric chance fields outside [0,1] detected by the basic scan.
+- **Scope limitation:** this is the KWL spectator mirror, not proven identical to the live browser game’s embedded definitions or runtime. These checks validate data shape and index alignment only; they do not prove each ability triggers correctly. It is now a useful cross-reference source for the next ID-by-ID implementation trace, but status remains partial.
