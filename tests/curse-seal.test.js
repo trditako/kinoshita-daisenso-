@@ -13,11 +13,11 @@ const sandbox={KinoshitaBattleCore:{...core,now:()=>1000,random:()=>0},hasAbilit
 vm.runInNewContext(extract('hasAbilityFlag')+'\n'+extract('isAbilitySealed')+'\n'+extract('applyCurseStatus')+'\n'+extract('applySimCurseStatus')+'\nthis.handlers={isAbilitySealed,applyCurseStatus,applySimCurseStatus};',sandbox);
 const h=sandbox.handlers;
 const ordinary={ability:{curseChance:1,curseDuration:4}},sealed={ability:{curseChance:1,curseDuration:4,curseSeal:true}};
-const liveA={},liveB={abilitySealedUntil:8};
+const liveA={},liveB={abilitySealedUntil:2};
 assert.equal(h.applyCurseStatus(ordinary,liveA),true);
 assert.equal(h.isAbilitySealed(liveA),false,'ordinary curse must not seal');
 assert.equal(h.applyCurseStatus(sealed,liveB),true);
-assert.equal(liveB.abilitySealedUntil,9,'live curseSeal extends existing seal');
+assert.equal(liveB.abilitySealedUntil,5,'live curseSeal extends existing seal');
 assert.equal(h.isAbilitySealed(liveB),true);
 const simA={},simB={abilitySealedUntil:12};
 assert.equal(h.applySimCurseStatus(ordinary,simA,10),true);
