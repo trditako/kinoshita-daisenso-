@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c7d7be851838bc73fd39cf03d69f50cf34497cde",
-  "generatedAt": "2026-11-27T16:11:25.362Z",
-  "count": 129,
+  "sourceCommit": "558ead977b5d5f0e0f8bfa22950e7498b61542dd",
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "count": 130,
   "characters": [
     {
       "id": 0,
@@ -1293,6 +1293,16 @@
       "eventReward": "悪の木下降臨",
       "rewardStage": "悪の木下降臨",
       "series": "悪の木下降臨クリア報酬"
+    },
+    {
+      "id": 129,
+      "name": "サイコキネシス木下",
+      "rarity": "UR",
+      "specialReward": false,
+      "chapterReward": null,
+      "eventReward": null,
+      "rewardStage": null,
+      "series": "PRISM木下s"
     }
   ],
   "eventRewards": [
