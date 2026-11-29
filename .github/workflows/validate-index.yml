@@ -24,6 +24,8 @@ on:
       - 'zeus.js'
       - 'hastur.js'
       - 'prism.js'
+      - 'psychokinesis.js'
+      - 'tests/psychokinesis.test.js'
       - 'tests/prism-adaptation.test.js'
       - 'wamuu.js'
       - 'tests/wamuu-trial.test.js'
@@ -108,6 +110,8 @@ jobs:
           node --check zeus.js
           node --check hastur.js
           node --check prism.js
+          node --check psychokinesis.js
+          node tests/psychokinesis.test.js
           node --check evil-kinoshita.js
           node tests/evil-kinoshita.test.js
           node tests/prism-adaptation.test.js
