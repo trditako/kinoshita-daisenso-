@@ -315,3 +315,9 @@ The runtime calls are attackDown factor .65 for 6 seconds, slow factor .4 for 4 
 - `wamuu.js` also is not a main-entrypoint script tag or roster-exporter injection. No conclusion about Wamuu behavior until locating any other intended loader/registration path.
 - Spectator mirror ability fields `evilKinoshitaAlly`, `haifuBalance`, `novaBalance`, `ignoreDefense`, `pierceDefense`, `powerSealImmune`, and `waveDamageFactor` have no literal references in the inspected main HTML, battle-core, or feature modules; this is a follow-up trace, not yet a confirmed live gameplay bug because the mirror may not represent the production runtime source.
 - No game code modified. No tests executed.
+
+
+## Status clarification — current ledger counts — 2026-11-30
+- The 130 table rows currently classify 116 as `定義確認`, 5 as `実装追跡` (IDs 116–120), and 9 as `実装追跡（未接続）` (IDs 121–129). These labels are not pass statuses.
+- In this session, separate-module source and test scopes were additionally inspected for IDs 121–129 (Hastur 121, PRISM 122–127, Evil 128, Psychokinesis 129); the live entrypoint integration is still unverified. For that reason, do not promote these nine to runtime-confirmed status based on module-only inspection.
+- The full structural cross-check establishes mirror/roster alignment only; it does not constitute all-character behavior verification. The remaining 116 characters have ability-definition review in the ledger but lack a completed per-character runtime trace/test in this audit.
