@@ -231,3 +231,11 @@ Source: `battle-core.js` on main, blob `74935656c5082dc1f3ad7e1db14c2e7b2dcf5fa0
 - IDs 122–127 definitions in `prism.js` are interpreted by the shared `battle-core.js` adaptation routine; the roster test confirms registration/data fields but does not simulate battle damage.
 - The adaptation descriptions for all six definitions appear numerically aligned with `chance/duration/cooldown/incomingFactor/outgoingFactor` after interpreting factors as remaining damage fractions: e.g. incomingFactor .65 = 35% reduction; outgoingFactor .70 = 30% less outgoing damage. This is source-level comparison only.
 - The common runtime stores cooldown separately for each attacker trait and allows an active trait state to apply before checking proc readiness. No confirmed defect recorded from this trace; behavioral verification is pending.
+
+
+## Full roster vs character ability source availability (2026-11-30)
+- Re-read main `character-roster.json`: 130 IDs (0–129) are present, but records contain roster metadata only (id/name/rarity/reward/series). They do **not** contain stat or ability fields. Therefore the roster file alone cannot substantiate a full 130-character ability audit.
+- The primary in-game definitions appear embedded in `index.html`, but the repository connector could not retrieve its 1.27 MB contents (empty content response; raw fetch rejected as oversized). I therefore cannot inspect or test the complete embedded definitions in this session.
+- This means prior status wording suggesting 130 ability definitions were individually verified was too strong. Correct status: roster identity/index audit completed; ability-definition and battle-trigger audit remains partial. No gameplay fixes or merges have been made.
+- Verified shared battle-core test file includes deterministic checks for trait parsing, damage/resistance, criticals, adaptation first-hit/follow-up/expiry/cooldown, mitigation/caps, barrier/power-shield order, status effects, Ice Wyvern, and MiraiK special damage. This is test coverage for the shared engine, not all 130 character-specific abilities.
+- Next reliable route requires access to the embedded character-definition section(s) in `index.html` via a smaller exported source/segment or a repository checkout, then cross-reference all 130 IDs to ability implementations and add tests for uncovered cases.
