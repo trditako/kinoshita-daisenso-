@@ -10,17 +10,18 @@ const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,c
  window:null, KinoshitaBattleCore:{now:()=>1000,random:()=>.1},
  syncOwnedCount(){},normalizeFormation(){},saveFormationStableNames(){},save(){},renderCards(){},renderFormation(){},renderGacha(){},
  hasCharacter(){return true;},activeCard(i){return cards[i];},setStatusMark(){statusCount++;},popup(){},attackEffect(){},
- allyWaveAttack(){waveCount++;},removeEnemy(){},removeUnit(u){u.removed=true;},hasAbilityFlag(){return false;},isAbilitySealed(){return false;},
- triggerKnockback(){return true;},damageAgainst(s,t,b){return b;},hit(t,d,s){t.hp=Math.max(0,t.hp-d);return d;},
+ allyWaveAttack(){waveCount++;},removeEnemy(){},removeUnit(u){u.removed=true;},hasAbilityFlag(){return false;},isAbilitySealed(u){return !!u?.abilitySealed;},
+ deploy(index){const u={...cards[index],cardIndex:index,hp:cards[index].hp,maxhp:cards[index].hp,isEnemy:false};units.push(u);return u;},
+ triggerKnockback(target){target.cd=.22;return true;},damageAgainst(s,t,b){return b;},hit(t,d,s){t.hp=Math.max(0,t.hp-d);return d;},
  applyHaifuFormationEffects(u){u.haifuFormationBuffApplied=true;u.haifuFormationAllyFactor=2;u.spd*=2;u.cardSpeed=u.spd;speedApplied++;}
 };
 context.window=context;vm.runInNewContext(fs.readFileSync('psychokinesis.js','utf8'),context);
 const c=cards[129];assert.equal(c.id,129,'Psychokinesis must be the newest registered character');assert.equal(c.name,'サイコキネシス木下');assert.equal(c.rarity,'UR');assert.equal(c.hp,110000);assert.equal(c.atk,119900);assert.equal(c.kb,20);assert.equal(c.interval,7);
-const u={...c,hp:c.hp,maxhp:c.hp,x:450,spd:c.spd,cardSpeed:c.spd,isEnemy:false,psychicShieldCharges:1,psychicHitbacks:0};units.push(u);
+const spawned=context.deploy(129);assert.equal(spawned.psychicShieldCharges,1,'deployment initializes the shield');assert.ok(statusCount>0,'deployment displays shield status');assert.equal(context.isAbilitySealed({...spawned,abilitySealed:true}),false,'power seal is ignored');const ordinary={name:'ordinary',abilitySealed:true};assert.equal(context.isAbilitySealed(ordinary),true,'seal still affects other characters');const u=spawned;u.x=450;u.spd=c.spd;u.cardSpeed=c.spd;u.psychicHitbacks=0;
 const enemy=enemies[0];
 context.hit(u,40000,enemy);assert.equal(u.hp,u.maxhp,'deployment shield negates first hit');assert.equal(u.psychicShieldCharges,0);
 context.hit(u,20000,enemy);assert.equal(u.hp,u.maxhp-11000,'incoming damage is capped at 10% max HP');
-context.triggerKnockback(u,enemy,u.hp+10000);assert.equal(u.psychicHitbacks,1);assert.equal(u.psychicShieldCharges,1,'hitback recharges shield');assert.equal(waveCount,1,'counter triggers a wave');assert.ok(enemy.hp<1000000,'hitback counter must damage its attacker even outside normal range');
+u.cd=6;context.triggerKnockback(u,enemy,u.hp+10000);assert.equal(u.cd,0,'hitback immediately resets attack cooldown');assert.equal(u.psychicHitbacks,1);assert.equal(u.psychicShieldCharges,1,'hitback recharges shield');assert.equal(waveCount,1,'counter triggers a wave');assert.ok(enemy.hp<1000000,'hitback counter must damage its attacker even outside normal range');
 assert.equal(context.damageAgainst(u,enemy,100),150,'five non-UR formation allies provide +50% attack');
 u.psychicHitbacks=5;assert.equal(context.damageAgainst(u,enemy,100),200,'five hitbacks add another +50% attack');
 const beforeHeal=u.hp;const ally={isEnemy:false,hp:0};context.removeUnit(ally);assert.equal(u.hp,beforeHeal+5500,'ally death heals 5% max HP');
