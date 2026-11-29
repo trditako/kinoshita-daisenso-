@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "9df94876646f812b4269eda1314ebf0cc8b86ca7",
-  "generatedAt": "2026-11-29T05:11:01.674Z",
+  "sourceCommit": "ef318a28af5da0bff9dad37a8359203cea9cf62f",
+  "generatedAt": "2026-11-29T08:13:00.860Z",
   "count": 130,
   "characters": [
     {
@@ -1382,7 +1382,7 @@
       "stageName": "最高神:ハスター降臨"
     },
     {
-      "id": 129,
+      "id": 128,
       "name": "悪の木下",
       "stageName": "悪の木下降臨"
     }
