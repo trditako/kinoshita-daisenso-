@@ -124,8 +124,8 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 113 | 木下サポーター | SR | — | — | 未監査 |
 | 114 | 木下シールド隊長 | SR | — | — | 未監査 |
 | 115 | ノヴァ木下 | UR | — | — | 未監査 |
-| 116 | 創世木下 | UR | — | — | 未監査 |
-| 117 | 創世討伐兵器・零式 | UR | — | — | 未監査 |
+| 116 | 創世木下 | UR | 37能力（攻撃追加効果・全体雷撃・連鎖・妨害・復活・編成効果・成長等） | `genesis.js` traced; `tests/genesis-kinoshita.test.js` checks 37 IDs/names and some source patterns, not all 37 runtime behaviors. Major description/runtime mismatches recorded below. | 実装追跡 |
+| 117 | 創世討伐兵器・零式 | UR | 創世木下対策能力（特効／耐性／砲撃） | `genesis.js` source trace; existing test assertions mostly source-pattern checks; behavior not run. | 実装追跡 |
 | 118 | ヒットマン木下 | 伝説レア | — | — | 未監査 |
 | 119 | アイスワイバーン | UR | — | — | 未監査 |
 | 120 | 最高神:ゼウス | UR | — | — | 未監査 |
@@ -155,3 +155,19 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 - **Test evidence inspected:** `tests/evil-kinoshita.test.js` includes assertions for robot shield, phase transitions, attack procs, portal behavior, ally servant, shared damage, final beam, and reward registration.
 - **Limitations:** test constructs fake DOM and mocks core engine methods, so it does not prove end-to-end browser rendering or battle-loop integration. Also contains hardcoded roster/version assertions that can become stale after unrelated roster updates.
 - **Next:** run suite and reconcile stale fixture/version assertions with current main without changing game version or weakening behavior assertions.
+
+
+## Third trace: ID 116 創世木下 (37 ability list)
+- **Status:** 実装追跡 only; tests were inspected but not executed.
+- **Coverage warning:** existing `tests/genesis-kinoshita.test.js` confirms definition count/IDs and selected code patterns, not runtime activation for every listed ability. The 37-item UI definition array is descriptive metadata; it is not itself proof that all effects work.
+- **Potential description/runtime mismatches requiring confirmation/fix (do not alter yet):**
+  - Ability 10 `全能の呪縛`: list describes attack/speed -50%, attack interval x2 for 10s; runtime applies attack factor 0.65 (35% reduction), slow factor 0.4 (60% reduction) for 6s/4s, interval x2 with 10s timestamp, and also curse.
+  - Ability 11 `能力封印`: list says 20% for 5s; runtime branch currently appears 10% for 3s.
+  - Ability 12 `重力支配`: list says 80% speed reduction for 5s; runtime uses factor 0.4 (60% reduction) for 3s.
+  - Ability 25 `災厄吸収`: list says 30% status immunity and 2% heal; inspect guard hook and verify whether probability/healing match; preliminary hook uses 50% chance for guarded debuffs and heals 5% for Genesis itself, rather than listed 30%/2%.
+  - Ability 28 `永劫拘束`: runtime 8% chance and 2s stop appears consistent.
+  - Ability 30 `空間封鎖`: UI says warp/movement seal 8s, runtime appears to route through ability-seal helper at 20%; confirm effect semantics and chance.
+  - Ability 31 `永久刻印`: damage-vulnerability timer is 6s but status mark is shown for 10s; verify UI timer accurately represents effect.
+  - Ability 33 `全軍蘇生`: runtime revives one ally once at 20%; confirm removal/death lifecycle.
+  - Ability 7 `不滅の創世`: runtime comment says 50% revive but code sets 25% max HP; description list says 25%, comment is stale.
+- **Scope note:** this is a source-trace discrepancy list, not yet confirmed runtime defects. Resolve with deterministic tests and then either align implementation to documented descriptions or update descriptions with owner-approved values.
