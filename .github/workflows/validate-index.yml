@@ -34,6 +34,7 @@ on:
       - 'tests/evil-kinoshita.test.js'
       - 'tests/hastur-stage.test.js'
       - 'tests/ai-roster-sync.test.js'
+      - 'tests/ability-regression.test.js'
       - 'scripts/export-character-roster.mjs'
       - 'character-roster.json'
       - 'supabase/functions/kwl-spectator-battle/character-data.json'
@@ -125,6 +126,7 @@ jobs:
           node tests/zeus-stage.test.js
           node tests/hastur-stage.test.js
           node tests/ai-roster-sync.test.js
+          node tests/ability-regression.test.js
       - name: Install pinned Playwright for runtime roster verification
         run: npm install --no-save playwright@1.56.1
       - name: Install Chromium for runtime roster verification
