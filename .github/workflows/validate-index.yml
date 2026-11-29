@@ -102,6 +102,7 @@ jobs:
           node --check battle-core.js
           node tests/battle-core.test.js
           node tests/castle-attack.test.js
+          node tests/curse-seal.test.js
           node --check kwl.js
           node tests/kwl-rehearsal.test.js
           node tests/kwl-server-rehearsal.test.js
@@ -126,7 +127,6 @@ jobs:
           node tests/zeus-stage.test.js
           node tests/hastur-stage.test.js
           node tests/ai-roster-sync.test.js
-          node tests/curse-seal.test.js
       - name: Install pinned Playwright for runtime roster verification
         run: npm install --no-save playwright@1.56.1
       - name: Install Chromium for runtime roster verification
