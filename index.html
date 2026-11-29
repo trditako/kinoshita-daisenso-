@@ -3174,6 +3174,14 @@ function formationBuffSummaryHTML(i){
  const haifuAllyFactor=haifuCtx?haifuCtx.allyFactor:1;
  const haifuSelfFactor=haifuCtx&&c.name==='覇風'?haifuCtx.selfFactor:1;
  const hasturCtx=hasturFormationContext();
+ let psychokinesisSummary='';
+ const psychokinesisIndex=formation.find(i=>(activeCard(i)||cards[i])?.name==='サイコキネシス木下');
+ if(psychokinesisIndex!==undefined){
+  const psychokinesisCard=activeCard(psychokinesisIndex)||cards[psychokinesisIndex];
+  const psychokinesisNonUrCount=haifuCtx?haifuCtx.nonUrCount:formation.filter(i=>(activeCard(i)||cards[i])?.rarity!=='UR').length;
+  const psychokinesisAttackBonus=Math.min(50,psychokinesisNonUrCount*10);
+  psychokinesisSummary='<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #0f766e;background:#ecfdf5"><h3>🌀 サイコキネシス木下の編成効果</h3><div><b>UR以外の味方：</b>'+psychokinesisNonUrCount+'体 → 攻撃力 +'+psychokinesisAttackBonus+'%（1体につき+10%、最大+50%）</div><div><b>無効：</b>パワーシール・覇風の移動速度上昇・覇風のパワーシールド</div><div><b>念動防壁：</b>出撃時に攻撃・妨害を1回無効。ヒットバックごとに再装填</div><div><b>被ダメージ上限：</b>1回につき最大HPの10%</div></article>';
+ }
  const hasturFactor=hasturCtx?(String(c.trait||'').includes('最高神')?hasturCtx.allyFactor*hasturCtx.highestFactor:hasturCtx.allyFactor):1;
  const miraiKAllyFactor=miraiKCtx&&entityHasTrait(c,'天使')?1.1:1;
  const isNova=c.name==='ノヴァ木下'&&!!c.ability?.modeSwitch;
@@ -3251,7 +3259,7 @@ function renderFormationBuffSummary(){
  const miraiKSummary=miraiKCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #a78bfa;background:#f5f3ff"><h3>🌗 MiraiKの編成バフ</h3><div><b>天使属性の味方：</b>HP・攻撃力・射程・移動速度など全ステータス +10%（攻撃間隔・再生産時間も1.1倍速で短縮）</div><div><b>MiraiK自身：</b>自身以外の天使属性 '+miraiKCtx.angelCount+'体 → 与ダメージ +'+Math.round((miraiKCtx.damageFactor-1)*100)+'%（最大+55%）</div></article>':'';
  const rageCtx=rageKinoshitaFormationContext();
  const rageSummary=rageCtx?'<article class="formationBuffCard" style="grid-column:1/-1;border:2px solid #7c3aed;background:#f5f3ff"><h3>🌌 狂乱の強化木下の編成・戦闘能力</h3><div><b>編成効果：</b>宇宙属性 '+rageCtx.cosmicCount+'体 → 攻撃力 +'+Math.round((rageCtx.attackFactor-1)*100)+'%（1体につき+15%、最大+100%）</div><div><b>戦闘中：</b>敵撃破ごとに攻撃力 +5%（最大+50%）・最大HPの1%回復。HP50%以上で攻撃力 +15%</div><div><b>特性：</b>天使・赤・浮・黒に3倍ダメージ。同属性からの被ダメージ25%軽減</div><div><b>耐性・攻撃：</b>呪い・停止・烈波・吹っ飛ばす無効。攻撃時25%で烈波Lv2</div></article>':'';
- el.innerHTML=angelGodSummary+novaSummary+haifuSummary+hasturSummary+miraiKSummary+rageSummary+(formation.map(i=>formationBuffSummaryHTML(i)).join('')||'<div style="grid-column:1/-1;text-align:center;padding:12px;color:#64748b;background:#f8fafc;border-radius:8px">編成キャラを追加すると、ステータスとバフがここに表示されます。</div>');
+ el.innerHTML=angelGodSummary+novaSummary+psychokinesisSummary+haifuSummary+hasturSummary+miraiKSummary+rageSummary+(formation.map(i=>formationBuffSummaryHTML(i)).join('')||'<div style="grid-column:1/-1;text-align:center;padding:12px;color:#64748b;background:#f8fafc;border-radius:8px">編成キャラを追加すると、ステータスとバフがここに表示されます。</div>');
 }
 function renderFormation(){
  normalizeFormation();
