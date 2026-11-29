@@ -201,3 +201,18 @@ Validated against `supabase/functions/kwl-spectator-battle/character-data.json` 
 - High outliers requiring future balance review, not ability-audit changes: 悪の木下 HP500,000; サイコキネシス木下 attack119,900/speed4; 創世討伐兵器・零式 range900; 天使神 recharge320. No changes made.
 - Roster rarity remains 未設定 for IDs 0–9; runtime behavior is not affected by this metadata check, but the source rarity needs confirmation.
 - This file is generated with exporter-injected modules, so its 130-card completeness does **not** prove the live `index.html` loads all 130. See production entrypoint gap above.
+
+
+## Shared runtime processing trace (main entrypoint)
+- `applyAbility` calls common `resolveOnHitEffects` and copies resolved slow/stop/curse/attack-down timestamps/factors to the target. The helper applies status chance, duration, factor and target trait gates; checks immunity flags; knockback has its own gate; sealed attackers and Mythic-vs-Ice-Wyvern restrictions short-circuit.
+- `applySlow` separately checks target immunity and trait match. `applyCurseStatus` checks curse immunity and Mythic/Ice-Wyvern restriction.
+- `calculateAttackDamage` handles critical and metal-target rules, kill stacks, HP threshold bonuses, Mythic domain, and special attacker modifiers.
+- `hit` handles barrier break before other damage resolution, then character-specific mitigation/transfer and hit processing; barrier break is ignored if attacker/ability-source is sealed.
+- `allyWaveAttack` / `enemyWaveAttack` calculate wave reach from the actual hit location, filter flying/immune targets, honor reflection, and optionally carry effects. This path is shared across many characters.
+- These common routines are source-traced only. Existing tests include helper-level assertions and source-pattern checks, but no full browser-battle test for all 130 characters. **No claim of full trigger verification.**
+
+## Data-field coverage index
+- Runtime `ability` object has 114 distinct keys across the roster (including nested trait multipliers, immunity flags, special modules, and descriptive metadata). A per-character key matrix is derivable from the 130-card JSON.
+- Generic fields include strong/resist, slow, stop, curse, attack-down, knockback, critical, barrierBreak, wave/waveLevel/waveChance, damage caps/reduction/reflection, immunity, trait matching, and special modules.
+- Specialized fields include adaptation, genesis/genesisCounter, hastur, evilKinoshitaAlly, psychokinesis, zeusAlly, angelGod, novaBalance, haifuBalance, kbrMounted, muscle growth/hand systems, ivy transfer/surge, phoenix surge, MiraiK formation, void field, dimensional rend, causality reversal, and iceWyvern.
+- The existing `tests/ability-regression.test.js` is primarily common-helper checks and source assertions; dedicated suites exist for Genesis, Hitman/Ice Wyvern, Zeus, Hastur, Evil Kinoshita, PRISM adaptation, Psychokinesis, Wamuu, and KWL. Their presence does not mean each character's every trigger is tested.
