@@ -8,29 +8,29 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 
 | ID | Character | Rarity (roster) | Ability key/name(s) | Evidence / test reference | Status |
 |---:|---|---|---|---|
-| 0 | 木下 | 未設定 | 基本攻撃：特殊能力なし | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 1 | 強化木下 | 未設定 | 赤にめっぽう強い：赤属性への攻撃1.5倍・被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
-| 2 | マッチョ木下 | 未設定 | 赤に撃たれ強い：赤属性からの被ダメージ0.4倍 | `index.html` inline data; effect fields: resist | 定義確認 |
-| 3 | 木下（野球） | 未設定 | 赤に超ダメージ：赤属性への攻撃2.2倍 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 4 | 木下（覚醒） | 未設定 | 赤を遅くする：攻撃時50%で赤属性を40%減速・2.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
-| 5 | 木下（忍者） | 未設定 | 高速再出撃：再生時間が短め。攻撃時25%で敵を20%減速・1.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
-| 6 | 木下（博士） | 未設定 | 範囲攻撃＋赤妨害：攻撃対象の周囲にも60%ダメージ。赤には35%で40%減速・3秒 | `index.html` inline data; effect fields: splash, slow | 定義確認 |
-| 7 | 木下（ロボ） | 未設定 | 装甲：全属性からの被ダメージ0.75倍 | `index.html` inline data; effect fields: resist | 定義確認 |
-| 8 | 木下（王） | 未設定 | 王の威圧：攻撃時35%で全敵を20%減速・2秒 | `index.html` inline data; effect fields: slow | 定義確認 |
-| 9 | 木下（超覚醒） | 未設定 | 超覚醒：赤に超ダメージ＋攻撃時40%で赤を50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
-| 10 | 森の守護木下 | R | 自然の加護：無属性の敵への攻撃1.35倍 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 11 | 森の杖木下 | SR | 後方狙い：無属性の敵への攻撃1.6倍 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 12 | 森王木下 | SSR | 森王の号令：攻撃時35%で敵全体を25%減速・2.5秒 | `index.html` inline data; effect fields: slow | 定義確認 |
-| 13 | 木下（電脳） | R | 解析：攻撃時25%で敵の攻撃間隔を一時的に遅くする | `index.html` inline data; effect fields: slow | 定義確認 |
-| 14 | 木下（ドローン） | SR | 空中観測：浮属性の敵に攻撃1.8倍 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 15 | 木下（AI） | SSR | 戦術演算：全属性からの被ダメージ0.8倍＋攻撃時30%で20%減速・2秒 | `index.html` inline data; effect fields: resist, slow | 定義確認 |
-| 16 | 星読み木下 | R | 星読み：赤属性の敵への攻撃1.4倍 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 17 | 流星木下 | SR | 流星落とし：攻撃時40%で敵を後退させる強力な一撃 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 18 | 星王木下 | SSR | 星王の輝き：赤属性に2倍の攻撃＋攻撃時35%で50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
-| 19 | 狂乱の木下 | SSR | 狂乱の猛攻：攻撃力が高く、攻撃時30%で敵を後退させる | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 20 | 突撃ハーランド木下 | SR | 突撃ハーランド：高速で前線へ進み、範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 21 | 異常木下 | SSR | 異常な力：高HP・高火力・超長射程の単体攻撃 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 22 | 吉田 | SR | 吉田の一撃：短い再出撃時間で範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 0 | 木下 | 未設定 | 基本攻撃：特殊能力なし | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 1 | 強化木下 | 未設定 | 赤にめっぽう強い：赤属性への攻撃1.5倍・被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 実装追跡（未実機） |
+| 2 | マッチョ木下 | 未設定 | 赤に撃たれ強い：赤属性からの被ダメージ0.4倍 | `index.html` inline data; effect fields: resist | 実装追跡（未実機） |
+| 3 | 木下（野球） | 未設定 | 赤に超ダメージ：赤属性への攻撃2.2倍 | `index.html` inline data; effect fields: strong | 実装追跡（未実機） |
+| 4 | 木下（覚醒） | 未設定 | 赤を遅くする：攻撃時50%で赤属性を40%減速・2.5秒 | `index.html` inline data; effect fields: slow | 実装追跡（未実機） |
+| 5 | 木下（忍者） | 未設定 | 高速再出撃：再生時間が短め。攻撃時25%で敵を20%減速・1.5秒 | `index.html` inline data; effect fields: slow | 実装追跡（未実機） |
+| 6 | 木下（博士） | 未設定 | 範囲攻撃＋赤妨害：攻撃対象の周囲にも60%ダメージ。赤には35%で40%減速・3秒 | `index.html` inline data; effect fields: splash, slow | 実装追跡（未実機） |
+| 7 | 木下（ロボ） | 未設定 | 装甲：全属性からの被ダメージ0.75倍 | `index.html` inline data; effect fields: resist | 実装追跡（未実機） |
+| 8 | 木下（王） | 未設定 | 王の威圧：攻撃時35%で全敵を20%減速・2秒 | `index.html` inline data; effect fields: slow | 実装追跡（未実機） |
+| 9 | 木下（超覚醒） | 未設定 | 超覚醒：赤に超ダメージ＋攻撃時40%で赤を50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 実装追跡（未実機） |
+| 10 | 森の守護木下 | R | 自然の加護：無属性の敵への攻撃1.35倍 | `index.html` inline data; effect fields: strong | 実装追跡（未実機） |
+| 11 | 森の杖木下 | SR | 後方狙い：無属性の敵への攻撃1.6倍 | `index.html` inline data; effect fields: strong | 実装追跡（未実機） |
+| 12 | 森王木下 | SSR | 森王の号令：攻撃時35%で敵全体を25%減速・2.5秒 | `index.html` inline data; effect fields: slow | 実装追跡（未実機） |
+| 13 | 木下（電脳） | R | 解析：攻撃時25%で敵の攻撃間隔を一時的に遅くする | `index.html` inline data; effect fields: slow | 実装追跡（未実機） |
+| 14 | 木下（ドローン） | SR | 空中観測：浮属性の敵に攻撃1.8倍 | `index.html` inline data; effect fields: strong | 実装追跡（未実機） |
+| 15 | 木下（AI） | SSR | 戦術演算：全属性からの被ダメージ0.8倍＋攻撃時30%で20%減速・2秒 | `index.html` inline data; effect fields: resist, slow | 実装追跡（未実機） |
+| 16 | 星読み木下 | R | 星読み：赤属性の敵への攻撃1.4倍 | `index.html` inline data; effect fields: strong | 実装追跡（未実機） |
+| 17 | 流星木下 | SR | 流星落とし：攻撃時40%で敵を後退させる強力な一撃 | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 18 | 星王木下 | SSR | 星王の輝き：赤属性に2倍の攻撃＋攻撃時35%で50%減速・3秒 | `index.html` inline data; effect fields: strong, slow | 実装追跡（未実機） |
+| 19 | 狂乱の木下 | SSR | 狂乱の猛攻：攻撃力が高く、攻撃時30%で敵を後退させる | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 20 | 突撃ハーランド木下 | SR | 突撃ハーランド：高速で前線へ進み、範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 21 | 異常木下 | SSR | 異常な力：高HP・高火力・超長射程の単体攻撃 | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 22 | 吉田 | SR | 吉田の一撃：短い再出撃時間で範囲攻撃を行う | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
 | 23 | 対無木下 | R | 無属性特効：無属性に攻撃1.8倍・被ダメージ0.6倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
 | 24 | 赤狩り木下 | R | 赤属性特効：赤属性に攻撃2倍・被ダメージ0.5倍 | `index.html` inline data; effect fields: strong, resist | 定義確認 |
 | 25 | 黒追撃木下 | R | 黒追撃：黒属性に攻撃2倍＋攻撃時40%で40%減速・2秒 | `index.html` inline data; effect fields: strong, slow | 定義確認 |
@@ -68,9 +68,9 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 57 | 呪王木下 | SSR | 呪王・重呪：100%の確率で3秒間呪い。40%の確率で3秒間、敵の攻撃力を50%にする。30%の確率で3秒間、移動速度を50%にする。呪われた敵への攻撃力1.4倍。波動無効・烈波無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
 | 58 | 呪神木下 | LR | 呪神・大呪：100%の確率で6秒間呪い。呪われた敵は攻撃力70%、移動速度60%、特殊能力発動不可。呪われた敵への攻撃力1.5倍。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
 | 59 | パーフェクト木下 | LR | 完全対宇宙決戦：呪い無効・波動無効。無/宇宙/赤に与えるダメージ3倍。 | `index.html` inline data; effect fields: strong | 定義確認 |
-| 60 | 前衛木下 | R | 前線維持：低コスト・短い再出撃時間で前線を維持する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 61 | 突撃木下 | R | 高速突撃：移動速度が高く、敵前線へ素早く接近する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 62 | 連撃木下 | SR | 二連撃：短い間隔で2回攻撃する | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 60 | 前衛木下 | R | 前線維持：低コスト・短い再出撃時間で前線を維持する | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 61 | 突撃木下 | R | 高速突撃：移動速度が高く、敵前線へ素早く接近する | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 62 | 連撃木下 | SR | 二連撃：短い間隔で2回攻撃する | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
 | 63 | 機甲前線木下 | SSR | 古代掃討システム・機甲装甲：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。波動無効。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
 | 64 | 電磁砲木下 | SSR | 古代掃討システム・電磁殲滅：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。攻撃後に波動Lv6。 | `index.html` inline data; effect fields: wave | 定義確認 |
 | 65 | 高速機動木下 | SSR | 古代掃討システム・高速機動：古代に6倍ダメージ・古代からの被ダメージ0.15倍。古代以外への攻撃0.35倍・古代以外からの被ダメージ2.5倍。高速再出撃。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
@@ -114,10 +114,10 @@ For each character, add exact ability key/name, behavior evidence, test file/tes
 | 103 | MiraiK | UR | 次元断裂：攻撃が命中するたび、通常攻撃とは別に対象の命中後の現在HPの2%を追加ダメージとして与える。通常敵への追加ダメージに固定上限はない。ボス扱いの敵には1回あたり最大8,000の上限が適用… | `index.html` inline data; effect fields: heal, strong, resist, resist, strong | 定義確認 |
 | 104 | 狂乱のマッチョ木下 | SSR | 狂乱の双腕・覇気：味方全体：神話・天使・赤から受けるダメージ85%軽減、同属性への与ダメージ+150%、波動・停止・吹っ飛ばす・烈波無効。自身：1回の被ダメージは最大HPの7%まで。被弾ごとに防御力+7… | `index.html` inline data; effect fields: heal | 定義確認 |
 | 105 | 木下ガード | R | 堅実な装甲：全属性から受けるダメージを15%軽減する。 | `index.html` inline data; effect fields: resist | 定義確認 |
-| 106 | 木下ランナー | R | 先行突撃：移動速度が高く、低コストで前線へ素早く到着する。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
-| 107 | 木下スナイパー | R | 遠距離射撃：長めの射程から安定した単体攻撃を行う。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 106 | 木下ランナー | R | 先行突撃：移動速度が高く、低コストで前線へ素早く到着する。 | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
+| 107 | 木下スナイパー | R | 遠距離射撃：長めの射程から安定した単体攻撃を行う。 | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
 | 108 | 赤対策木下 | R | 赤の足止め：赤属性の敵を30%の確率で2秒間、移動速度30%低下させる。 | `index.html` inline data; effect fields: slow | 定義確認 |
-| 109 | 木下ブラスター | R | 小範囲攻撃：複数の敵をまとめて攻撃できる扱いやすい前衛。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
+| 109 | 木下ブラスター | R | 小範囲攻撃：複数の敵をまとめて攻撃できる扱いやすい前衛。 | `index.html` inline data; effect fields: custom runtime/description-only | 実装追跡（未実機） |
 | 110 | 天使迎撃木下・改 | SR | 天使迎撃：天使属性に1.8倍のダメージを与える。 | `index.html` inline data; effect fields: strong | 定義確認 |
 | 111 | バリア割り木下 | SR | バリアブレイク：宇宙属性に少し強く、バリアを破壊できる。 | `index.html` inline data; effect fields: strong, barrierBreak | 定義確認 |
 | 112 | 木下ノックバック | SR | 押し返し：攻撃時20%の確率で敵を後退させる。 | `index.html` inline data; effect fields: custom runtime/description-only | 定義確認 |
@@ -336,3 +336,11 @@ The runtime calls are attackDown factor .65 for 6 seconds, slow factor .4 for 4 
 - However the main live inline card definition and active functions remain at pre-rebalance values: card ability text/fields still self +35%/max+200%, team +35%/max+95%, shield ratio .8, strong 8x, wave Lv5; `haifuFormationContext()` still returns `.35` per UR capped `.95` and `.35` per non-UR capped `2`; `applyHaifuFormationEffects()` still gives shield `haifuEffectiveAttack(ctx)*.8`. The live card is later overwritten by `rebalanceHaifuCard` to `{hp:49725,atk:11250}`, whereas the `hastur.js` patch sets `{hp:49725,atk:6000}`.
 - The `hastur.js` module contains `postKwlBalance` patches for 7 existing characters (狂乱のマッチョ木下, 超越木下・創世神, 覇風, アイスワイバーン, ノヴァ木下, MiraiK, 天使神:木下) and applies them to `cards` if loaded. Main `index.html` has no `hastur.js` script tag and no `postKwlBalance` code. The roster exporter loads `hastur.js` manually. Thus these patches are not applied by the ordinary main entrypoint; confirmed source integration mismatch, not a test result. This may affect the intended rebalance for those targets; exact live-card availability/values should be checked in a browser before repair.
 - This is a confirmed source/update-log/runtime-wiring discrepancy. No gameplay change made; do not auto-fix in the audit PR.
+
+
+## IDs 0–22, 60–62, 106–109 source-level trace — 2026-11-30
+- IDs 0–19 inline base abilities: traced structured fields for trait multipliers/resistance, slow chance/factor/duration, splash, knockback chance, and basic definitions against main runtime/common handlers. No mismatch found in the checked descriptions/config values. Generic battle tests exist, but none were executed.
+- IDs 20–22 chapter rewards: source defines Harland as low-cost/high-speed area attacker, Anomaly as long-range/high-stat single-target, and Yoshida as low-cost/short-recharge area attacker; second-form data is present for all three. Harland's second form has structured strong/resist, wave, surge, stop, slow, attack-down, curse, seal, and guaranteed knockback fields; Anomaly second form includes air attack, trait strong/resist, wave/surge and stop; Yoshida second form has zombie strong and zombie-killer plus immunities. Source definitions and generic field handlers traced; not battle-run.
+- IDs 60–62: source data matches their role descriptions via cost/recharge/speed and `multiAttack` for ID62. IDs 106, 107, 109 similarly match runner speed, sniper range, and blaster area attack. These descriptions are descriptive role/stat abilities rather than bespoke probability triggers; no source mismatch found in this pass.
+- ID17 and ID19 knockback chance fields (.4 and .3) align with their descriptions and shared knockback handler.
+- These rows are marked `実装追跡（未実機）` to distinguish source trace from behavioral/browser verification. No game code changed.
