@@ -246,3 +246,9 @@ Source: `battle-core.js` on main, blob `74935656c5082dc1f3ad7e1db14c2e7b2dcf5fa0
 - Cross-checked ID/name alignment against `character-roster.json`: all 130 IDs and names match.
 - Structural checks on this mirror: no duplicate IDs, no missing IDs, no duplicate names, no missing ability name/description, 20 second-form entries, and no numeric chance fields outside [0,1] detected by the basic scan.
 - **Scope limitation:** this is the KWL spectator mirror, not proven identical to the live browser game’s embedded definitions or runtime. These checks validate data shape and index alignment only; they do not prove each ability triggers correctly. It is now a useful cross-reference source for the next ID-by-ID implementation trace, but status remains partial.
+
+
+## Specialized-field trace from accessible source modules (2026-11-30)
+- Followed up the nine fields not referenced in the KWL spectator engine: `haifuBalance`, `novaBalance`, the five `genesisCounter*` fields, `evilKinoshitaAlly`, and `powerSealImmune`.
+- Source references found: `hastur.js` (haifuBalance/novaBalance), `genesis.js` (all genesisCounter fields), `evil-kinoshita.js` (evilKinoshitaAlly), and `psychokinesis.js` (powerSealImmune). These are dedicated implementation modules, so the spectator engine absence is not evidence of a missing implementation.
+- Result: no confirmed missing implementation from this trace. Still pending: full live-game call-path verification and behavioral tests for each specialized field.
