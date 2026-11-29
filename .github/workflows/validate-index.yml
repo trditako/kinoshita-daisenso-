@@ -103,6 +103,7 @@ jobs:
           node tests/battle-core.test.js
           node tests/castle-attack.test.js
           node tests/curse-seal.test.js
+          node tests/curse-seal.test.js
           node --check kwl.js
           node tests/kwl-rehearsal.test.js
           node tests/kwl-server-rehearsal.test.js
