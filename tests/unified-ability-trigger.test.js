@@ -88,3 +88,20 @@ assert.equal(deadTargetStatus.knockback,0,'dead targets are not knocked back');
 const sealedStatus=core.resolveOnHitEffects({attacker:{hp:100,cursedUntil:11},target:{hp:100},ability:statusAbility,time:10,random:()=>0});
 assert.deepEqual(sealedStatus.effects,[],'sealed attacker cannot apply statuses');
 console.log('Shared on-hit status resolver regression tests passed');
+
+
+// Live-source integration guard: ensure the current index.html applyAbility pipeline still routes
+// common status effects through battle-core without changing its surrounding special-case order.
+const fs=require('node:fs');
+const gameSource=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+const applyAbilityStart=gameSource.indexOf('function applyAbility(');
+const applyAbilityEnd=gameSource.indexOf('\\nfunction applyGlobalSlow',applyAbilityStart);
+assert.ok(applyAbilityStart>=0&&applyAbilityEnd>applyAbilityStart,'live applyAbility function found');
+const liveApplyAbility=gameSource.slice(applyAbilityStart,applyAbilityEnd);
+assert.ok(liveApplyAbility.includes('KinoshitaBattleCore.resolveOnHitEffects'),'applyAbility calls shared status resolver');
+assert.ok(liveApplyAbility.includes('const sharedAbility={...a,curseChance:0}'),'legacy curse is excluded from shared resolver to avoid duplicate application');
+assert.ok(liveApplyAbility.includes('applyCurseStatus(u,target)'),'legacy curse application remains before common resolver');
+for(const field of ['slowUntil','slowFactor','stopUntil','cursedUntil','attackDownUntil','attackDownFactor'])assert.ok(liveApplyAbility.includes('target.'+field+'=status.'+field),'status field copied back: '+field);
+for(const mark of ['停止','速度低下','能力封印','攻撃力低下'])assert.ok(liveApplyAbility.includes(mark),'status visual mark retained: '+mark);
+for(const special of ['isSocrates','MiraiK','a.splash'])assert.ok(liveApplyAbility.includes(special),'special-case branch retained: '+special);
+console.log('Live applyAbility source integration guards passed');
