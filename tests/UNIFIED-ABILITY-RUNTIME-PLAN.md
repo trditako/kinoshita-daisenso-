@@ -23,8 +23,10 @@ See `UNIFIED-CHARACTER-MIGRATION-CATALOG.json`. It is generated from the roster 
 
 ## Current status
 - Shared resolver, definition validator and effect dispatcher are additive to battle-core.
-- Tests authored for trigger and dispatch contracts, but not executed in this environment.
+- CI executed the trigger/dispatch contract tests on Node 20; all passed. Deterministic regression tests also cover the shared on-hit status resolver (slow/stop/curse/seal/attack-down/knockback, immunities, dead targets, and sealed actors).
 - Catalog contains 130 roster rows; all are pending source-level review and live-runtime migration.
 - No character has yet been marked migrated.
-- No live battle code is wired to this new interface; no gameplay behavior has changed.
+- The first migration candidate is the generic on-hit status segment inside `applyAbility`, but it is not yet wired. `applyCurseStatus` currently runs before that segment and `curseChance` is intentionally zeroed in the shared resolver to prevent duplicate curse application; special character branches and visual/status-mark side effects must remain in the same order.
+- No live battle code is wired to the new activation/dispatch interface; no gameplay behavior has changed.
+- The separate repository JavaScript validation workflow is currently failing at `tests/kwl-rehearsal.test.js:8` (`game version updated`), an existing KWL assertion. This must be resolved/understood before merge.
 - Draft PR; do not merge yet.
