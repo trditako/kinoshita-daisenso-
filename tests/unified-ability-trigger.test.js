@@ -65,3 +65,10 @@ assert.equal(invalidRuntime.activations.length,0,'invalid probability/cooldown d
 const protoDispatch=core.dispatchAbilityEffects({activations:[{key:'toString',ability:{},event:'onHit',target}]},{},{target});
 assert.deepEqual(protoDispatch.missing,['toString'],'prototype properties are not treated as ability handlers');
 console.log('Invalid runtime definitions and safe handler lookup tests passed');
+
+const keySafety=core.resolveAbilityTriggers({actor,target,event:'onHit',time:5,abilities:[
+ {id:'__proto__',trigger:'onHit',cooldown:2}
+]});
+assert.equal(keySafety.cooldowns['__proto__'],7,'special ability keys are stored safely');
+assert.equal(Object.getPrototypeOf(keySafety.cooldowns),null,'cooldown map has no inherited keys');
+console.log('Cooldown key safety test passed');
