@@ -26,3 +26,19 @@ assert.equal(core.resolveAbilityTriggers({actor:{hp:100,cursedUntil:21},target,a
 assert.equal(core.resolveAbilityTriggers({actor,target,abilities,event:'wrong',time:20}).activations.length,0);
 assert.equal(core.resolveAbilityTriggers({actor,target,abilities,event:'onHit',time:20,random:()=>.99}).activations.some(x=>x.key==='chance'),false);
 console.log('Unified ability trigger contract tests passed');
+
+const validation=core.validateAbilityTriggerDefinitions([
+ {id:'ok',trigger:'onHit',chance:0.4,cooldown:2,targetTrait:['赤','黒']},
+ {id:'duplicate',trigger:'onHit'},
+ {id:'duplicate',trigger:'onHit',chance:1.5,cooldown:-1},
+ {id:'missing-event',chance:.2},
+ null
+]);
+assert.equal(validation.valid,false);
+assert.ok(validation.issues.some(x=>x.code==='duplicate-key'));
+assert.ok(validation.issues.some(x=>x.code==='chance-out-of-range'));
+assert.ok(validation.issues.some(x=>x.code==='invalid-cooldown'));
+assert.ok(validation.issues.some(x=>x.code==='missing-event'));
+assert.ok(validation.issues.some(x=>x.code==='invalid-definition'));
+assert.equal(core.validateAbilityTriggerDefinitions([{id:'clean',trigger:'onHit',chance:1,cooldown:0}]).valid,true);
+console.log('Ability catalog validation tests passed');
