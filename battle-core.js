@@ -289,12 +289,13 @@
       if(time<readyAt)continue;
       if(ability.targetTrait&&!matchesTrait(target,ability.targetTrait))continue;
       if(ability.actorTrait&&!matchesTrait(actor,ability.actorTrait))continue;
-      const chance=Math.max(0,Math.min(1,Number(ability.chance??1)));
-      if(!Number.isFinite(chance)||chance<=0)continue;
-      if(chance<1&&random()>=chance)continue;
+      const rawChance=Number(ability.chance??1);
+      if(!Number.isFinite(rawChance)||rawChance<0||rawChance>1||rawChance===0)continue;
+      if(rawChance<1&&random()>=rawChance)continue;
+      const rawCooldown=Number(ability.cooldown??0);
+      if(!Number.isFinite(rawCooldown)||rawCooldown<0)continue;
       activations.push({key,ability,event,target});
-      const cooldown=Math.max(0,Number(ability.cooldown)||0);
-      if(cooldown>0)cooldowns[key]=time+cooldown;
+      if(rawCooldown>0)cooldowns[key]=time+rawCooldown;
       if(ability.oncePerBattle)once.add(key);
     }
     return {activations,cooldowns,once:[...once]};
@@ -303,7 +304,9 @@
     const activations=Array.isArray(activationResult?.activations)?activationResult.activations:[],registry=handlers&&typeof handlers==='object'?handlers:{};
     const results=[],errors=[],missing=[];
     for(const activation of activations){
-      const handler=registry[activation.key]||registry[activation.ability?.effectId];
+      const key=activation.key,effectId=activation.ability?.effectId;
+      const handler=(Object.prototype.hasOwnProperty.call(registry,key)&&registry[key])||
+        (effectId!==undefined&&Object.prototype.hasOwnProperty.call(registry,effectId)&&registry[effectId]);
       if(typeof handler!=='function'){missing.push(activation.key);continue;}
       try{results.push({key:activation.key,value:handler({...context,activation,ability:activation.ability,event:activation.event,target:activation.target})});}
       catch(error){errors.push({key:activation.key,error:String(error?.message||error)});}
