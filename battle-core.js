@@ -256,6 +256,22 @@
     if(Number(target.hp??1)>0&&ability.guaranteeKnockback&&!immune('knockbackImmune')){state.knockback+=Number(o.guaranteedKnockbackDistance||48);state.effects.push('確定ふっとばし');}
     return state;
   }
+  function validateAbilityTriggerDefinitions(abilities){
+    const list=Array.isArray(abilities)?abilities:[],issues=[],seen=new Set();
+    for(let i=0;i<list.length;i++){
+      const a=list[i];
+      if(!a||typeof a!=='object'){issues.push({index:i,code:'invalid-definition'});continue;}
+      const key=String(a.id??a.key??a.name??i);
+      if(seen.has(key))issues.push({index:i,key,code:'duplicate-key'});else seen.add(key);
+      const events=Array.isArray(a.triggers)?a.triggers:[a.trigger??a.event];
+      if(!events.length||events.some(e=>typeof e!=='string'||!e.trim()))issues.push({index:i,key,code:'missing-event'});
+      if(a.chance!==undefined&&(!Number.isFinite(Number(a.chance))||Number(a.chance)<0||Number(a.chance)>1))issues.push({index:i,key,code:'chance-out-of-range'});
+      if(a.cooldown!==undefined&&(!Number.isFinite(Number(a.cooldown))||Number(a.cooldown)<0))issues.push({index:i,key,code:'invalid-cooldown'});
+      if(a.oncePerBattle!==undefined&&typeof a.oncePerBattle!=='boolean')issues.push({index:i,key,code:'invalid-once-flag'});
+      for(const field of ['targetTrait','actorTrait'])if(a[field]!==undefined&&typeof a[field]!=='string'&&!(Array.isArray(a[field])&&a[field].every(x=>typeof x==='string')))issues.push({index:i,key,code:'invalid-trait-filter',field});
+    }
+    return {valid:issues.length===0,count:list.length,issues};
+  }
   function resolveAbilityTriggers(options){
     const o=options||{},actor=o.actor||{},target=o.target||{},event=String(o.event||''),time=Number(o.time)||0;
     const random=typeof o.random==='function'?o.random:Math.random;
@@ -307,7 +323,7 @@
     calculateDamageTaken,
     resolveDamage,
     resolveOnHitEffects,
-    resolveAbilityTriggers,
+    resolveAbilityTriggers,\n    validateAbilityTriggerDefinitions,
     resolveMiraiKIncomingDamage,
     resolveIceWyvernIncomingDamage,
     resolveIceWyvernAfterHit,
