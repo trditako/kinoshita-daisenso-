@@ -69,3 +69,12 @@ Rechecked `index.html` at blob `b58de02e2814f4c3491dfeb39de3aadb0b02e947` (1,067
 - Status application is already centralized at this generic status boundary, but its triggering is still per-hit legacy logic and the character-specific branches in `applyAbility` remain outside the unified contract.
 
 This confirms a narrow finding: **generic status-effect execution has a shared resolver today; full activation/cooldown contract migration is still 0/130**. No live source changes were made in this pass.
+
+
+## Attack/tick/death call-site audit (additional recheck)
+- Live `hit(target,damage,source,abilitySource)` remains the damage authority. The call-site after damage resolution invokes `applyAbility` through one of two branches: `abilitySource` (except angel-god reflection) or fallback `source` when it has an ability. Do not merge these branches without preserving source/abilitySource distinction.
+- The battle loop `loop(t)` has a central per-frame section that calls `tickChokinoshitaVoidField`, `tickChokinoshitaGenesisPulse`, `tickIceWyvern`, `mythologyV2Tick`, `kbrTickUnit`, and `tickHaifuUnits`. It then proceeds to spawn scheduling and entity simulation. This is a concrete shared tick boundary, but several module-specific ticks remain separate.
+- Death handling is centralized at `removeEnemy(e,noReward)`, but still has inline bespoke effects before removal/reward: grabbed-unit cleanup, Mythology V2 death handler, Ivy soul gain, death explosion, split, Phoenix revival, and related handling. These cannot be moved as a generic on-death event without ordering parity.
+- Follow-up/multi-hit uses `resolveFollowupAttack`, with attack effects, damage calculation, `hit`, stop chance, PvP messaging, and death handling. It is a distinct sequence from the ordinary hit path.
+- Character special effects still occur both before and after the central on-hit resolver: e.g. Festival effects, MiraiK trait reversal, Angel God stack/reward, and other functions. Migration inventory must include effect location and order, not only character IDs.
+- This audit update was documentation-only; no battle code or game state was changed and no tests were executed.
