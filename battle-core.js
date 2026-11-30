@@ -299,6 +299,17 @@
     }
     return {activations,cooldowns,once:[...once]};
   }
+  function dispatchAbilityEffects(activationResult,handlers,context){
+    const activations=Array.isArray(activationResult?.activations)?activationResult.activations:[],registry=handlers&&typeof handlers==='object'?handlers:{};
+    const results=[],errors=[],missing=[];
+    for(const activation of activations){
+      const handler=registry[activation.key]||registry[activation.ability?.effectId];
+      if(typeof handler!=='function'){missing.push(activation.key);continue;}
+      try{results.push({key:activation.key,value:handler({...context,activation,ability:activation.ability,event:activation.event,target:activation.target})});}
+      catch(error){errors.push({key:activation.key,error:String(error?.message||error)});}
+    }
+    return {results,errors,missing};
+  }
   let activeRuntime=null;
   function createRuntime(seed,initialTime=0){
     const clock=createClock(initialTime);
@@ -324,7 +335,7 @@
     resolveDamage,
     resolveOnHitEffects,
     resolveAbilityTriggers,
-    validateAbilityTriggerDefinitions,
+    validateAbilityTriggerDefinitions,\n    dispatchAbilityEffects,
     resolveMiraiKIncomingDamage,
     resolveIceWyvernIncomingDamage,
     resolveIceWyvernAfterHit,
