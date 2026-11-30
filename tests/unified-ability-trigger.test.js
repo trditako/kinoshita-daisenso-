@@ -42,3 +42,16 @@ assert.ok(validation.issues.some(x=>x.code==='missing-event'));
 assert.ok(validation.issues.some(x=>x.code==='invalid-definition'));
 assert.equal(core.validateAbilityTriggerDefinitions([{id:'clean',trigger:'onHit',chance:1,cooldown:0}]).valid,true);
 console.log('Ability catalog validation tests passed');
+
+const dispatch=core.dispatchAbilityEffects({activations:[
+ {key:'handlerA',ability:{effectId:'a'},event:'onHit',target},
+ {key:'handlerB',ability:{},event:'onHit',target},
+ {key:'handlerC',ability:{},event:'onHit',target}
+]},{
+ handlerA:ctx=>ctx.target.hp-5,
+ handlerB:()=>{throw new Error('expected test exception');}
+},{target});
+assert.deepEqual(dispatch.results.map(x=>x.value),[95]);
+assert.deepEqual(dispatch.missing,['handlerC']);
+assert.ok(dispatch.errors.some(x=>x.key==='handlerB'&&x.error.includes('expected test exception')));
+console.log('Ability effect dispatch tests passed');
