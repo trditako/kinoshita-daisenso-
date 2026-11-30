@@ -276,7 +276,7 @@
     const o=options||{},actor=o.actor||{},target=o.target||{},event=String(o.event||''),time=Number(o.time)||0;
     const random=typeof o.random==='function'?o.random:Math.random;
     const abilities=Array.isArray(o.abilities)?o.abilities:[];
-    const cooldowns={...(o.cooldowns||{})},once=new Set(Array.isArray(o.once)?o.once:[]);
+    const cooldowns=Object.assign(Object.create(null),o.cooldowns||{}),once=new Set(Array.isArray(o.once)?o.once:[]);
     const activations=[];
     if(!event||Number(actor.hp??1)<=0||isAbilitySealed(actor,time))return {activations,cooldowns,once:[...once]};
     for(let i=0;i<abilities.length;i++){
@@ -289,11 +289,10 @@
       if(time<readyAt)continue;
       if(ability.targetTrait&&!matchesTrait(target,ability.targetTrait))continue;
       if(ability.actorTrait&&!matchesTrait(actor,ability.actorTrait))continue;
-      const rawChance=Number(ability.chance??1);
+      const rawChance=Number(ability.chance??1),rawCooldown=Number(ability.cooldown??0);
       if(!Number.isFinite(rawChance)||rawChance<0||rawChance>1||rawChance===0)continue;
-      if(rawChance<1&&random()>=rawChance)continue;
-      const rawCooldown=Number(ability.cooldown??0);
       if(!Number.isFinite(rawCooldown)||rawCooldown<0)continue;
+      if(rawChance<1&&random()>=rawChance)continue;
       activations.push({key,ability,event,target});
       if(rawCooldown>0)cooldowns[key]=time+rawCooldown;
       if(ability.oncePerBattle)once.add(key);
