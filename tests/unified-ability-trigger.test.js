@@ -17,7 +17,7 @@ assert.deepEqual(result.activations.map(x=>x.key),['guaranteed','chance','red-on
 assert.equal(result.cooldowns.guaranteed,13);
 assert.ok(result.once.includes('once'));
 result=core.resolveAbilityTriggers({actor,target,abilities,event:'onHit',time:11,cooldowns:result.cooldowns,once:result.once,random:()=>.9});
-assert.deepEqual(result.activations.map(x=>x.key),['chance','red-only']);
+assert.deepEqual(result.activations.map(x=>x.key),['red-only']);
 result=core.resolveAbilityTriggers({actor,target,abilities,event:'onHit',time:13,cooldowns:result.cooldowns,once:result.once,random:()=>.1});
 assert.deepEqual(result.activations.map(x=>x.key),['guaranteed','chance','red-only']);
 assert.ok(!result.activations.some(x=>x.key==='once'),'once-per-battle ability stays consumed');
