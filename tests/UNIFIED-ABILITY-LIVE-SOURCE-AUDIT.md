@@ -44,3 +44,18 @@ The separate runtime modules also have their own effect code, so migration canno
 The first candidate group is **generic on-hit status resolution** (slow, stop, curse/ability-seal, attack-down and knockback) because it already passes through `resolveOnHitEffects`. This is only a candidate: special immunity checks, direct status mutations and ordering inside `applyAbility` must be parity-tested before moving any branch. The next groups must be handled separately: formation/passive, periodic/tick, multi-hit, transformation, summon, reflection, boss/chapter-2, and external modules.
 
 This expanded inventory is an audit deliverable, not a claim that those modules were migrated.
+
+## Generic on-hit parity checkpoints
+The shared resolver currently covers these generic fields: `slow`, `slowChance`, `stopChance`, `curseChance`, `sealChance`, `attackDownChance`, `knockbackChance`, and `guaranteeKnockback`, with target-immunity and target-trait checks.
+
+The live `applyAbility` adapter deliberately sends `curseChance: 0` to this resolver because curse status is applied earlier by `applyCurseStatus`. A migration must preserve that ordering and must not double-apply curse or random rolls. The adapter also copies the resolved state back onto the target and performs status-mark rendering and knockback movement/animation. These side effects are outside the core resolver and must remain coordinated.
+
+Parity acceptance for this slice:
+- fixed seeded/random sequence produces the same state changes and activation outcomes before and after;
+- each chance is rolled exactly once;
+- status durations/factors and immunity checks match;
+- knockback distance, movement bounds, hitback animation, cooldown and UI marks match;
+- damage and target death behavior are unchanged;
+- source remains syntactically valid and the existing regression suite passes.
+
+**No live adapter migration has been made yet** because these checkpoints have not been run against the game source.
