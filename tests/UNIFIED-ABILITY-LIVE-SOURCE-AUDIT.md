@@ -59,3 +59,13 @@ Parity acceptance for this slice:
 - source remains syntactically valid and the existing regression suite passes.
 
 **No live adapter migration has been made yet** because these checkpoints have not been run against the game source.
+
+## Recheck against current main snapshot
+Rechecked `index.html` at blob `b58de02e2814f4c3491dfeb39de3aadb0b02e947` (1,067,087 decoded characters) and `battle-core.js` on main.
+
+- `applyAbility` has one declaration and two live call branches inside the damage pipeline: `abilitySource` and source fallback.
+- The common status resolver consumes 15 ability fields: slow / slowChance / slowDuration / slowFactor / stopChance / stopDuration / curseChance / curseDuration / sealChance / sealDuration / attackDownChance / attackDownDuration / attackDownFactor / knockbackChance / guaranteeKnockback.
+- The adapter sends `curseChance: 0` intentionally; earlier `applyCurseStatus` remains the source of that curse path.
+- Status application is already centralized at this generic status boundary, but its triggering is still per-hit legacy logic and the character-specific branches in `applyAbility` remain outside the unified contract.
+
+This confirms a narrow finding: **generic status-effect execution has a shared resolver today; full activation/cooldown contract migration is still 0/130**. No live source changes were made in this pass.
