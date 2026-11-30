@@ -72,3 +72,19 @@ const keySafety=core.resolveAbilityTriggers({actor,target,event:'onHit',time:5,a
 assert.equal(keySafety.cooldowns['__proto__'],7,'special ability keys are stored safely');
 assert.equal(Object.getPrototypeOf(keySafety.cooldowns),null,'cooldown map has no inherited keys');
 console.log('Cooldown key safety test passed');
+
+
+// Regression fixtures for the existing shared on-hit status resolver; no legacy character wiring is changed.
+assert.equal(typeof core.resolveOnHitEffects,'function');
+const statusAbility={slowChance:1,slowDuration:3,slowFactor:.4,stopChance:1,stopDuration:2,curseChance:1,curseDuration:4,sealChance:1,sealDuration:5,attackDownChance:1,attackDownDuration:6,attackDownFactor:.25,knockbackChance:1,guaranteeKnockback:true};
+const statusTarget={hp:100,trait:'赤'};
+const status=core.resolveOnHitEffects({attacker:{hp:100,trait:'白'},target:statusTarget,ability:statusAbility,time:10,random:()=>0,knockbackDistance:20,guaranteedKnockbackDistance:30});
+assert.deepEqual(status.effects,['鈍足','停止','呪い','能力封印','攻撃力低下','ふっとばし','確定ふっとばし']);
+assert.equal(status.slowUntil,13);assert.equal(status.slowFactor,.4);assert.equal(status.stopUntil,12);assert.equal(status.cursedUntil,15);assert.equal(status.attackDownUntil,16);assert.equal(status.attackDownFactor,.25);assert.equal(status.knockback,50);
+const immuneStatus=core.resolveOnHitEffects({attacker:{hp:100},target:{hp:100,slowImmune:true,stopImmune:true,curseImmune:true,sealImmune:true,attackDownImmune:true,knockbackImmune:true},ability:statusAbility,time:10,random:()=>0});
+assert.deepEqual(immuneStatus.effects,[],'immunity flags block their respective statuses');
+const deadTargetStatus=core.resolveOnHitEffects({attacker:{hp:100},target:{hp:0},ability:{knockbackChance:1,guaranteeKnockback:true},time:10,random:()=>0});
+assert.equal(deadTargetStatus.knockback,0,'dead targets are not knocked back');
+const sealedStatus=core.resolveOnHitEffects({attacker:{hp:100,cursedUntil:11},target:{hp:100},ability:statusAbility,time:10,random:()=>0});
+assert.deepEqual(sealedStatus.effects,[],'sealed attacker cannot apply statuses');
+console.log('Shared on-hit status resolver regression tests passed');
