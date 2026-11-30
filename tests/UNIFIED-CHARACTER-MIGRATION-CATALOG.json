@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "source": "character-roster.json",
+  "sourceCommit": "fa112ffc89fa44e1901f7f4280c4616e8c48ca7d",
+  "count": 130,
+  "characters": [
+    {
+      "id": 0,
+      "name": "木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 1,
+      "name": "強化木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 2,
+      "name": "マッチョ木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 3,
+      "name": "木下（野球）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 4,
+      "name": "木下（覚醒）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 5,
+      "name": "木下（忍者）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 6,
+      "name": "木下（博士）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 7,
+      "name": "木下（ロボ）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 8,
+      "name": "木下（王）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 9,
+      "name": "木下（超覚醒）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 10,
+      "name": "森の守護木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 11,
+      "name": "森の杖木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 12,
+      "name": "森王木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 13,
+      "name": "木下（電脳）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 14,
+      "name": "木下（ドローン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 15,
+      "name": "木下（AI）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 16,
+      "name": "星読み木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 17,
+      "name": "流星木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 18,
+      "name": "星王木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 19,
+      "name": "狂乱の木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 20,
+      "name": "突撃ハーランド木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 21,
+      "name": "異常木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 22,
+      "name": "吉田",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 23,
+      "name": "対無木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 24,
+      "name": "赤狩り木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 25,
+      "name": "黒追撃木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 26,
+      "name": "天使迎撃木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 27,
+      "name": "宇宙観測木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 28,
+      "name": "宇宙突破木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 29,
+      "name": "赤壁木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 30,
+      "name": "無敵壁木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 31,
+      "name": "黒速攻木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 32,
+      "name": "天使封殺木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 33,
+      "name": "宇宙砕き木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 34,
+      "name": "未来探査木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 35,
+      "name": "攻略隊長木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 36,
+      "name": "日本防衛木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 37,
+      "name": "日本制圧木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 38,
+      "name": "未来制圧木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 39,
+      "name": "四属性討伐木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 40,
+      "name": "銀河攻略木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 41,
+      "name": "最終攻略木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 42,
+      "name": "宇宙決戦木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 43,
+      "name": "波動木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 44,
+      "name": "ファイティング木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 45,
+      "name": "炎撃木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 46,
+      "name": "水帝木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 47,
+      "name": "大地木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 48,
+      "name": "疾風木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 49,
+      "name": "雷光木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 50,
+      "name": "木下&吉田",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 51,
+      "name": "千年に一歩歩く木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 52,
+      "name": "ヤバすぎ木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 53,
+      "name": "呪木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 54,
+      "name": "呪怨木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 55,
+      "name": "呪詛木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 56,
+      "name": "呪影木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 57,
+      "name": "呪王木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 58,
+      "name": "呪神木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 59,
+      "name": "パーフェクト木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 60,
+      "name": "前衛木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 61,
+      "name": "突撃木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 62,
+      "name": "連撃木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 63,
+      "name": "機甲前線木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 64,
+      "name": "電磁砲木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 65,
+      "name": "高速機動木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 66,
+      "name": "古代掃討砲木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 67,
+      "name": "超装甲木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 68,
+      "name": "機神木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 69,
+      "name": "哲学の賢者ゾクラテス",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 70,
+      "name": "発明の賢者アルキメデェス",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 71,
+      "name": "星空の賢者ガリレオ・ガリレェン",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 72,
+      "name": "重力の賢者ニュトーン",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 73,
+      "name": "芸術の賢者レオナルド・ダ・ピンチ",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 74,
+      "name": "教えの賢者コウシィ",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 75,
+      "name": "フェニックス",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 76,
+      "name": "パンプキン木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 77,
+      "name": "ワイバーン",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 78,
+      "name": "富豪木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 79,
+      "name": "異次元木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 80,
+      "name": "アイヴィ",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 81,
+      "name": "吉田（ハロウィン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 82,
+      "name": "マッチョ木下（ハロウィン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 83,
+      "name": "木下（野球・ハロウィン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 84,
+      "name": "異常木下（ハロウィン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 85,
+      "name": "木下（覚醒・ハロウィン）",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 86,
+      "name": "超越木下・天翔",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 87,
+      "name": "超越木下・冥王",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 88,
+      "name": "超越木下・時空王",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 89,
+      "name": "超越木下・創世神",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 90,
+      "name": "天使神:木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 91,
+      "name": "駆け出しの木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 92,
+      "name": "白銀の疾走者",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 93,
+      "name": "荒野の狙撃手",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 94,
+      "name": "砂塵の機巧騎手",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 95,
+      "name": "大地の調教師",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 96,
+      "name": "紅蓮の突撃騎手",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 97,
+      "name": "時渡りの旅人",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 98,
+      "name": "黄金の王道騎手",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 99,
+      "name": "黒嵐の競争者",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 100,
+      "name": "KBRの覇者・木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 101,
+      "name": "狂乱の強化木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 102,
+      "name": "覇風",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 103,
+      "name": "MiraiK",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 104,
+      "name": "狂乱のマッチョ木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 105,
+      "name": "木下ガード",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 106,
+      "name": "木下ランナー",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 107,
+      "name": "木下スナイパー",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 108,
+      "name": "赤対策木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 109,
+      "name": "木下ブラスター",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 110,
+      "name": "天使迎撃木下・改",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 111,
+      "name": "バリア割り木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 112,
+      "name": "木下ノックバック",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 113,
+      "name": "木下サポーター",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 114,
+      "name": "木下シールド隊長",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 115,
+      "name": "ノヴァ木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 116,
+      "name": "創世木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 117,
+      "name": "創世討伐兵器・零式",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 118,
+      "name": "ヒットマン木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 119,
+      "name": "アイスワイバーン",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 120,
+      "name": "最高神:ゼウス",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 121,
+      "name": "最高神:ハスター",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 122,
+      "name": "紅蓮プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 123,
+      "name": "深淵プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 124,
+      "name": "聖環プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 125,
+      "name": "天翔プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 126,
+      "name": "星界プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 127,
+      "name": "万象プリズム木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 128,
+      "name": "悪の木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    },
+    {
+      "id": 129,
+      "name": "サイコキネシス木下",
+      "triggerContract": "legacy-not-migrated",
+      "effectHandler": "legacy-existing",
+      "auditStatus": "pending-runtime-source-audit"
+    }
+  ],
+  "migrationRules": [
+    "Do not replace character effects with descriptions or placeholders.",
+    "Common trigger contract must be wired to the live battle runtime before a character is marked migrated.",
+    "Each migrated character requires behavior parity tests and activation/deactivation cases.",
+    "Special forms, passive effects, enemy/boss abilities, summon/formation logic remain explicit handler families."
+  ]
+}
