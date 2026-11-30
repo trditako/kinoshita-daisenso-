@@ -85,3 +85,9 @@ This confirms a narrow finding: **generic status-effect execution has a shared r
 - Re-run on commit `0427c13b42b2bf02d317709db1cb562f0456ae0f`: **Unified Ability Contract Tests passed**.
 - The repository's separate `Validate game JavaScript` workflow also ran and failed at existing `tests/kwl-rehearsal.test.js:8` with assertion `game version updated`. Inline JavaScript syntax and the earlier Genesis tests passed before that failure. This is not evidence of a unified-ability failure, but it is a repository CI failure that must be investigated before merging.
 - No live battle ability integration has been changed or validated in a browser yet.
+
+
+## Live-source integration guards added
+- A Node test now reads `index.html` and checks that `applyAbility` still invokes `KinoshitaBattleCore.resolveOnHitEffects`, preserves the pre-resolver curse path and zeroes shared curseChance to avoid double application, copies status fields back, retains status marks, and retains the Socrates/MiraiK/splash special branches.
+- This is a static integration guard, not a browser battle simulation; it can catch accidental removal/ordering changes in the current source but cannot prove visual timing or runtime behavior.
+- The KWL rehearsal test's stale expected game version/cache was updated to match current main (v1.9.94 / v139), addressing the previously observed version assertion failure. Awaiting CI rerun for confirmation.
