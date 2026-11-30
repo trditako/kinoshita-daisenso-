@@ -1,26 +1,30 @@
-# Unified Ability Runtime — staged refactor
+# Unified Ability Runtime — all-character migration
 
-## Safety rule
-Do not replace or migrate character-specific combat effects in one bulk edit. Existing live runtime remains the source of behavior until each ability family has parity tests and browser verification.
+## Required end state
+All 130 roster IDs use one shared activation contract and common effect-dispatch interface. Character effects remain character-specific handlers where needed. No ability may be silently dropped or represented by a text-only placeholder.
 
-## Stage 1: activation contract (additive)
-- Every trigger uses a stable event key, ability ID, target/actor trait filters, chance, cooldown, and once-per-battle state.
-- Activation decision is deterministic when a seeded/random callback is supplied.
-- A dead or sealed actor cannot activate; cooldown and one-time state are returned, not mutated globally.
-- The new resolver is an additive API and is **not yet wired into character combat**.
+## Shared activation contract
+- Event key, stable ability key, target/actor trait filters, chance, cooldown, once-per-battle.
+- Deterministic random callback for test/replay.
+- Dead/sealed actors blocked.
+- Invalid definitions reported by validator.
+- Dispatcher reports handler exceptions and missing handlers explicitly.
 
-## Stage 2: catalog + validation
-- Build a canonical catalog from the live character definitions (not the spectator mirror).
-- Validate duplicate IDs, missing event keys, chance bounds, negative cooldowns/durations, malformed trait filters, and missing effect handlers.
-- Keep custom/legacy abilities explicitly tagged and report them; never silently treat descriptions as executable effects.
+## 130-character tracker
+See `UNIFIED-CHARACTER-MIGRATION-CATALOG.json`. It is generated from the roster metadata and intentionally marks every character as `legacy-not-migrated` until its live ability definition is reviewed, wired, and parity-tested. The roster metadata alone is not evidence of behavior.
 
-## Stage 3: family migration
-Migrate one family at a time (basic traits/statuses, multi-hit/range bands, formation buffs, custom boss/UR abilities). Each migration requires old/new parity tests, deterministic chance-boundary tests, immunity tests, expiry/cooldown tests, and negative-path tests. Character-specific mechanics can remain specialized handlers, but activation and state lifecycle must follow the common contract.
+## Migration sequence (all characters)
+1. Extract each character's live ability definition and runtime call sites; resolve ID/name alignment.
+2. Map each ability to an explicit event and stable key. Mark passive, form-change, aura, formation, summon, boss and other special handlers.
+3. Wire the common activation resolver; route successful activations through the effect dispatcher to the preserved handler.
+4. Add parity tests: guaranteed/chance boundaries, trait matching, immunity, seal/death, cooldown, duration/expiry, one-time use, multi-hit, form transitions, and target edge cases.
+5. Run all existing Node suites plus new migration tests. Browser smoke test entrypoint load, buttons, stages, formation, battle, refresh/persistence.
+6. Mark a character migrated only when steps 1–5 pass. No bulk rewrite or merge before all roster rows are completed and integration is green.
 
-## Stage 4: integration guard
-- Verify feature-module loading in the normal entrypoint and exporter.
-- Run Node regression suites and browser smoke tests: load game, stage selection, buttons, deploy, attack, status, pause/resume, refresh/progress persistence.
-- Merge only if all checks pass. If any check fails, revert the isolated migration rather than touching unrelated systems.
-
-## Status
-Stage 1 source addition only. Tests have been authored but not executed in this environment. No character behavior has been migrated or changed.
+## Current status
+- Shared resolver, definition validator and effect dispatcher are additive to battle-core.
+- Tests authored for trigger and dispatch contracts, but not executed in this environment.
+- Catalog contains 130 roster rows; all are pending source-level review and live-runtime migration.
+- No character has yet been marked migrated.
+- No live battle code is wired to this new interface; no gameplay behavior has changed.
+- Draft PR; do not merge yet.
