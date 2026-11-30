@@ -55,3 +55,13 @@ assert.deepEqual(dispatch.results.map(x=>x.value),[95]);
 assert.deepEqual(dispatch.missing,['handlerC']);
 assert.ok(dispatch.errors.some(x=>x.key==='handlerB'&&x.error.includes('expected test exception')));
 console.log('Ability effect dispatch tests passed');
+
+const invalidRuntime=core.resolveAbilityTriggers({actor,target,event:'onHit',time:5,random:()=>0,abilities:[
+ {id:'bad-chance',trigger:'onHit',chance:2},
+ {id:'bad-cooldown',trigger:'onHit',cooldown:Infinity},
+ {id:'zero-chance',trigger:'onHit',chance:0}
+]});
+assert.equal(invalidRuntime.activations.length,0,'invalid probability/cooldown definitions must not activate');
+const protoDispatch=core.dispatchAbilityEffects({activations:[{key:'toString',ability:{},event:'onHit',target}]},{},{target});
+assert.deepEqual(protoDispatch.missing,['toString'],'prototype properties are not treated as ability handlers');
+console.log('Invalid runtime definitions and safe handler lookup tests passed');
