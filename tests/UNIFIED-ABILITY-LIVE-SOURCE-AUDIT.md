@@ -78,3 +78,10 @@ This confirms a narrow finding: **generic status-effect execution has a shared r
 - Follow-up/multi-hit uses `resolveFollowupAttack`, with attack effects, damage calculation, `hit`, stop chance, PvP messaging, and death handling. It is a distinct sequence from the ordinary hit path.
 - Character special effects still occur both before and after the central on-hit resolver: e.g. Festival effects, MiraiK trait reversal, Angel God stack/reward, and other functions. Migration inventory must include effect location and order, not only character IDs.
 - This audit update was documentation-only; no battle code or game state was changed and no tests were executed.
+
+
+## CI contract test result
+- The first CI run exposed an incorrect test expectation for a 0.5 chance ability when the injected random value was 0.9. Runtime correctly did not activate it; the expected activation list was fixed.
+- Re-run on commit `0427c13b42b2bf02d317709db1cb562f0456ae0f`: **Unified Ability Contract Tests passed**.
+- The repository's separate `Validate game JavaScript` workflow also ran and failed at existing `tests/kwl-rehearsal.test.js:8` with assertion `game version updated`. Inline JavaScript syntax and the earlier Genesis tests passed before that failure. This is not evidence of a unified-ability failure, but it is a repository CI failure that must be investigated before merging.
+- No live battle ability integration has been changed or validated in a browser yet.
