@@ -22,3 +22,25 @@ Do **not** mechanically wrap all character-specific branches in the new trigger 
 
 ## Status
 This is a source audit only. No live gameplay code has been changed by this audit; migration coverage remains 0/130 until actual runtime wiring and parity checks are completed.
+
+## Expanded module inventory (main source scan)
+The separate runtime modules also have their own effect code, so migration cannot be limited to `applyAbility`:
+
+| Module | Source size (characters) | Detected relevant functions / responsibilities |
+|---|---:|---|
+| `genesis.js` | 37,038 | `genesisInFormation`, formation buffs, attack-down, on-attack |
+| `hitman.js` | 28,232 | skills, attack damage, multi-attack sync, unit tick, kill stacks, counter, tracking |
+| `zeus.js` | 33,886 | trait helper; event logic is mostly inline |
+| `equipment.js` | 13,640 | equipment hooks; relevant logic mostly inline |
+| `mythology-chapter2-data.js` | 105,688 | chapter data and inline enemy ability definitions |
+| `prism.js` | 8,723 | PRISM adaptation and inline ability logic |
+| `psychokinesis.js` | 8,988 | Psychokinesis effects and inline handlers |
+| `hastur.js` | 32,111 | formation synergies, attack proc |
+| `evil-kinoshita.js` | 32,641 | servants and effect ticking |
+| `wamuu.js` | 23,680 | damage, wind/sandstorm effects, tick handlers |
+| `kwl.js` | 84,637 | tournament/spectator runtime; not the player battle authority |
+
+## Migration boundary
+The first candidate group is **generic on-hit status resolution** (slow, stop, curse/ability-seal, attack-down and knockback) because it already passes through `resolveOnHitEffects`. This is only a candidate: special immunity checks, direct status mutations and ordering inside `applyAbility` must be parity-tested before moving any branch. The next groups must be handled separately: formation/passive, periodic/tick, multi-hit, transformation, summon, reflection, boss/chapter-2, and external modules.
+
+This expanded inventory is an audit deliverable, not a claim that those modules were migrated.
