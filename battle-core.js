@@ -256,6 +256,33 @@
     if(Number(target.hp??1)>0&&ability.guaranteeKnockback&&!immune('knockbackImmune')){state.knockback+=Number(o.guaranteedKnockbackDistance||48);state.effects.push('確定ふっとばし');}
     return state;
   }
+  function resolveAbilityTriggers(options){
+    const o=options||{},actor=o.actor||{},target=o.target||{},event=String(o.event||''),time=Number(o.time)||0;
+    const random=typeof o.random==='function'?o.random:Math.random;
+    const abilities=Array.isArray(o.abilities)?o.abilities:[];
+    const cooldowns={...(o.cooldowns||{})},once=new Set(Array.isArray(o.once)?o.once:[]);
+    const activations=[];
+    if(!event||Number(actor.hp??1)<=0||isAbilitySealed(actor,time))return {activations,cooldowns,once:[...once]};
+    for(let i=0;i<abilities.length;i++){
+      const ability=abilities[i];if(!ability||typeof ability!=='object')continue;
+      const key=String(ability.id??ability.key??ability.name??i);
+      const events=Array.isArray(ability.triggers)?ability.triggers:[ability.trigger??ability.event];
+      if(!events.includes(event))continue;
+      if(ability.oncePerBattle&&once.has(key))continue;
+      const readyAt=Number(cooldowns[key]||0);
+      if(time<readyAt)continue;
+      if(ability.targetTrait&&!matchesTrait(target,ability.targetTrait))continue;
+      if(ability.actorTrait&&!matchesTrait(actor,ability.actorTrait))continue;
+      const chance=Math.max(0,Math.min(1,Number(ability.chance??1)));
+      if(!Number.isFinite(chance)||chance<=0)continue;
+      if(chance<1&&random()>=chance)continue;
+      activations.push({key,ability,event,target});
+      const cooldown=Math.max(0,Number(ability.cooldown)||0);
+      if(cooldown>0)cooldowns[key]=time+cooldown;
+      if(ability.oncePerBattle)once.add(key);
+    }
+    return {activations,cooldowns,once:[...once]};
+  }
   let activeRuntime=null;
   function createRuntime(seed,initialTime=0){
     const clock=createClock(initialTime);
@@ -279,7 +306,7 @@
     calculateAttackDamage,
     calculateDamageTaken,
     resolveDamage,
-    resolveOnHitEffects,
+    resolveOnHitEffects,\n    resolveAbilityTriggers,
     resolveMiraiKIncomingDamage,
     resolveIceWyvernIncomingDamage,
     resolveIceWyvernAfterHit,
