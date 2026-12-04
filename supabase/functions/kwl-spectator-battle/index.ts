@@ -5223,7 +5223,8 @@ function simulate(ai1:AIAccount,ai2:AIAccount,team1:any,team2:any,form1:number[]
     const a=sealed?{}:(attacker.ability||{})
     // A defeated unit cannot receive new status effects or knockback.
     if(target.hp>0&&!sealed){
-      const effects=BattleCore.resolveOnHitEffects({attacker,target,time,random:rng,knockbackDistance:45,guaranteedKnockbackDistance:48})
+      const statusDispatch=BattleCore.dispatchOnHitStatus({attacker,target,ability:a,event:'onHit',time,random:rng,knockbackDistance:45,guaranteedKnockbackDistance:48})
+      const effects=statusDispatch.status
       target.slow_until=effects.slowUntil;target.slow_factor=effects.slowFactor;target.stop_until=effects.stopUntil
       target.cursed_until=effects.cursedUntil;target.attack_down_until=effects.attackDownUntil;target.attack_down_factor=effects.attackDownFactor
       if(effects.knockback)target.x+=target.side==='team1'?effects.knockback:-effects.knockback
