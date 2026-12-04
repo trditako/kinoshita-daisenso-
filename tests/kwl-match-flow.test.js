@@ -88,15 +88,15 @@ assert.match(serverBattle,/BattleCore\.calculateAttackDamage\(/,'server attack d
 assert.match(serverBattle,/attacker,damage:incoming,time,ability:\{\},random:rng,traitMultiplier,curseFactor:1/,'server generic damage mitigation matches browser semantics and leaves character-specific mitigation to explicit handlers');
 assert.match(indexHtml,/ability:\{\},[\s\S]{0,180}shieldOrder:'power-first'/,'browser and server use the same generic shield-resolution order');
 assert.match(sharedCore,/function resolveOnHitEffects\(/,'shared core owns status effect and immunity resolution');
-assert.match(serverBattle,/BattleCore\.resolveOnHitEffects\(/,'server engine delegates on-hit status effects to shared core');
+assert.match(serverBattle,/BattleCore\.dispatchOnHitStatus\(/,'server engine delegates on-hit status effects through shared activation and dispatch');
 assert.match(serverBattle,/BattleCore\.isAbilitySealed\(normalizedAttacker,time\)/,'server damage disables ability multipliers while cursed or restrained');
 assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)/,'server replay does not apply on-hit abilities from sealed attackers');
-assert.match(indexHtml,/KinoshitaBattleCore\.resolveOnHitEffects\(/,'game engine delegates on-hit status effects to shared core');
+assert.match(indexHtml,/KinoshitaBattleCore\.dispatchOnHitStatus\(/,'game engine delegates on-hit status effects through shared activation and dispatch');
 assert.match(serverBattle,/function applyResolvedDamage\(/,'all server-side damage routes through one shield-aware resolver');
 assert.match(serverBattle,/applyResolvedDamage\(attacker,splashTarget/,'splash damage respects resistance, barriers, power shields and damage caps');
 assert.match(serverBattle,/applyResolvedDamage\(u,w,d,time,rng,emit\);if\(dealt>0\)emit\('wave'/,'wave damage respects shared damage mitigation');
 assert.match(serverBattle,/applyResolvedDamage\(u,w,d,time,rng,emit\);if\(dealt>0\)emit\('surge'/,'surge damage respects shared damage mitigation');
-assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)\{\s*const effects=BattleCore\.resolveOnHitEffects/,'defeated units and sealed attackers do not apply status effects');
+assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)\{\s*const statusDispatch=BattleCore\.dispatchOnHitStatus/,'defeated units and sealed attackers do not apply status effects');
 assert.match(kwl,/選手選択・編成は90秒/);
 assert.match(kwl,/次ラウンドまで休憩（5分）/);
 assert.match(kwl,/kwl_set_match_phase/);
