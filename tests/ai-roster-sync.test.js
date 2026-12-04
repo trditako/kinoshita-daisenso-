@@ -33,4 +33,4 @@ console.log('KWL AI alliance auto-entry tests passed.');
 assert.match(worker,/PRISM_SSR=\[122,123,124,125,126\],PRISM_LR=127/,'AI recognizes the six new PRISM limited-exchange IDs');
 
 assert.match(exporter,/page\.addScriptTag\(\{path:path\.join\(root,'evil-kinoshita\.js'\)\}\)/,'evil Kinoshita is included in the final runtime roster export');
-assert.match(exporter,/KINOSHITA_CHARACTER_ID_AUDIT\.total===129/,'final roster audit includes reward character ID 128');
+assert.match(exporter,/KINOSHITA_CHARACTER_ID_AUDIT\.total===130/,'final roster audit includes all 130 current characters through ID 129');
