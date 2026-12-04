@@ -2543,10 +2543,11 @@ function applyAbility(u,target,damage){const now=KinoshitaBattleCore.now()/1000;
  if(a.splash){const splashTargets=u.isEnemy?units:enemies;for(const e of [...splashTargets])if(e&&e!==target&&e.hp>0&&Math.abs(e.x-target.x)<70)hit(e,Math.round(damage*a.splash),{airAttack:!!u.airAttack,x:u.x,isEnemy:!!u.isEnemy},null);}
  // エレメンタル木下sの超激レア能力
  const sharedAbility={...a,curseChance:0};
- const status=KinoshitaBattleCore.resolveOnHitEffects({
-  attacker:u,target,ability:sharedAbility,time:now,random:KinoshitaBattleCore.random,
+ const statusDispatch=KinoshitaBattleCore.dispatchOnHitStatus({
+  attacker:u,target,ability:sharedAbility,event:'onHit',time:now,random:KinoshitaBattleCore.random,
   hasAbilityFlag,knockbackDistance:42,guaranteedKnockbackDistance:48
  });
+ const status=statusDispatch.status;
  target.slowUntil=status.slowUntil;target.slowFactor=status.slowFactor;target.stopUntil=status.stopUntil;
  target.cursedUntil=status.cursedUntil;target.attackDownUntil=status.attackDownUntil;target.attackDownFactor=status.attackDownFactor;
  if(status.effects.includes('停止')){target.spdOriginal=target.spdOriginal??target.spd;setStatusMark(target,'⏸️','停止',Math.max(0,status.stopUntil-now),'stop');}
