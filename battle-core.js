@@ -312,6 +312,25 @@
     }
     return {results,errors,missing};
   }
+  function dispatchOnHitStatus(options){
+    const o=options||{},actor=o.attacker||o.actor||{},target=o.target||{},characterAbility=o.ability||{};
+    const time=Number(o.time)||0,event=String(o.event||'onHit'),random=typeof o.random==='function'?o.random:Math.random;
+    const activation=resolveAbilityTriggers({actor,target,event,time,random,abilities:[{id:'core:on-hit-status',trigger:event}]});
+    const context={actor,target,characterAbility,time,random,hasAbilityFlag:o.hasAbilityFlag,knockbackDistance:o.knockbackDistance,guaranteedKnockbackDistance:o.guaranteedKnockbackDistance};
+    const dispatched=dispatchAbilityEffects(activation,{
+      'core:on-hit-status':ctx=>resolveOnHitEffects({
+        attacker:ctx.actor,target:ctx.target,ability:ctx.characterAbility,time:ctx.time,random:ctx.random,
+        hasAbilityFlag:ctx.hasAbilityFlag,knockbackDistance:ctx.knockbackDistance,
+        guaranteedKnockbackDistance:ctx.guaranteedKnockbackDistance
+      })
+    },context);
+    const result=dispatched.results.find(x=>x.key==='core:on-hit-status');
+    if(result)return {status:result.value,usedFallback:false,dispatch:dispatched};
+    return {status:resolveOnHitEffects({
+      attacker:actor,target,ability:characterAbility,time,random,hasAbilityFlag:o.hasAbilityFlag,
+      knockbackDistance:o.knockbackDistance,guaranteedKnockbackDistance:o.guaranteedKnockbackDistance
+    }),usedFallback:true,dispatch:dispatched};
+  }
   let activeRuntime=null;
   function createRuntime(seed,initialTime=0){
     const clock=createClock(initialTime);
