@@ -300,8 +300,8 @@ context.units.push(ally);
 context.renderUnitElement(ally);
 assert.equal(ally.evilPhase, 'robot');
 assert.equal(ally.powerShield, 1500000);
-assert.equal(ally.maxhp, 2200000);
-assert.equal(ally.hp, 2200000);
+assert.equal(ally.maxhp, cards[128].hp, 'ally keeps the current Evil Kinoshita roster HP');
+assert.equal(ally.hp, cards[128].hp, 'ally starts at its current maximum HP');
 assert.equal(ally.atk, 900);
 
 // A fully absorbed enemy hit must still compare the barrier without throwing.
