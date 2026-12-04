@@ -23,7 +23,7 @@ assert.equal(context.ownedFlags[122],true,'previously purchased PRISM characters
 assert.deepEqual(Array.from(context.formation),[122],'PRISM formation restores by character name after late registration');
 assert.equal(context.saved,true,'expanded ownership array is persisted immediately');
 assert.match(html,/const series='PRISM木下s'/,'limited exchange shop is switched to PRISM only');
-assert.match(html,/超激レア：10,000コイン／伝説レア：50,000コイン/,'shop displays the requested SSR and LR exchange prices only');
+assert.match(html,/超激レア：10,000コイン／UR・伝説レア：50,000コイン/,'shop displays the current PRISM exchange prices');
 assert.ok(worker.indexOf('wamuu.js?v=20261120-row-death-balance')<worker.indexOf('prism.js?v=20261124-ownership-wamuu-order'),'Wamuu is registered before PRISM so PRISM IDs follow Wamuu');
 assert.match(exporter,/page\.addScriptTag\(\{path:path\.join\(root,'prism\.js'\)\}\)/,'runtime roster exporter registers PRISM before export');
 const cardsAfterWamuu=Array.from({length:122},(_,id)=>({id,name:'existing-'+id}));
