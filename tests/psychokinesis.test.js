@@ -7,7 +7,7 @@ const formation=[0,1,2,3,4],ownedFlags=Array(129).fill(false),charLevel=Array(12
 let speedApplied=0, waveCount=0, statusCount=0;
 const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,charForm,normalEvolved,rechargeLeft,
  ownedCharacterNamesAtBoot:[],formationStableNamesAtBoot:[],formationCharacterNamesAtBoot:[],CURRENT_CHARACTER_COUNT:129,
- window:null, KinoshitaBattleCore:{now:()=>1000,random:()=>.1},
+ window:null, setTimeout(){return 0;}, KinoshitaBattleCore:{now:()=>1000,random:()=>.1},
  syncOwnedCount(){},normalizeFormation(){},saveFormationStableNames(){},save(){},renderCards(){},renderFormation(){},renderGacha(){},
  hasCharacter(){return true;},activeCard(i){return cards[i];},setStatusMark(){statusCount++;},popup(){},attackEffect(){},
  allyWaveAttack(){waveCount++;},removeEnemy(){},removeUnit(u){u.removed=true;},hasAbilityFlag(){return false;},isAbilitySealed(u){return !!u?.abilitySealed;},
