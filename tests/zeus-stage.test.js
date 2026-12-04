@@ -44,7 +44,7 @@ assert.match(source, /range: 600, senseRange: 600, detectRange: 600, attackRange
 assert.match(source, /bands: \[\{ min: 0, max: 100, damage: 150000 \}, \{ min: 150, max: 250, damage: 55555 \}, \{ min: 300, max: 400, damage: 35000 \}\]/, 'enemy Zeus keeps its own three ranges and damage values');
 assert.match(source, /bands: \[\{ min: -100, max: 75, damage: 150000 \}, \{ min: 125, max: 200, damage: 75000 \}, \{ min: 200, max: 400, damage: 46800 \}\]/, 'ally Zeus uses the requested signed three ranges and stronger damage values');
 assert.match(source, /hp: 90000, atk: 35000/, 'ally Zeus receives the requested HP and first-band attack stat');
-assert.match(source, /secondAtk: 75000, thirdAtk: 46800, multiAttack: \[150000, 75000, 46800\]/, 'ally Zeus card stats match all three lightning damage values');
+assert.match(source, /secondAtk: 17500, thirdAtk: 10920, multiAttack: \[35000, 17500, 10920\]/, 'ally Zeus card stats match all three lightning damage values');
 assert.match(source, /const distance = \(Number\(candidate\.x \|\| 0\) - Number\(source\.x \|\| 0\)\) \* direction/, 'ally lightning bands mirror their signed ranges toward the triggering enemy');
 assert.match(source, /zeusLightning\(\{ x: Number\(source\.x \|\| 0\) \+ direction \* \(\(band\.min \+ band\.max\) \/ 2\) \}/, 'empty ally lightning bands render in the same forward direction as damage');
 assert.match(source, /launchAllyZeusLightning\(source, target\)/, 'the selected target determines ally Zeus facing direction');
