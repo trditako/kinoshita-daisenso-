@@ -26,7 +26,9 @@ See `UNIFIED-CHARACTER-MIGRATION-CATALOG.json`. It is generated from the roster 
 - CI executed the trigger/dispatch contract tests on Node 20; all passed. Deterministic regression tests also cover the shared on-hit status resolver (slow/stop/curse/seal/attack-down/knockback, immunities, dead targets, and sealed actors).
 - Catalog contains 130 roster rows; all are pending source-level review and live-runtime migration.
 - No character has yet been marked migrated.
-- The first migration candidate is the generic on-hit status segment inside `applyAbility`, but it is not yet wired. `applyCurseStatus` currently runs before that segment and `curseChance` is intentionally zeroed in the shared resolver to prevent duplicate curse application; special character branches and visual/status-mark side effects must remain in the same order.
-- No live battle code is wired to the new activation/dispatch interface; no gameplay behavior has changed.
-- The separate repository JavaScript validation workflow is currently failing at `tests/kwl-rehearsal.test.js:8` (`game version updated`), an existing KWL assertion. This must be resolved/understood before merge.
+- **Migration slice 1 is now wired:** browser `applyAbility()` and the KWL spectator server both route generic on-hit status handling through `dispatchOnHitStatus` → `resolveAbilityTriggers` → `dispatchAbilityEffects` → the existing `resolveOnHitEffects` handler.
+- `applyCurseStatus` remains before the shared status segment; `curseChance: 0` remains in the adapter to prevent duplicate curse rolls. Status field writeback, status marks, knockback movement/animation and special-character branches remain in their original order.
+- The browser and KWL spectator `battle-core.js` copies are kept byte-for-byte identical. Contract tests cover the live source wiring, normal dispatch, sealed-actor fallback and shared status results.
+- This is a shared generic status-handler migration, **not** completion of any character's full ability migration. All 130 catalog rows remain `legacy-not-migrated` pending per-character review of passive, tick, transformation, summon, reflection, multi-hit and special handlers.
+- Repository JavaScript validation passed on the preceding integration commit; the latest browser smoke run additionally checks stage-button initialization and formation open/close behavior.
 - Draft PR; do not merge yet.
