@@ -21,7 +21,7 @@ assert.match(genesis, /genesisCounterCard\.hp=65000;genesisCounterCard\.atk=1200
 assert.match(hastur, /const card=\{id:-1,name:NAME,cost:3500,hp:75000,atk:15000,range:150/);
 assert.match(hitman, /name: NAME, cost: 2200, hp: 100000, atk: 8500, secondAtk: 5100/);
 assert.match(hitman, /multiAttack: \[8500, 5100\]/);
-assert.match(sw, /kinoshita-daisen-v139/);
+assert.match(sw, /kinoshita-daisen-v140/);
 
 assert.equal(kwl.length, roster.count, 'KWL roster length matches the published runtime roster');
 assert.equal(roster.count, 130, 'published runtime roster contains all 130 current characters');
