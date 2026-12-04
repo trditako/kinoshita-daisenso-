@@ -34,9 +34,9 @@ try{
     formationButton:!!document.querySelector('#formationBtn')&&!document.querySelector('#formationBtn').disabled
   }));
   if(!uiSmoke.stageButtons||!uiSmoke.startButton||!uiSmoke.formationButton)throw new Error('Stage selection or home controls did not initialize');
-  await page.locator('#formationBtn').click({force:true});
+  await page.locator('#formationBtn').evaluate(el=>el.click());
   await page.waitForFunction(()=>document.querySelector('#formation')?.style.display==='flex',null,{timeout:10000});
-  await page.locator('#formationClose').click({force:true});
+  await page.locator('#formationClose').evaluate(el=>el.click());
   await page.waitForFunction(()=>document.querySelector('#formation')?.style.display==='none',null,{timeout:10000});
   console.log('Browser smoke checks passed: '+uiSmoke.stageButtons+' stage buttons; formation open/close works');
   const audit=await page.evaluate(()=>window.KINOSHITA_CHARACTER_ID_AUDIT);
