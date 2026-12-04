@@ -91,3 +91,16 @@ This confirms a narrow finding: **generic status-effect execution has a shared r
 - A Node test now reads `index.html` and checks that `applyAbility` still invokes `KinoshitaBattleCore.resolveOnHitEffects`, preserves the pre-resolver curse path and zeroes shared curseChance to avoid double application, copies status fields back, retains status marks, and retains the Socrates/MiraiK/splash special branches.
 - This is a static integration guard, not a browser battle simulation; it can catch accidental removal/ordering changes in the current source but cannot prove visual timing or runtime behavior.
 - The KWL rehearsal test's stale expected game version/cache was updated to match current main (v1.9.94 / v139), addressing the previously observed version assertion failure. Awaiting CI rerun for confirmation.
+
+## Superseding live integration status — first migration slice
+
+The earlier source-audit notes above describe the pre-integration baseline. The generic on-hit status segment has since been connected to the shared trigger contract:
+
+- Browser applyAbility() calls KinoshitaBattleCore.dispatchOnHitStatus(...).
+- KWL spectator server hit(...) calls BattleCore.dispatchOnHitStatus(...).
+- dispatchOnHitStatus uses resolveAbilityTriggers and dispatchAbilityEffects, then invokes the existing pure resolveOnHitEffects handler.
+- Browser and KWL spectator battle-core.js are byte-for-byte identical at this integration point.
+- applyCurseStatus remains before the shared status segment; the adapter passes curseChance: 0 to preserve the single existing curse roll.
+- Status-field copy-back, status-mark rendering, knockback movement/animation and character-specific branches remain in their existing order.
+
+This migrates only the generic on-hit status handler family. It does not mark all 130 characters migrated: per-character passives, ticks, form changes, multi-hit, summons, reflection, boss mechanics and external-module handlers still require individual audit and parity coverage.
