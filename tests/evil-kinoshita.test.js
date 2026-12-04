@@ -9,11 +9,11 @@ const sw = fs.readFileSync('service-worker.js', 'utf8');
 const exporter = fs.readFileSync('scripts/export-character-roster.mjs', 'utf8');
 const worker = fs.readFileSync('supabase/functions/ai-worker/index.ts', 'utf8');
 
-assert.match(html, /GAME_VERSION='v1\.9\.85'/);
+assert.match(html, /GAME_VERSION='v1\.9\.94'/);
 assert.match(sw, /kinoshita-daisen-v139/);
 assert.match(sw, /prism\.js\?v=20261124-ownership-wamuu-order[\s\S]*evil-kinoshita\.js\?v=20261124-evil-kinoshita-raid/);
 assert.match(exporter, /page\.addScriptTag\(\{path:path\.join\(root,'evil-kinoshita\.js'\)\}\)/);
-assert.match(exporter, /KINOSHITA_CHARACTER_ID_AUDIT\.total===129/);
+assert.match(exporter, /KINOSHITA_CHARACTER_ID_AUDIT\.total===130/);
 assert.match(worker, /MAX_CHARS=Math\\.max\\(122,characters\\.length\\)/,'AI worker synchronizes its character limit from the live roster');
 assert.match(source, /hp: 18000000/);
 assert.match(source, /EVIL_ROBOT_SHIELD = 5000000/);
