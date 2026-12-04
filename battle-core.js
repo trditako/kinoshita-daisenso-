@@ -358,6 +358,7 @@
     resolveAbilityTriggers,
     validateAbilityTriggerDefinitions,
     dispatchAbilityEffects,
+    dispatchOnHitStatus,
     resolveMiraiKIncomingDamage,
     resolveIceWyvernIncomingDamage,
     resolveIceWyvernAfterHit,
