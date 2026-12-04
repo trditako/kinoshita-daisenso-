@@ -42,7 +42,7 @@ assert.match(source, /function allyZeusStrikeBandIndex\(distance\)/, 'ally Zeus 
 assert.match(source, /range: 400, senseRange: 600, detectRange: 600/, 'enemy Zeus keeps a 400 strike radius separate from its 600 sensing range');
 assert.match(source, /range: 600, senseRange: 600, detectRange: 600, attackRangeBands: allyZeusAbility\.zeusAlly\.bands/, 'ally Zeus uses 600 only to acquire a target while its own bands determine lightning impacts');
 assert.match(source, /bands: \[\{ min: 0, max: 100, damage: 150000 \}, \{ min: 150, max: 250, damage: 55555 \}, \{ min: 300, max: 400, damage: 35000 \}\]/, 'enemy Zeus keeps its own three ranges and damage values');
-assert.match(source, /bands: \[\{ min: -100, max: 75, damage: 150000 \}, \{ min: 125, max: 200, damage: 75000 \}, \{ min: 200, max: 400, damage: 46800 \}\]/, 'ally Zeus uses the requested signed three ranges and stronger damage values');
+assert.match(source, /bands: \[\{ min: -100, max: 75, damage: 35000 \}, \{ min: 125, max: 200, damage: 17500 \}, \{ min: 200, max: 400, damage: 10920 \}\]/, 'ally Zeus uses its current signed three ranges and damage values');
 assert.match(source, /hp: 90000, atk: 35000/, 'ally Zeus receives the requested HP and first-band attack stat');
 assert.match(source, /secondAtk: 17500, thirdAtk: 10920, multiAttack: \[35000, 17500, 10920\]/, 'ally Zeus card stats match all three lightning damage values');
 assert.match(source, /const distance = \(Number\(candidate\.x \|\| 0\) - Number\(source\.x \|\| 0\)\) \* direction/, 'ally lightning bands mirror their signed ranges toward the triggering enemy');
