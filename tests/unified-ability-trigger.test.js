@@ -89,3 +89,32 @@ const sealedStatus=core.resolveOnHitEffects({attacker:{hp:100,cursedUntil:11},ta
 assert.deepEqual(sealedStatus.effects,[],'sealed attacker cannot apply statuses');
 console.log('Shared on-hit status resolver regression tests passed');
 
+
+const liveHtml=require('node:fs').readFileSync('index.html','utf8');
+const applyStart=liveHtml.indexOf('function applyAbility(');
+const applyEnd=liveHtml.indexOf('\nfunction ',applyStart+1);
+assert.ok(applyStart>=0&&applyEnd>applyStart,'live applyAbility function is present');
+const liveApply=liveHtml.slice(applyStart,applyEnd);
+assert.match(liveApply,/KinoshitaBattleCore\.dispatchOnHitStatus\(/,'live battle routes generic on-hit effects through the shared activation/dispatch contract');
+assert.doesNotMatch(liveApply,/KinoshitaBattleCore\.resolveOnHitEffects\(/,'live battle no longer bypasses the shared dispatcher for generic on-hit statuses');
+console.log('Live applyAbility adapter wiring test passed');
+
+assert.equal(typeof core.dispatchOnHitStatus,'function');
+const onHitResult=core.dispatchOnHitStatus({
+ actor:{hp:100},target:{hp:100,trait:'赤'},
+ ability:{slowChance:1,slowDuration:3,slowFactor:.4,stopChance:1,stopDuration:2,curseChance:0,sealChance:1,sealDuration:5,attackDownChance:1,attackDownDuration:6,attackDownFactor:.25,knockbackChance:1,guaranteeKnockback:true},
+ event:'onHit',time:10,random:()=>0,knockbackDistance:20,guaranteedKnockbackDistance:30
+});
+assert.equal(onHitResult.usedFallback,false,'normal on-hit status processing uses the registered dispatcher');
+assert.deepEqual(onHitResult.status.effects,['鈍足','停止','能力封印','攻撃力低下','ふっとばし','確定ふっとばし']);
+assert.equal(onHitResult.status.slowUntil,13);
+assert.equal(onHitResult.status.stopUntil,12);
+assert.equal(onHitResult.status.attackDownUntil,16);
+assert.equal(onHitResult.status.knockback,50);
+const sealedOnHit=core.dispatchOnHitStatus({
+ actor:{hp:100,cursedUntil:11},target:{hp:100},ability:{slowChance:1,stopChance:1},
+ event:'onHit',time:10,random:()=>0
+});
+assert.equal(sealedOnHit.usedFallback,true,'sealed actors do not activate the common handler');
+assert.deepEqual(sealedOnHit.status.effects,[],'sealed actor fallback preserves the no-effect result');
+console.log('Live on-hit status dispatcher parity tests passed');
