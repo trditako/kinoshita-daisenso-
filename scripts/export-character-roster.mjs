@@ -27,6 +27,18 @@ try{
   await page.addScriptTag({path:path.join(root,'evil-kinoshita.js')});
   await page.addScriptTag({path:path.join(root,'psychokinesis.js')});
   await page.waitForFunction(()=>Array.isArray(window.KINOSHITA_CHARACTER_ROSTER)&&window.KINOSHITA_CHARACTER_ID_AUDIT?.phase==='final-runtime-roster'&&window.KINOSHITA_CHARACTER_ID_AUDIT.total===130&&cards.some(c=>c&&c.name==='悪の木下'),null,{timeout:15000});
+  await page.waitForFunction(()=>document.querySelectorAll('#stages button').length>0,null,{timeout:15000});
+  const uiSmoke=await page.evaluate(()=>({
+    stageButtons:document.querySelectorAll('#stages button').length,
+    startButton:!!document.querySelector('#startBtn')&&!document.querySelector('#startBtn').disabled,
+    formationButton:!!document.querySelector('#formationBtn')&&!document.querySelector('#formationBtn').disabled
+  }));
+  if(!uiSmoke.stageButtons||!uiSmoke.startButton||!uiSmoke.formationButton)throw new Error('Stage selection or home controls did not initialize');
+  await page.locator('#formationBtn').evaluate(el=>el.click());
+  await page.waitForFunction(()=>document.querySelector('#formation')?.style.display==='flex',null,{timeout:10000});
+  await page.locator('#formationClose').evaluate(el=>el.click());
+  await page.waitForFunction(()=>document.querySelector('#formation')?.style.display==='none',null,{timeout:10000});
+  console.log('Browser smoke checks passed: '+uiSmoke.stageButtons+' stage buttons; formation open/close works');
   const audit=await page.evaluate(()=>window.KINOSHITA_CHARACTER_ID_AUDIT);
   const runtimeCards=await page.evaluate(()=>cards.map((card,id)=>card?{...card,id}:null));
   if(!audit||!Array.isArray(audit.roster)||audit.total!==audit.roster.length||!audit.idsAligned)throw new Error('Runtime character roster audit is inconsistent');

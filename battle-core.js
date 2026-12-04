@@ -256,6 +256,81 @@
     if(Number(target.hp??1)>0&&ability.guaranteeKnockback&&!immune('knockbackImmune')){state.knockback+=Number(o.guaranteedKnockbackDistance||48);state.effects.push('確定ふっとばし');}
     return state;
   }
+  function validateAbilityTriggerDefinitions(abilities){
+    const list=Array.isArray(abilities)?abilities:[],issues=[],seen=new Set();
+    for(let i=0;i<list.length;i++){
+      const a=list[i];
+      if(!a||typeof a!=='object'){issues.push({index:i,code:'invalid-definition'});continue;}
+      const key=String(a.id??a.key??a.name??i);
+      if(seen.has(key))issues.push({index:i,key,code:'duplicate-key'});else seen.add(key);
+      const events=Array.isArray(a.triggers)?a.triggers:[a.trigger??a.event];
+      if(!events.length||events.some(e=>typeof e!=='string'||!e.trim()))issues.push({index:i,key,code:'missing-event'});
+      if(a.chance!==undefined&&(!Number.isFinite(Number(a.chance))||Number(a.chance)<0||Number(a.chance)>1))issues.push({index:i,key,code:'chance-out-of-range'});
+      if(a.cooldown!==undefined&&(!Number.isFinite(Number(a.cooldown))||Number(a.cooldown)<0))issues.push({index:i,key,code:'invalid-cooldown'});
+      if(a.oncePerBattle!==undefined&&typeof a.oncePerBattle!=='boolean')issues.push({index:i,key,code:'invalid-once-flag'});
+      for(const field of ['targetTrait','actorTrait'])if(a[field]!==undefined&&typeof a[field]!=='string'&&!(Array.isArray(a[field])&&a[field].every(x=>typeof x==='string')))issues.push({index:i,key,code:'invalid-trait-filter',field});
+    }
+    return {valid:issues.length===0,count:list.length,issues};
+  }
+  function resolveAbilityTriggers(options){
+    const o=options||{},actor=o.actor||{},target=o.target||{},event=String(o.event||''),time=Number(o.time)||0;
+    const random=typeof o.random==='function'?o.random:Math.random;
+    const abilities=Array.isArray(o.abilities)?o.abilities:[];
+    const cooldowns=Object.assign(Object.create(null),o.cooldowns||{}),once=new Set(Array.isArray(o.once)?o.once:[]);
+    const activations=[];
+    if(!event||Number(actor.hp??1)<=0||isAbilitySealed(actor,time))return {activations,cooldowns,once:[...once]};
+    for(let i=0;i<abilities.length;i++){
+      const ability=abilities[i];if(!ability||typeof ability!=='object')continue;
+      const key=String(ability.id??ability.key??ability.name??i);
+      const events=Array.isArray(ability.triggers)?ability.triggers:[ability.trigger??ability.event];
+      if(!events.includes(event))continue;
+      if(ability.oncePerBattle&&once.has(key))continue;
+      const readyAt=Number(cooldowns[key]||0);
+      if(time<readyAt)continue;
+      if(ability.targetTrait&&!matchesTrait(target,ability.targetTrait))continue;
+      if(ability.actorTrait&&!matchesTrait(actor,ability.actorTrait))continue;
+      const rawChance=Number(ability.chance??1),rawCooldown=Number(ability.cooldown??0);
+      if(!Number.isFinite(rawChance)||rawChance<0||rawChance>1||rawChance===0)continue;
+      if(!Number.isFinite(rawCooldown)||rawCooldown<0)continue;
+      if(rawChance<1&&random()>=rawChance)continue;
+      activations.push({key,ability,event,target});
+      if(rawCooldown>0)cooldowns[key]=time+rawCooldown;
+      if(ability.oncePerBattle)once.add(key);
+    }
+    return {activations,cooldowns,once:[...once]};
+  }
+  function dispatchAbilityEffects(activationResult,handlers,context){
+    const activations=Array.isArray(activationResult?.activations)?activationResult.activations:[],registry=handlers&&typeof handlers==='object'?handlers:{};
+    const results=[],errors=[],missing=[];
+    for(const activation of activations){
+      const key=activation.key,effectId=activation.ability?.effectId;
+      const handler=(Object.prototype.hasOwnProperty.call(registry,key)&&registry[key])||
+        (effectId!==undefined&&Object.prototype.hasOwnProperty.call(registry,effectId)&&registry[effectId]);
+      if(typeof handler!=='function'){missing.push(activation.key);continue;}
+      try{results.push({key:activation.key,value:handler({...context,activation,ability:activation.ability,event:activation.event,target:activation.target})});}
+      catch(error){errors.push({key:activation.key,error:String(error?.message||error)});}
+    }
+    return {results,errors,missing};
+  }
+  function dispatchOnHitStatus(options){
+    const o=options||{},actor=o.attacker||o.actor||{},target=o.target||{},characterAbility=o.ability||{};
+    const time=Number(o.time)||0,event=String(o.event||'onHit'),random=typeof o.random==='function'?o.random:Math.random;
+    const activation=resolveAbilityTriggers({actor,target,event,time,random,abilities:[{id:'core:on-hit-status',trigger:event}]});
+    const context={actor,target,characterAbility,time,random,hasAbilityFlag:o.hasAbilityFlag,knockbackDistance:o.knockbackDistance,guaranteedKnockbackDistance:o.guaranteedKnockbackDistance};
+    const dispatched=dispatchAbilityEffects(activation,{
+      'core:on-hit-status':ctx=>resolveOnHitEffects({
+        attacker:ctx.actor,target:ctx.target,ability:ctx.characterAbility,time:ctx.time,random:ctx.random,
+        hasAbilityFlag:ctx.hasAbilityFlag,knockbackDistance:ctx.knockbackDistance,
+        guaranteedKnockbackDistance:ctx.guaranteedKnockbackDistance
+      })
+    },context);
+    const result=dispatched.results.find(x=>x.key==='core:on-hit-status');
+    if(result)return {status:result.value,usedFallback:false,dispatch:dispatched};
+    return {status:resolveOnHitEffects({
+      attacker:actor,target,ability:characterAbility,time,random,hasAbilityFlag:o.hasAbilityFlag,
+      knockbackDistance:o.knockbackDistance,guaranteedKnockbackDistance:o.guaranteedKnockbackDistance
+    }),usedFallback:true,dispatch:dispatched};
+  }
   let activeRuntime=null;
   function createRuntime(seed,initialTime=0){
     const clock=createClock(initialTime);
@@ -280,6 +355,10 @@
     calculateDamageTaken,
     resolveDamage,
     resolveOnHitEffects,
+    resolveAbilityTriggers,
+    validateAbilityTriggerDefinitions,
+    dispatchAbilityEffects,
+    dispatchOnHitStatus,
     resolveMiraiKIncomingDamage,
     resolveIceWyvernIncomingDamage,
     resolveIceWyvernAfterHit,

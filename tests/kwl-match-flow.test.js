@@ -12,7 +12,7 @@ const replayMigration=fs.readFileSync('supabase/migrations/20261120150000_kwl_se
 const spectatorWorker=fs.readFileSync('supabase/functions/kwl-spectator-battle/index.ts','utf8');
 const characterData=JSON.parse(fs.readFileSync('supabase/functions/kwl-spectator-battle/character-data.json','utf8'));
 const runtimeRoster=JSON.parse(fs.readFileSync('character-roster.json','utf8'));
-assert.equal(characterData.length,129,'server battle data includes PRISM and the new Evil Kinoshita reward character');
+assert.equal(characterData.length,runtimeRoster.count,'server battle data exactly matches the published runtime roster count');
 assert.ok(characterData.length>=runtimeRoster.count,'server battle data contains the currently published runtime roster');
 assert.deepEqual(characterData.slice(0,runtimeRoster.count).map((card,id)=>({id:card.id,name:card.name})),runtimeRoster.characters.map(card=>({id:card.id,name:card.name})),'published server battle character IDs match the current runtime manifest');
 for(const name of ['紅蓮プリズム木下','深淵プリズム木下','聖環プリズム木下','天翔プリズム木下','星界プリズム木下','万象プリズム木下'])assert.ok(characterData.some(card=>card.name===name),'server roster includes PRISM character '+name);
@@ -88,15 +88,15 @@ assert.match(serverBattle,/BattleCore\.calculateAttackDamage\(/,'server attack d
 assert.match(serverBattle,/attacker,damage:incoming,time,ability:\{\},random:rng,traitMultiplier,curseFactor:1/,'server generic damage mitigation matches browser semantics and leaves character-specific mitigation to explicit handlers');
 assert.match(indexHtml,/ability:\{\},[\s\S]{0,180}shieldOrder:'power-first'/,'browser and server use the same generic shield-resolution order');
 assert.match(sharedCore,/function resolveOnHitEffects\(/,'shared core owns status effect and immunity resolution');
-assert.match(serverBattle,/BattleCore\.resolveOnHitEffects\(/,'server engine delegates on-hit status effects to shared core');
+assert.match(serverBattle,/BattleCore\.dispatchOnHitStatus\(/,'server engine delegates on-hit status effects through shared activation and dispatch');
 assert.match(serverBattle,/BattleCore\.isAbilitySealed\(normalizedAttacker,time\)/,'server damage disables ability multipliers while cursed or restrained');
 assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)/,'server replay does not apply on-hit abilities from sealed attackers');
-assert.match(indexHtml,/KinoshitaBattleCore\.resolveOnHitEffects\(/,'game engine delegates on-hit status effects to shared core');
+assert.match(indexHtml,/KinoshitaBattleCore\.dispatchOnHitStatus\(/,'game engine delegates on-hit status effects through shared activation and dispatch');
 assert.match(serverBattle,/function applyResolvedDamage\(/,'all server-side damage routes through one shield-aware resolver');
 assert.match(serverBattle,/applyResolvedDamage\(attacker,splashTarget/,'splash damage respects resistance, barriers, power shields and damage caps');
 assert.match(serverBattle,/applyResolvedDamage\(u,w,d,time,rng,emit\);if\(dealt>0\)emit\('wave'/,'wave damage respects shared damage mitigation');
 assert.match(serverBattle,/applyResolvedDamage\(u,w,d,time,rng,emit\);if\(dealt>0\)emit\('surge'/,'surge damage respects shared damage mitigation');
-assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)\{\s*const effects=BattleCore\.resolveOnHitEffects/,'defeated units and sealed attackers do not apply status effects');
+assert.match(serverBattle,/if\(target\.hp>0&&!sealed\)\{\s*const statusDispatch=BattleCore\.dispatchOnHitStatus/,'defeated units and sealed attackers do not apply status effects');
 assert.match(kwl,/選手選択・編成は90秒/);
 assert.match(kwl,/次ラウンドまで休憩（5分）/);
 assert.match(kwl,/kwl_set_match_phase/);
@@ -131,7 +131,7 @@ assert.match(migration,/phase_ends_at/);
 assert.match(migration,/kwl_set_game_formation/);
 assert.match(migration,/kwl_register_ai_players_for_game/);
 assert.match(migration,/next_phase='draft'/);
-assert.match(sw,/kinoshita-daisen-v127/);
+assert.match(sw,/kinoshita-daisen-v140/,'KWL uses the current Service Worker cache version');
 assert.match(sw,/kwl\.js\?v=20261122-existing-operator-key/);
 process.stdout.write('KWL IJL-style match-flow regression checks passed.\\n');
 
