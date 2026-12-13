@@ -6251,7 +6251,7 @@ setInterval(()=>{try{missionEnsurePeriods();missionCheckAchievements();if(docume
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js?v=20261128-angel-god-detail-v138',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./service-worker.js?v=20261214-shinju-40-v140',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {});
   });
 }
 </script>
@@ -6430,6 +6430,27 @@ const SHINJU_S27_ITEMS=[
  {id:'shinju_s27_ssr_costume_prism_ai',type:'costume',rarity:'SSR',characterIndex:-1,targetName:'木下（AI）',name:'木下（AI）・虹彩演算装',emoji:'💠',color:'#818cf8',desc:'木下（AI）専用の第27真髄限定SSR衣装。虹彩の輝きを演算する未来装束。'}
 ];
 
+
+// 真髄28〜40：各シーズン独立ラインナップ。既存の味方キャラクター65体を重複なく割り当てる。
+const SHINJU_S28_40_DATA=[{"id":28,"name":"珊瑚幻海","desc":"七色の珊瑚礁と深海の光が広がる海底楽園。","targets":["対無木下","赤狩り木下","黒追撃木下","天使迎撃木下","宇宙観測木下"],"costume":"珊瑚王","accessory":"潮光","ssr":["珊瑚守","深海探査","海流舞踏"],"emoji":["🪸","🐚","🫧","🐠","🌊"],"color":"#0ea5e9"},{"id":29,"name":"蒸気機関王都","desc":"蒸気機関と真鍮の歯車が動かす巨大な王都。","targets":["宇宙突破木下","赤壁木下","無敵壁木下","黒速攻木下","天使封殺木下"],"costume":"蒸気王","accessory":"機関心臓","ssr":["歯車整備","蒸気飛行","真鍮守護"],"emoji":["⚙️","🚂","🛠️","🔩","🎩"],"color":"#b45309"},{"id":30,"name":"幻獣大行進","desc":"伝説の幻獣たちが集う幻想世界の祝祭。","targets":["宇宙砕き木下","未来探査木下","攻略隊長木下","日本防衛木下","日本制圧木下"],"costume":"幻獣騎士","accessory":"幻獣の角笛","ssr":["白狐使い","獅子舞踏","翼竜装"],"emoji":["🦄","🦁","🦊","🪽","🐲"],"color":"#a78bfa"},{"id":31,"name":"和傘狐火夜祭","desc":"提灯と和傘、狐火が彩る夜の祭り。","targets":["未来制圧木下","四属性討伐木下","銀河攻略木下","最終攻略木下","宇宙決戦木下"],"costume":"夜祭奉行","accessory":"狐火提灯","ssr":["紅傘踊り","祭囃子","面影装束"],"emoji":["🏮","🦊","🎐","☂️","🎎"],"color":"#f97316"},{"id":32,"name":"黄金劇場","desc":"黄金の舞台と仮面舞踏会が織りなす華麗な一夜。","targets":["波動木下","ファイティング木下","炎撃木下","水帝木下","大地木下"],"costume":"黄金主演","accessory":"星屑仮面","ssr":["舞台監督","仮面舞踏","銀幕スター"],"emoji":["🎭","🎟️","✨","🎬","🥇"],"color":"#eab308"},{"id":33,"name":"極夜氷晶","desc":"太陽の昇らない極夜に輝く氷晶の宮殿。","targets":["疾風木下","雷光木下","木下&吉田","千年に一歩歩く木下","ヤバすぎ木下"],"costume":"極夜氷帝","accessory":"氷晶の羅針盤","ssr":["雪原案内","氷壁守備","白夜観測"],"emoji":["🧊","🌨️","🧭","🌌","❄️"],"color":"#7dd3fc"},{"id":34,"name":"呪紋秘儀","desc":"古い呪紋と封印術が眠る秘儀の祭壇。","targets":["呪木下","呪怨木下","呪詛木下","呪影木下","呪王木下"],"costume":"秘儀継承","accessory":"封印の呪具","ssr":["紋章書記","結界術師","影祓い"],"emoji":["📜","🪬","🕯️","🔯","🗝️"],"color":"#7c3aed"},{"id":35,"name":"武神闘技場","desc":"各地の武術と鍛錬の技が競い合う武神の祭典。","targets":["呪神木下","パーフェクト木下","前衛木下","突撃木下","連撃木下"],"costume":"武神覇者","accessory":"闘魂の勲章","ssr":["拳闘指南","剣舞演武","守護武者"],"emoji":["🥋","🏆","⚔️","🥊","🛡️"],"color":"#dc2626"},{"id":36,"name":"古代遺跡探検","desc":"失われた文明の遺跡と未知の装置を巡る冒険。","targets":["機甲前線木下","電磁砲木下","高速機動木下","古代掃討砲木下","超装甲木下"],"costume":"遺跡探検王","accessory":"古代文明の鍵","ssr":["発掘調査","遺跡測量","守護機構"],"emoji":["🗿","🧭","🏺","⛏️","📡"],"color":"#a16207"},{"id":37,"name":"音楽都市の旋律","desc":"音と光が街全体を包む音楽都市のフェスティバル。","targets":["機神木下","発明の賢者アルキメデェス","星空の賢者ガリレオ・ガリレェン","重力の賢者ニュトーン","芸術の賢者レオナルド・ダ・ピンチ"],"costume":"旋律の指揮者","accessory":"共鳴オルゴール","ssr":["電子演奏家","星空バイオリニスト","重低音DJ"],"emoji":["🎼","🎹","🎻","🎺","🎧"],"color":"#ec4899"},{"id":38,"name":"砂時計旅団","desc":"時の砂を追い、忘れられた道を旅する探検隊。","targets":["教えの賢者コウシィ","パンプキン木下","富豪木下","異次元木下","アイヴィ"],"costume":"時砂の旅団長","accessory":"永久砂時計","ssr":["砂漠の道標","旅商人","時渡り案内人"],"emoji":["⌛","🧳","🗺️","🏜️","🪙"],"color":"#d97706"},{"id":39,"name":"花鳥風月庭園","desc":"四季の花と鳥たちが舞う静かな庭園の物語。","targets":["吉田（ハロウィン）","マッチョ木下（ハロウィン）","木下（野球・ハロウィン）","異常木下（ハロウィン）","木下（覚醒・ハロウィン）"],"costume":"四季の庭園主","accessory":"花鳥の簪","ssr":["春霞の庭師","夏宵の鳥使い","秋月の舞人"],"emoji":["🌺","🦜","🍁","🌷","🪷"],"color":"#16a34a"},{"id":40,"name":"神話創世祭","desc":"新たな物語の始まりを祝う、神話世界の創世祭。","targets":["超越木下・天翔","超越木下・冥王","超越木下・時空王","超越木下・創世神","駆け出しの木下"],"costume":"創世祭の主","accessory":"始原の祭珠","ssr":["天翔の祝祭装","冥王の祭礼装","時空の祝祭装"],"emoji":["🌅","🌠","🔱","🪄","🎆"],"color":"#8b5cf6"}].map(theme=>({
+ id:theme.id,
+ name:'真髄'+theme.id+'：'+theme.name,
+ desc:theme.desc,
+ items:theme.targets.map((target,index)=>{
+  const type=index===0?'costume':index===1?'accessory':'costume';
+  const rarity=index<2?'UR':'SSR';
+  const title=index===0?theme.costume:index===1?theme.accessory:theme.ssr[index-2];
+  const itemType=type==='costume'?'衣装':'携帯品';
+  return {
+   id:'shinju_s'+theme.id+'_'+(index===0?'ur_costume':index===1?'ur_accessory':'ssr_costume_'+(index-1))+'_'+String(target).replace(/[^a-zA-Z0-9]/g,'_'),
+   type,rarity,characterIndex:-1,targetName:target,
+   name:target+'・'+title+(type==='costume'?'装':'の秘宝'),
+   emoji:theme.emoji[index],color:type==='costume'?theme.color:undefined,
+   desc:target+'専用の第'+theme.id+'真髄限定'+rarity+itemType+'。'+theme.name+'をモチーフにした限定デザイン。'
+  };
+ })
+}));
+
 const SHINJU_ESSENCES=[
  {id:1,name:'真髄1：覚醒の火',desc:'普通の木下の第二形態実装記念真髄。',items:[SHINJU_UR_COSTUME,SHINJU_UR_ACCESSORY,SHINJU_SSR_COSTUME_A,SHINJU_SSR_COSTUME_B,SHINJU_SSR_COSTUME_C]},
  {id:2,name:'真髄2：閃光と鬼火',desc:'速度と鬼火をテーマにした限定真髄。',items:[SHINJU_S2_UR_COSTUME,SHINJU_S2_UR_ACCESSORY,SHINJU_S2_SSR_A,SHINJU_S2_SSR_B,SHINJU_S2_SSR_C]},
@@ -6459,6 +6480,7 @@ const SHINJU_ESSENCES=[
  {id:26,name:'真髄26：終末花園',desc:'終末の世界に咲く花と最後の守護者をテーマにした限定真髄。',items:SHINJU_S26_ITEMS},
  {id:27,name:'真髄27：虹彩神殿',desc:'七色の光と虹彩の神殿をテーマにした限定真髄。',items:SHINJU_S27_ITEMS}
 ];
+SHINJU_ESSENCES.push(...SHINJU_S28_40_DATA);
 let SHINJU_ITEMS=SHINJU_ESSENCES.flatMap(x=>x.items);
 SHINJU_ITEMS.push({id:'daily_dimensional_ur_costume',type:'costume',rarity:'UR',characterIndex:0,name:'普通の木下・異次元の旅装',emoji:'🌀',color:'#6366f1',desc:'日替わり異次元戦線の累計ポイント交換限定UR衣装。'});
 const HALLOWEEN_PUMPKIN_INDEX=cards.findIndex(c=>c.name==='パンプキン木下');
@@ -6511,7 +6533,7 @@ function getShinjuSeasonState(){
  const day=86400000;
  const seasonNumber=Math.max(10,currentRankSeason()+1);
  const elapsed=seasonNumber-10;
- // 真髄1〜27を3種類ずつのグループで順番に解放。将来の番号を先行解放しない。
+ // 真髄1〜40を3種類ずつのグループで順番に解放。将来の番号を先行解放しない。
  const essenceCount=Math.min(SHINJU_ESSENCES.length,Math.max(1,elapsed));
  const cycle=Math.floor((essenceCount-1)/3)+1;
  const phase=((essenceCount-1)%3)+1;
