@@ -10,7 +10,7 @@ const exporter = fs.readFileSync('scripts/export-character-roster.mjs', 'utf8');
 const worker = fs.readFileSync('supabase/functions/ai-worker/index.ts', 'utf8');
 
 assert.match(html, /GAME_VERSION='v1\.9\.85'/);
-assert.match(sw, /kinoshita-daisen-v127/);
+assert.match(sw, /kinoshita-daisen-v142/);
 assert.match(sw, /prism\.js\?v=20261124-ownership-wamuu-order[\s\S]*evil-kinoshita\.js\?v=20261124-evil-kinoshita-raid/);
 assert.match(exporter, /page\.addScriptTag\(\{path:path\.join\(root,'evil-kinoshita\.js'\)\}\)/);
 assert.match(exporter, /KINOSHITA_CHARACTER_ID_AUDIT\.total===129/);
@@ -52,7 +52,7 @@ function makeElement() {
   };
 }
 
-const cards = Array.from({ length: 128 }, (_, id) => ({ id, name: 'existing-' + id }));
+const cards = Array.from({ length: 129 }, (_, id) => ({ id, name: id===128?'サイコキネシス木下':'existing-' + id }));
 const enemyTypes = {
   '酒呑童子': { name: '酒呑童子', hp: 220000, atk: 8200, range: 120, spd: 0.5, interval: 1.55, attackType: 'area', kb: 5, trait: '神話' },
   '最高神に使える者': { name: '最高神に使える者', hp: 2500000, atk: 37000, range: 110, spd: 1.3, interval: 1.9, attackType: 'single', kb: 2, trait: '氷', ability: {} }
@@ -72,13 +72,13 @@ const context = {
   eventStages: [],
   units,
   enemies,
-  ownedFlags: Array(128).fill(false),
-  charLevel: Array(128).fill(1),
-  charMaxLevel: Array(128).fill(20),
-  charForm: Array(128).fill(1),
-  normalEvolved: Array(128).fill(false),
-  rechargeLeft: Array(128).fill(0),
-  CURRENT_CHARACTER_COUNT: 128,
+  ownedFlags: Array(129).fill(false),
+  charLevel: Array(129).fill(1),
+  charMaxLevel: Array(129).fill(20),
+  charForm: Array(129).fill(1),
+  normalEvolved: Array(129).fill(false),
+  rechargeLeft: Array(129).fill(0),
+  CURRENT_CHARACTER_COUNT: 129,
   ownedCharacterNamesAtBoot: ['existing-0', '悪の木下'],
   formationStableNamesAtBoot: ['悪の木下'],
   formationCharacterNamesAtBoot: null,
@@ -181,15 +181,21 @@ context.window = context;
 vm.createContext(context);
 vm.runInContext(source, context, { filename: 'evil-kinoshita.js' });
 
-assert.equal(cards.length, 129, 'reward character is appended after PRISM IDs');
-assert.equal(cards[128].name, '悪の木下');
-assert.equal(cards[128].id, 128);
-assert.equal(context.CURRENT_CHARACTER_COUNT, 129);
-assert.equal(context.rechargeLeft.length, 129);
-assert.equal(cards[128].rarity, 'UR');
-assert.equal(cards[128].skills.length, 10);
-assert.equal(context.ownedFlags[128], true, 'ownership restores from saved character names');
-assert.deepEqual(Array.from(context.formation), [128], 'saved formation restores by name');
+assert.equal(cards.length, 131, 'both late reward characters are appended after existing IDs');
+assert.equal(cards[128].name, 'サイコキネシス木下', 'existing PRISM character retains ID 128');
+assert.equal(cards[129].name, '悪の木下');
+assert.equal(cards[129].id, 129);
+assert.equal(cards[130].name, '狂乱の木下(野球)');
+assert.equal(cards[130].id, 130, 'baseball reward is the newest ID');
+assert.equal(cards[130].rarity, '伝説レア');
+assert.equal(cards[130].eventReward, '狂乱の木下(野球)降臨');
+assert.equal(context.CURRENT_CHARACTER_COUNT, 131);
+assert.equal(context.rechargeLeft.length, 131);
+assert.equal(cards[129].rarity, 'UR');
+assert.equal(cards[129].skills.length, 10);
+assert.equal(context.ownedFlags[129], true, 'Evil Kinoshita ownership restores from saved character names');
+assert.equal(context.ownedFlags[130], false, 'baseball reward is not granted before the stage is cleared');
+assert.deepEqual(Array.from(context.formation), [129], 'saved formation restores by name');
 assert.equal(context.saved, true);
 assert.equal(context.stageRendered, true);
 assert.equal(context.cardsRendered, true);
