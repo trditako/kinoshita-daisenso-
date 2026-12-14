@@ -291,10 +291,10 @@ assert.equal(phaseProbe.evilPhase, 'final', 'enemy final phase changes when HP c
 
 context.enemies.length = 0;
 const ally = {
-  ...cards[128],
-  hp: cards[128].hp,
-  maxhp: cards[128].hp,
-  atk: cards[128].atk,
+  ...cards[129],
+  hp: cards[129].hp,
+  maxhp: cards[129].hp,
+  atk: cards[129].atk,
   barrier: 0,
   barrierMax: 0,
   powerShield: 500000,
