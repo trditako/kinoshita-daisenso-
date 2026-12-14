@@ -5055,6 +5055,7 @@ function triggerPhoenixSurge(source,center,hitTargets=[]){
 }
 }function enemyAttackTarget(e,t,ea,now2,sourceSealed){
  if(!e||!t||t.hp<=0||t.muscleGrabbedBy)return;
+ // enemyAttackTargetはhit()を通らないため、サイコキネシス木下の防壁をここで先に適用する。
  if(typeof window.KINOSHITA_PSYCHOKINESIS_BLOCK_INCOMING==='function'&&window.KINOSHITA_PSYCHOKINESIS_BLOCK_INCOMING(t,e))return;
  const attackNow=Number(now2||KinoshitaBattleCore.now()/1000);if(t.causalityInvulnUntil&&attackNow<t.causalityInvulnUntil)return;
  const effectiveEnemy=e.muscleRightBonusAtk>0?{...e,atk:Number(e.atk||1)+Number(e.muscleRightBonusAtk||0)}:e;
