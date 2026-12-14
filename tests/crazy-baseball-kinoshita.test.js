@@ -33,6 +33,7 @@ assert.match(html,/if\(!baseballAttack&&u\.name==='MiraiK'\)/,'baseball attacks 
 assert.match(html,/if\(!baseballAttack&&attacker\.isEnemy&&!u\.isEnemy\)/,'baseball attacks bypass Haifu formation damage reduction');
 assert.match(html,/if\(angelGodTarget&&source\?\.isEnemy&&!baseballKinoshitaData\(source\)\)/,'baseball attacks bypass Angel God damage reduction');
 assert.match(html,/if\(t\.name==='ノヴァ木下'&&!baseballKinoshitaData\(e\)\)/,'baseball attacks bypass Nova hardcoded damage cap before raising it');
+assert.match(html,/if\(source&&Number\(targetBaseball\.reflectDamageRatio\|\|0\)>0&&!abilitySource\?\.baseballReflect\)/,'baseball reflection handles both ally and enemy hit sources');
 assert.match(html,/function mythologyV2PreHit\(target,damage,source,ignoreReduction=false\)/,'mythology damage resolver supports reduction bypass');
 assert.match(html,/mythologyV2PreHit\(target,dealt,source,!!baseballKinoshitaData\(source\)\)/,'baseball attacks request mythology reduction bypass');
 assert.match(html,/if\(!ignoreReduction&&source&&mythologyV2Has\(target,'distanceArmor'\)/,'baseball attacks bypass mythology distance armor');
