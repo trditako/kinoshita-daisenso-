@@ -75,6 +75,13 @@ const powerFirst=core.resolveDamage({target:{hp:100,maxhp:100,barrier:20,powerSh
 assert.equal(powerFirst.absorbedPowerShield,30);
 assert.equal(powerFirst.absorbedBarrier,10);
 assert.equal(powerFirst.hp,100);
+const psychokinesisCap=core.resolveDamage({target:{hp:100000,maxhp:100000,barrier:5000,powerShield:10000,ability:{}},attacker:{trait:'無'},damage:50000,time:0,random:()=>.99,curseFactor:1,shieldOrder:'power-first',hpDamageCapRatio:.1});
+assert.equal(psychokinesisCap.absorbedPowerShield,10000,'psychokinesis cap is applied after power-shield absorption');
+assert.equal(psychokinesisCap.absorbedBarrier,5000,'psychokinesis cap is applied after barrier absorption');
+assert.equal(psychokinesisCap.damage,10000,'psychokinesis loses at most 10% max HP from one hit');
+assert.equal(psychokinesisCap.hp,90000,'psychokinesis HP loss is clamped before subtraction');
+const uncappedOther=core.resolveDamage({target:{hp:100000,maxhp:100000,barrier:0,powerShield:0,ability:{}},attacker:{trait:'無'},damage:50000,time:0,random:()=>.99,hpDamageCapRatio:0});
+assert.equal(uncappedOther.damage,50000,'the psychokinesis-specific cap does not affect other characters');
 const noDamage=core.resolveDamage({target:{hp:100,maxhp:100,barrier:0,powerShield:0,ability:{}},attacker:{trait:'無'},damage:0,time:0,random:()=>.99,curseFactor:1});
 assert.equal(noDamage.damage,0,'zero incoming damage remains zero');
 assert.equal(shielded.hp,0);
