@@ -32,6 +32,7 @@ assert.match(html,/const hitTargetsThisPulse=new Set\(\)/,'overlapping baseball 
 assert.match(html,/!hitTargetsThisPulse\.has\(t\)/,'a target can only be hit once by the three overlapping baseball lanes per pulse');
 assert.match(html,/!baseballKinoshitaData\(e\)&&!t\.baseballYabayabaDone/,'enemy generic Yabayaba handler skips the baseball-specific clone');
 assert.match(html,/!baseballKinoshitaData\(u\)&&!t\.baseballYabayabaDone/,'ally generic Yabayaba handler skips the baseball-specific clone');
+assert.match(html,/!baseballKinoshitaData\(source\)&&!target\.baseballYabayabaDone/,'multi-hit follow-up handler skips a duplicate baseball Yabayaba clone');
 assert.match(hastur,/'天使神:木下':\{hp:80000,atk:8000,ability:\{damageCapRatio:\.15/,'Angel God runtime override matches the documented 15% per-hit cap');
 assert.match(html,/money:30000,waveReflect:true,ability:\{name:'狂乱の豪速球/,'boss reflects incoming ally waves');
 assert.ok(evil.includes("rarity:'伝説レア'")&&evil.includes('waveReflect:true'),'ally form reflects incoming enemy waves');
@@ -114,7 +115,7 @@ assert.equal(clones[1].asAlly,true,'ally kill converts the defeated enemy into a
 const surgeVictims=[{hp:1000,maxhp:1000,x:442},{hp:1000,maxhp:1000,x:500},{hp:1000,maxhp:1000,x:558}];
 context.units.push(...surgeVictims);
 context.units.length=0;context.enemies.length=0;context.surgeHits.length=0;context.surgeEffects.length=0;
-const overlapVictim={hp:1000,maxhp:1000,x:500};context.units.push(overlapVictim);
+const overlapVictim={hp:1000,maxhp:1000,x:500};context.units.push(ally,overlapVictim);
 context.baseballKinoshitaSurge(boss,{x:500,hp:1000});
 assert.equal(surgeHits.filter(hit=>hit.target===overlapVictim).length,1,'overlapping surge lanes hit the same target only once per pulse');
 assert.equal(surgeEffects.length,3,'each baseball surge creates three separate visual locations');
