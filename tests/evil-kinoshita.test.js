@@ -9,11 +9,13 @@ const sw = fs.readFileSync('service-worker.js', 'utf8');
 const exporter = fs.readFileSync('scripts/export-character-roster.mjs', 'utf8');
 const worker = fs.readFileSync('supabase/functions/ai-worker/index.ts', 'utf8');
 
-assert.match(html, /GAME_VERSION='v1\.9\.85'/);
+assert.match(html, /GAME_VERSION='v1\.9\.95'/);
 assert.match(sw, /kinoshita-daisen-v142/);
-assert.match(sw, /prism\.js\?v=20261124-ownership-wamuu-order[\s\S]*evil-kinoshita\.js\?v=20261124-evil-kinoshita-raid/);
+assert.match(sw, /prism\.js\?v=20261129-prism-roster[\s\S]*psychokinesis\.js\?v=20261129-counter-ur[\s\S]*evil-kinoshita\.js\?v=20261214-crazy-baseball-last-id/);
 assert.match(exporter, /page\.addScriptTag\(\{path:path\.join\(root,'evil-kinoshita\.js'\)\}\)/);
-assert.match(exporter, /KINOSHITA_CHARACTER_ID_AUDIT\.total===129/);
+assert.match(exporter, /KINOSHITA_CHARACTER_ID_AUDIT\.total===cards\.length/);
+assert.ok(exporter.includes("cards[cards.length-1]?.name==='狂乱の木下(野球)'"));
+assert.ok(exporter.indexOf('psychokinesis.js')<exporter.indexOf('evil-kinoshita.js'));
 assert.match(worker, /let MAX_CHARS=129/);
 assert.match(source, /hp: 18000000/);
 assert.match(source, /EVIL_ROBOT_SHIELD = 5000000/);
