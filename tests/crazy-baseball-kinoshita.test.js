@@ -1,5 +1,6 @@
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
+const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const stageStart=html.indexOf("eventStages.push({name:'狂乱の木下(野球)降臨'");
 assert.notEqual(stageStart,-1,'the fourth Crazy-series stage is registered');
