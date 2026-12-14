@@ -2422,7 +2422,7 @@ function baseballKinoshitaCap(target,attacker){
  const targetB=baseballKinoshitaData(target);
  if(targetB)return Math.max(0,Number(targetB.damageCap||0));
  const attackerB=baseballKinoshitaData(attacker);
- if(attackerB){let base=Number(target?.ability?.iceWyvern?.damageCap||0);if(!base&&target?.name==='サイコキネシス木下')base=.1;else if(!base&&target?.name==='MiraiK')base=.25;return Math.min(1,Math.max(0,base+Number(attackerB.enemyDamageCapBonus||0)));}
+ if(attackerB){let base=Number(target?.ability?.damageCapRatio??target?.ability?.iceWyvern?.damageCap??target?.ability?.damageCap??target?.damageCap??0);if(!base&&target?.name==='サイコキネシス木下')base=.1;else if(!base&&target?.name==='MiraiK')base=.25;return Math.min(1,Math.max(0,base+Number(attackerB.enemyDamageCapBonus||0)));}
  return 0;
 }
 function baseballKinoshitaOnHit(attacker,target,damage,isSurge=false){
