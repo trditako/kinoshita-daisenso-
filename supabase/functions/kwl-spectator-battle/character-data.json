@@ -3300,7 +3300,7 @@
     "growthDesc": "成長1段階：全ステータスを15%上昇。成長2段階：さらに全ステータスを25%上昇。成長3段階：さらに全ステータスを40%上昇。各段階の必要木下マネーは2,500／5,000／8,500。天使属性の編成数による強化、攻撃命中ごとの攻撃力上昇、再生産時間短縮は成長と別に累積する。",
     "ability": {
       "name": "天使神の超越支配",
-      "desc": "天使編成強化と攻撃命中による成長は維持。復活時HP50%。1回の被ダメージ上限20%。実HPダメージの10%を回復・反射。HP40%以上で全属性から25%軽減。対象属性への特効4倍。",
+      "desc": "天使編成強化と攻撃命中による成長は維持。復活時HP50%。1回の被ダメージ上限15%。実HPダメージの10%を回復・反射。HP40%以上で全属性から25%軽減。対象属性への特効4倍。",
       "angelGod": true,
       "curseImmune": true,
       "waveImmune": true,
@@ -3310,7 +3310,7 @@
       "attackDownImmune": true,
       "knockbackImmune": true,
       "yabayabaImmune": true,
-      "damageCapRatio": 0.2,
+      "damageCapRatio": 0.15,
       "damageReflectRatio": 0.1,
       "damageHealRatio": 0.1,
       "highHpThreshold": 0.4,
