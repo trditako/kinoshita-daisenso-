@@ -118,7 +118,7 @@ const overlapVictim={hp:1000,maxhp:1000,x:500};context.units.push(overlapVictim)
 context.baseballKinoshitaSurge(boss,{x:500,hp:1000});
 assert.equal(surgeHits.filter(hit=>hit.target===overlapVictim).length,1,'overlapping surge lanes hit the same target only once per pulse');
 assert.equal(surgeEffects.length,3,'each baseball surge creates three separate visual locations');
-assert.ok(surgeHits.length>=3,'three-location surge applies damage to targets in its lanes');
+assert.equal(surgeHits.length,1,'the three visual lanes apply only one hit to a target in their overlapping area');
 context.enemies.push({hp:1000,maxhp:1000,x:442},{hp:1000,maxhp:1000,x:500},{hp:1000,maxhp:1000,x:558});
 context.baseballKinoshitaSurge(ally,{x:500,hp:1000});
 assert.equal(surgeEffects.length,6,'both forms create three separate surge locations');
