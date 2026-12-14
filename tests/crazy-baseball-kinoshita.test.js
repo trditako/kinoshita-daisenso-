@@ -30,6 +30,10 @@ assert.match(html,/money:30000,waveReflect:true,ability:\{name:'狂乱の豪速�
 assert.ok(evil.includes("rarity:'伝説レア'")&&evil.includes('waveReflect:true'),'ally form reflects incoming enemy waves');
 assert.match(html,/if\(!baseballAttack&&ua\.wyvernResistTraits/,'baseball attacks bypass trait damage reduction');
 assert.match(html,/if\(!baseballAttack&&u\.name==='MiraiK'\)/,'baseball attacks bypass the special incoming damage reduction');
+assert.match(html,/function mythologyV2PreHit\(target,damage,source,ignoreReduction=false\)/,'mythology damage resolver supports reduction bypass');
+assert.match(html,/mythologyV2PreHit\(target,dealt,source,!!baseballKinoshitaData\(source\)\)/,'baseball attacks request mythology reduction bypass');
+assert.match(html,/if\(!ignoreReduction&&source&&mythologyV2Has\(target,'distanceArmor'\)/,'baseball attacks bypass mythology distance armor');
+assert.match(html,/if\(!ignoreReduction&&mythologyV2Has\(target,'absorb'\)/,'baseball attacks bypass mythology damage absorption');
 
 const helperStart=html.indexOf('function baseballKinoshitaData(');
 const helperEnd=html.indexOf('\nfunction damageTakenBy(',helperStart);
