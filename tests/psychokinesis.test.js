@@ -26,6 +26,6 @@ assert.equal(context.damageAgainst(u,enemy,100),150,'five non-UR formation allie
 u.psychicHitbacks=5;assert.equal(context.damageAgainst(u,enemy,100),200,'five hitbacks add another +50% attack');
 const beforeHeal=u.hp;const ally={isEnemy:false,hp:0};context.removeUnit(ally);assert.equal(u.hp,beforeHeal+5500,'ally death heals 5% max HP');
 enemy.hp=1;context.hit(enemy,5,u);assert.equal(u.spd,6,'kill proc applies +2 speed');
-const baseSpeed=u.spd-2;context.applyHaifuFormationEffects(u);assert.equal(u.spd,baseSpeed,'Haifu speed buff is excluded');
+const speedBeforeHaifu=u.spd;context.applyHaifuFormationEffects(u);assert.equal(u.spd,speedBeforeHaifu,'Haifu speed buff is excluded');
 assert.ok(statusCount>0);
 console.log('Psychokinesis counter-unit regression checks passed');
