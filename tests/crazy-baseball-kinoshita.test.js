@@ -26,7 +26,9 @@ assert.match(html,/effectiveAtk\*=Number\(baseballAttack\.damageDealtMultiplier\
 assert.match(html,/baseballKinoshitaDamageFactor\(target\)/,'incoming damage reduction is applied in the direct-hit path');
 assert.match(html,/baseballKinoshitaDamageFactor\(t\)/,'incoming damage reduction is applied in the enemy-attack path');
 assert.match(html,/baseballKinoshitaSurge\(u,target\)/,'ally attacks trigger baseball surges');
-assert.doesNotMatch(html.slice(html.indexOf('function enemyAttackTarget('),html.indexOf('\nfunction ',html.indexOf('function enemyAttackTarget(')+10)),/baseballKinoshitaSurge/,'enemy attack handler does not trigger a second baseball surge');
+const enemyAttackHandler=html.slice(html.indexOf('function enemyAttackTarget('),html.indexOf('\nfunction ',html.indexOf('function enemyAttackTarget(')+10));
+assert.equal([...enemyAttackHandler.matchAll(/baseballKinoshitaSurge\(e,t\)/g)].length,1,'enemy normal attack triggers exactly one dedicated baseball surge');
+assert.equal([...enemyAttackHandler.matchAll(/baseballKinoshitaOnHit\(e,t,actualHealthDamage,false\)/g)].length,1,'enemy normal attack applies baseball on-hit effects exactly once');
 assert.match(html,/function applyAbility\(u,target,damage\)\{if\(u\?\.baseballSurge\)return;/,'baseball surge hits cannot re-enter on-hit ability processing');
 assert.match(html,/if\(!source\|\|isAbilitySealed\(source\)\|\|baseballKinoshitaData\(source\)\)return;/,'baseball characters do not also enter the generic Phoenix surge runtime');
 const baseballEnemyStart=html.indexOf("enemyTypes['狂乱の木下(野球)']");
