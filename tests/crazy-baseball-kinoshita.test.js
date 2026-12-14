@@ -26,8 +26,14 @@ assert.match(html,/effectiveAtk\*=Number\(baseballAttack\.damageDealtMultiplier\
 assert.match(html,/baseballKinoshitaDamageFactor\(target\)/,'incoming damage reduction is applied in the direct-hit path');
 assert.match(html,/baseballKinoshitaDamageFactor\(t\)/,'incoming damage reduction is applied in the enemy-attack path');
 assert.match(html,/baseballKinoshitaSurge\(u,target\)/,'ally attacks trigger baseball surges');
-assert.match(html,/baseballKinoshitaSurge\(e,t\)/,'boss attacks trigger baseball surges');
+assert.doesNotMatch(html.slice(html.indexOf('function enemyAttackTarget('),html.indexOf('\nfunction ',html.indexOf('function enemyAttackTarget(')+10)),/baseballKinoshitaSurge/,'enemy attack handler does not trigger a second baseball surge');
+assert.match(html,/function applyAbility\(u,target,damage\)\{if\(u\?\.baseballSurge\)return;/,'baseball surge hits cannot re-enter on-hit ability processing');
 assert.match(html,/if\(!source\|\|isAbilitySealed\(source\)\|\|baseballKinoshitaData\(source\)\)return;/,'baseball characters do not also enter the generic Phoenix surge runtime');
+const baseballEnemyStart=html.indexOf("enemyTypes['狂乱の木下(野球)']");
+const baseballEnemyEnd=html.indexOf(";",baseballEnemyStart);
+const baseballEnemy=html.slice(baseballEnemyStart,baseballEnemyEnd);
+assert.doesNotMatch(baseballEnemy,/phoenixSurgeLevel|phoenixSurgeChance/,'baseball boss does not retain generic Phoenix surge settings');
+assert.doesNotMatch(baseballEnemy,/enemyDamageCapBonus/,'baseball boss does not raise enemy per-hit damage caps');
 assert.match(html,/const hitTargetsThisPulse=new Set\(\)/,'overlapping baseball surge lanes share a per-pulse hit set');
 assert.match(html,/!hitTargetsThisPulse\.has\(t\)/,'a target can only be hit once by the three overlapping baseball lanes per pulse');
 assert.match(html,/!baseballKinoshitaData\(e\)&&!t\.baseballYabayabaDone/,'enemy generic Yabayaba handler skips the baseball-specific clone');
@@ -73,7 +79,7 @@ const damageEnd=html.indexOf('\nfunction baseballKinoshitaData(',damageStart);
 assert.ok(damageStart>=0&&damageEnd>damageStart,'damage calculation entry point is available for runtime tests');
 vm.runInNewContext(html.slice(damageStart,damageEnd),context);
 
-const bossAbility={version:1,damageCap:.06,damageTakenFactor:.3,damageDealtMultiplier:8,attackGrowthPerHit:.05,attackGrowthMax:5,defenseGrowthPerHit:.02,defenseGrowthMax:.9,healDamageRatio:.5,reflectDamageRatio:.5,previousDamageBonus:true,ignoreDamageReduction:true,enemyDamageCapBonus:.15,surgeCount:3,surgeLevel:3,surgeChance:1,stopChance:.5,stopDuration:3,killYabayaba:5,criticalChance:.75};
+const bossAbility={version:1,damageCap:.06,damageTakenFactor:.3,damageDealtMultiplier:8,attackGrowthPerHit:.05,attackGrowthMax:5,defenseGrowthPerHit:.02,defenseGrowthMax:.9,healDamageRatio:.5,reflectDamageRatio:.5,previousDamageBonus:true,ignoreDamageReduction:true,surgeCount:3,surgeLevel:3,surgeChance:1,stopChance:.5,stopDuration:3,killYabayaba:5,criticalChance:.75};
 const boss={name:'狂乱の木下(野球)',hp:23000000,maxhp:23000000,atk:36600,ability:{baseballKinoshita:bossAbility}};
 assert.equal(context.baseballKinoshitaData({...boss,abilitySealed:true}),null,'ability seal suppresses baseball passive effects');
 assert.equal(context.baseballKinoshitaDamageFactor(boss),.3,'boss receives 30% damage before defensive growth');
@@ -94,12 +100,12 @@ assert.equal(context.damageAgainst(ally,{hp:100000,metal:true}),49800,'baseball 
 
 assert.equal(context.baseballKinoshitaDamageFactor(ally),.7,'ally receives 70% damage before defensive growth');
 assert.equal(context.baseballKinoshitaCap(ally,{}),.15,'ally caps each hit at 15% max HP');
-assert.equal(context.baseballKinoshitaCap({name:'サイコキネシス木下'},ally),.25,'baseball attack raises Psychokinesis damage cap from 10% to 25%');
-assert.equal(context.baseballKinoshitaCap({name:'MiraiK'},ally),.4,'baseball attack raises MiraiK damage cap from 25% to 40%');
-assert.equal(context.baseballKinoshitaCap({name:'ノヴァ木下'},ally),.4,'baseball attack raises Nova damage cap from 25% to 40%');
-assert.equal(context.baseballKinoshitaCap({name:'天使神:木下'},ally),.3,'baseball attack raises Angel God damage cap from 15% to 30%');
+assert.equal(context.baseballKinoshitaCap({name:'サイコキネシス木下'},ally),.1,'baseball attack respects Psychokinesis 10% damage cap');
+assert.equal(context.baseballKinoshitaCap({name:'MiraiK'},ally),.25,'baseball attack respects MiraiK 25% damage cap');
+assert.equal(context.baseballKinoshitaCap({name:'ノヴァ木下'},ally),.25,'baseball attack respects Nova 25% damage cap');
+assert.equal(context.baseballKinoshitaCap({name:'天使神:木下'},ally),.15,'baseball attack respects Angel God 15% damage cap');
 assert.equal(context.baseballKinoshitaCap({name:'uncapped target'},ally),0,'baseball attacks do not impose a new damage cap on targets without one');
-assert.equal(context.baseballKinoshitaCap({name:'アイスワイバーン',ability:{iceWyvern:{damageCap:.15}}},ally),.3,'baseball attacks raise an existing Ice Wyvern cap by 15 percentage points');
+assert.equal(context.baseballKinoshitaCap({name:'アイスワイバーン',ability:{iceWyvern:{damageCap:.15}}},ally),.15,'baseball attack respects an existing Ice Wyvern damage cap');
 context.KinoshitaBattleCore.random=()=>0;
 const killed={hp:0,maxhp:100,name:'test victim'};
 context.baseballKinoshitaOnHit(boss,killed,100);
