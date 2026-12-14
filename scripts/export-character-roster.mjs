@@ -26,7 +26,7 @@ try{
   await page.addScriptTag({path:path.join(root,'prism.js')});
   await page.addScriptTag({path:path.join(root,'evil-kinoshita.js')});
   await page.addScriptTag({path:path.join(root,'psychokinesis.js')});
-  await page.waitForFunction(()=>Array.isArray(window.KINOSHITA_CHARACTER_ROSTER)&&window.KINOSHITA_CHARACTER_ID_AUDIT?.phase==='final-runtime-roster'&&window.KINOSHITA_CHARACTER_ID_AUDIT.total===130&&cards.some(c=>c&&c.name==='悪の木下'),null,{timeout:15000});
+  await page.waitForFunction(()=>Array.isArray(window.KINOSHITA_CHARACTER_ROSTER)&&window.KINOSHITA_CHARACTER_ID_AUDIT?.phase==='final-runtime-roster'&&window.KINOSHITA_CHARACTER_ID_AUDIT.total===cards.length&&cards.some(c=>c&&c.name==='悪の木下')&&cards.some(c=>c&&c.name==='狂乱の木下(野球)'),null,{timeout:15000});
   const audit=await page.evaluate(()=>window.KINOSHITA_CHARACTER_ID_AUDIT);
   const runtimeCards=await page.evaluate(()=>cards.map((card,id)=>card?{...card,id}:null));
   if(!audit||!Array.isArray(audit.roster)||audit.total!==audit.roster.length||!audit.idsAligned)throw new Error('Runtime character roster audit is inconsistent');
