@@ -59,6 +59,7 @@ vm.runInNewContext(html.slice(damageStart,damageEnd),context);
 
 const bossAbility={version:1,damageCap:.06,damageTakenFactor:.3,damageDealtMultiplier:8,attackGrowthPerHit:.05,attackGrowthMax:5,defenseGrowthPerHit:.02,defenseGrowthMax:.9,healDamageRatio:.5,reflectDamageRatio:.5,previousDamageBonus:true,ignoreDamageReduction:true,enemyDamageCapBonus:.15,surgeCount:3,surgeLevel:3,surgeChance:1,stopChance:.5,stopDuration:3,killYabayaba:5,criticalChance:.75};
 const boss={name:'狂乱の木下(野球)',hp:23000000,maxhp:23000000,atk:36600,ability:{baseballKinoshita:bossAbility}};
+assert.equal(context.baseballKinoshitaData({...boss,abilitySealed:true}),null,'ability seal suppresses baseball passive effects');
 assert.equal(context.baseballKinoshitaDamageFactor(boss),.3,'boss receives 30% damage before defensive growth');
 context.baseballKinoshitaAttackStart(boss);
 assert.equal(boss.atk,38430,'boss gains 5% attack after its first attack');
