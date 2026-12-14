@@ -159,8 +159,10 @@
       absorbedPowerShield=Math.min(powerShield,remaining);remaining-=absorbedPowerShield;
     }
     const hpBefore=Math.max(0,Number(target.hp)||0);
-    const hpDamage=Math.min(hpBefore,remaining);
-    return { ...mitigation, damage:hpDamage, mitigatedDamage:mitigation.damage,
+    const hpDamageCapRatio=Math.max(0,Number(o.hpDamageCapRatio)||0);
+    const hpDamageCap=hpDamageCapRatio>0?Math.max(1,Number(target.maxhp??target.max_hp??1)*hpDamageCapRatio):Infinity;
+    const hpDamage=Math.min(hpBefore,remaining,hpDamageCap);
+    return { ...mitigation, damage:hpDamage, hpDamageCapped:hpDamage<Math.min(hpBefore,remaining), mitigatedDamage:mitigation.damage,
       absorbedBarrier, absorbedPowerShield, hp:Math.max(0,hpBefore-hpDamage),
       barrier:barrier-absorbedBarrier, powerShield:powerShield-absorbedPowerShield };
   }
