@@ -53,7 +53,7 @@ const context={
 };
 vm.runInNewContext(html.slice(helperStart,helperEnd),context);
 const damageStart=html.indexOf('function damageAgainst(');
-const damageEnd=html.indexOf('\\nfunction baseballKinoshitaData(',damageStart);
+const damageEnd=html.indexOf('\nfunction baseballKinoshitaData(',damageStart);
 assert.ok(damageStart>=0&&damageEnd>damageStart,'damage calculation entry point is available for runtime tests');
 vm.runInNewContext(html.slice(damageStart,damageEnd),context);
 
