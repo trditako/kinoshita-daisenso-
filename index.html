@@ -2842,12 +2842,11 @@ function hit(target,damage,source,abilitySource){
  const resolution=KinoshitaBattleCore.resolveDamage({
   target:{...target,maxhp:target.maxhp,barrier:target.barrier,powerShield:target.powerShield},
   attacker:source||{},damage:dealt,time:KinoshitaBattleCore.now()/1000,ability:{},
-  random:KinoshitaBattleCore.random,traitMultiplier,curseFactor:1,shieldOrder:'power-first'
+  random:KinoshitaBattleCore.random,traitMultiplier,curseFactor:1,shieldOrder:'power-first',hpDamageCapRatio:(!target.isEnemy&&target.name==='サイコキネシス木下')?.1:0
  });
  target.barrier=resolution.barrier;target.powerShield=resolution.powerShield;target.hp=resolution.hp;
  dealt=Math.max(0,resolution.mitigatedDamage-resolution.absorbedBarrier-resolution.absorbedPowerShield);
  let actualHealthDamage=resolution.damage;
- if(target.name==='サイコキネシス木下'&&!target.isEnemy&&source?.isEnemy){const cap=Math.max(1,Number(target.maxhp||1)*.1);if(actualHealthDamage>cap){target.hp=Math.min(Number(target.maxhp||1),target.hp+(actualHealthDamage-cap));actualHealthDamage=cap;}}
  if(resolution.absorbedPowerShield>0){updatePowerShieldDisplay(target);popup('⚡ パワーシールドで'+Math.round(resolution.absorbedPowerShield).toLocaleString()+'ダメージを吸収',target.x,Math.max(25,field.clientHeight-145));}
  if(resolution.absorbedBarrier>0){
   if(target.el&&target.barrierMax>0){const bi=target.el.querySelector('.barrierBar i'),bl=target.el.querySelector('.barrierLabel');if(bi)bi.style.width=Math.max(0,target.barrier/target.barrierMax*100)+'%';if(bl)bl.textContent=target.barrier>0?'🛡 バリア '+Math.ceil(target.barrier).toLocaleString()+' / '+Math.ceil(target.barrierMax).toLocaleString():'🛡 バリア破壊！';if(target.barrier<=0&&bl)setTimeout(()=>{if(target.el?.isConnected)bl.remove()},900);}
@@ -5054,7 +5053,8 @@ function triggerPhoenixSurge(source,center,hitTargets=[]){
 }
 }function enemyAttackTarget(e,t,ea,now2,sourceSealed){
  if(!e||!t||t.hp<=0||t.muscleGrabbedBy)return;
- const attackNow=Number(now2||KinoshitaBattleCore.now()/1000);if(t.causalityInvulnUntil&&attackNow<t.causalityInvulnUntil)return;
+ const attackNow=Number(now2||KinoshitaBattleCore.now()/1000);
+ if(!t.isEnemy&&t.name==='サイコキネシス木下'&&Number(t.psychicShieldCharges||0)>0){t.psychicShieldCharges=Math.max(0,Number(t.psychicShieldCharges)-1);if(typeof setStatusMark==='function')setStatusMark(t,'🛡️','念動防壁：攻撃無効',1,'psychicShield');if(typeof popup==='function')popup('🛡️ 攻撃を無効化！',t.x,90);return;}if(t.causalityInvulnUntil&&attackNow<t.causalityInvulnUntil)return;
  const effectiveEnemy=e.muscleRightBonusAtk>0?{...e,atk:Number(e.atk||1)+Number(e.muscleRightBonusAtk||0)}:e;
  let raw=Math.max(1,Number(damageTakenBy(t,effectiveEnemy))||1)*muscleAuraDamageFactor(e,t);const iceAtk=e.ability?.iceWyvern,targetIce=t.ability?.iceWyvern;if(iceAtk&&entityHasTrait(t,'神話'))raw*=Number(iceAtk.mythDamageDealt||1);if(targetIce&&entityHasTrait(e,'神話')){raw*=Number(targetIce.mythDamageTaken??.35);e.killAttackStacks=0;e.muscleKillStacks=0;e.muscleRightBonusAtk=0;e.mythSoulAtkFactor=1;if(e.iceWyvernBaseAtk)e.atk=Number(e.iceWyvernBaseAtk);if(e.iceWyvernBaseSpd)e.spd=Number(e.iceWyvernBaseSpd);if(e.iceWyvernBaseInterval)e.interval=Number(e.iceWyvernBaseInterval);setStatusMark(e,'❄️','神話能力強化解除',3,'iceWyvernReset');}
  raw=muscleInterceptLeftHandDamage(t,raw,attackNow);
@@ -5064,6 +5064,7 @@ function triggerPhoenixSurge(source,center,hitTargets=[]){
  if(angelGodTarget){if(t.hp>=t.maxhp*.4)dealt*=.65;if(entityTraitMatch(e,['古代','赤','黒','浮','神話']))dealt*=.8;dealt=Math.min(dealt,Math.max(1,t.maxhp*.15));}
  if(t.name==='ノヴァ木下')dealt=Math.min(dealt,Math.max(1,t.maxhp*.25));
  if(Number(t.barrier||0)>0){const absorbed=Math.min(t.barrier,dealt);t.barrier-=absorbed;dealt-=absorbed;const bi=t.el?.querySelector('.barrierBar i'),bl=t.el?.querySelector('.barrierLabel');if(bi&&t.barrierMax>0)bi.style.width=Math.max(0,t.barrier/t.barrierMax*100)+'%';if(bl&&t.barrierMax>0)bl.textContent=t.barrier>0?'🛡 バリア '+Math.ceil(t.barrier).toLocaleString()+' / '+Math.ceil(t.barrierMax).toLocaleString():'🛡 バリア破壊！';if(absorbed>0)popup('🛡️-'+absorbed,t.x,Math.max(25,field.clientHeight-145));}
+ if(!t.isEnemy&&t.name==='サイコキネシス木下')dealt=Math.min(dealt,Math.max(1,Number(t.maxhp||1)*.1));
  const actualHealthDamage=Math.min(before,Math.max(0,dealt));t.hp=Math.max(0,t.hp-dealt);if(targetIce&&actualHealthDamage>0){if(entityHasTrait(e,'神話'))t.hp=Math.min(t.maxhp,t.hp+Math.round(actualHealthDamage*Number(targetIce.mythHeal||0)));t.iceDamageStacks=Math.min(Math.round(Number(targetIce.damageGrowthMax||0)/Math.max(.001,Number(targetIce.damageGrowthPerHit||.01))),Number(t.iceDamageStacks||0)+1);const g=1+Number(t.iceDamageStacks||0)*Number(targetIce.damageGrowthPerHit||0);t.iceWyvernBaseStats=t.iceWyvernBaseStats||{maxhp:t.maxhp,atk:t.atk,spd:t.spd,range:t.range,interval:t.interval};const bs=t.iceWyvernBaseStats,rr=g/(t.iceWyvernAppliedGrowth||1);t.maxhp=Math.round(bs.maxhp*g);t.hp=Math.min(t.maxhp,Math.round(t.hp*rr));t.atk=Math.round(bs.atk*g);t.spd=bs.spd*g;t.range=bs.range*g;t.iceWyvernAppliedGrowth=g;setStatusMark(t,'❄️','被弾成長 +'+Math.round((g-1)*100)+'%',999999,'iceWyvernGrowth');}muscleAfterDamage(t,actualHealthDamage,e,null,attackNow);if(angelGodTarget&&t.hp<=0&&!t.angelGodRevived){t.angelGodRevived=true;const previousMaxHp=Math.max(1,Number(t.maxhp||1)),previousAtk=Math.max(1,Number(t.atk||1));t.maxhp=previousAtk;t.hp=t.maxhp;t.atk=previousMaxHp;t.angelGodBaseAtk=t.atk;t.angelGodAttackStacks=0;t.angelGodReviveStatSwap={previousMaxHp,previousAtk,newMaxHp:t.maxhp,newAtk:t.atk};setStatusMark(t,'👼','復活済み：HP '+Number(t.hp).toLocaleString()+' / '+Number(t.maxhp).toLocaleString()+'・攻撃力 '+Number(t.atk).toLocaleString(),999999,'angelGodRevive');popup('👼 天使神の復活！ HP・攻撃力を入れ替え、HP100%で復活',t.x,90,'criticalPop');}if(angelGodTarget&&actualHealthDamage>0&&t.hp>0){t.hp=Math.min(t.maxhp,t.hp+Math.round(actualHealthDamage*.15));}if(!t.isEnemy&&t.hp<=0&&t.ability?.causalityReversal&&!t.causalityReversed){t.causalityReversed=true;t.hp=Math.max(1,Math.min(t.maxhp,Math.round(t.maxhp*Number(t.ability.causalityReversal.heal??t.ability.causalityReversal.revivePercent??.4))));t.causalityInvulnUntil=attackNow+Number(t.ability.causalityReversal.invulnerable||3);popup('⏳ 因果反転！',t.x,90,'criticalPop');}if(t.el){t.el.classList.remove('hit');t.el.classList.add('hit');setTimeout(()=>t.el?.classList.remove('hit'),170);const hp=t.hpFillEl;if(hp)hp.style.width=Math.max(0,t.hp/t.maxhp*100)+'%';}
  playSE('impact');popup('-'+raw,t.x,Math.max(25,field.clientHeight-115));if(t.hp>0)triggerKnockback(t,e,before);if(t.hp>0&&ea.knockbackChance&&!hasAbilityFlag(t,'knockbackImmune')&&KinoshitaBattleCore.random()<Number(ea.knockbackChance)){const distance=42;t.x=t.isEnemy?Math.max(120,t.x-distance):Math.min(worldWidth-178,t.x+distance);t.cd=Math.max(Number(t.cd||0),.22);t.hitbackUntil=now2+.22;t.el?.classList.remove('hitback');t.el?.classList.add('hitback');setTimeout(()=>t.el?.classList.remove('hitback'),220);}
  if(!sourceSealed){
@@ -7550,6 +7551,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="./hitman.js?v=20261111-save-restore"></script>
 <script src="./zeus.js?v=20261112-enemy-zeus-render-fix"></script>
 <script src="./equipment.js?v=20261114-character-equipment-fix1"></script>
+<script src="./psychokinesis.js?v=20261214-incoming-cap-fix1"></script>
 
 <script src="./mythology-chapter2-data.js"></script>
 </body></html>
