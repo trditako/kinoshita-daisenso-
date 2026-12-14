@@ -32,7 +32,7 @@ assert.match(html,/if\(!baseballAttack&&ua\.wyvernResistTraits/,'baseball attack
 assert.match(html,/if\(!baseballAttack&&u\.name==='MiraiK'\)/,'baseball attacks bypass the special incoming damage reduction');
 
 const helperStart=html.indexOf('function baseballKinoshitaData(');
-const helperEnd=html.indexOf('\\nfunction damageTakenBy(',helperStart);
+const helperEnd=html.indexOf('\nfunction damageTakenBy(',helperStart);
 assert.ok(helperStart>=0&&helperEnd>helperStart,'baseball combat helpers are extractable for runtime regression checks');
 const clones=[],surgeEffects=[],surgeHits=[];
 const context={
