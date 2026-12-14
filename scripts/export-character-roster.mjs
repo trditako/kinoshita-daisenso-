@@ -27,6 +27,22 @@ try{
   await page.addScriptTag({path:path.join(root,'psychokinesis.js')});
   await page.addScriptTag({path:path.join(root,'evil-kinoshita.js')});
   await page.waitForFunction(()=>Array.isArray(window.KINOSHITA_CHARACTER_ROSTER)&&window.KINOSHITA_CHARACTER_ID_AUDIT?.phase==='final-runtime-roster'&&window.KINOSHITA_CHARACTER_ID_AUDIT.total===cards.length&&cards.some(c=>c&&c.name==='悪の木下')&&cards[cards.length-1]?.name==='狂乱の木下(野球)',null,{timeout:15000});
+  const baseballStageAudit=await page.evaluate(()=>{
+    const stage=eventStages.find(item=>item?.name==='狂乱の木下(野球)降臨');
+    const boss=enemyTypes['狂乱の木下(野球)'];
+    const card=cards.find(item=>item?.name==='狂乱の木下(野球)');
+    const multipliers=[...(stage?.schedule||[]),...(stage?.repeatSpawns||[])].map(item=>Number(item.mult));
+    return {
+      stage:!!stage,
+      boss:!!boss&&boss.hp===23000000&&boss.atk===36600&&boss.range===160,
+      ally:!!card&&card.hp===85000&&card.atk===16600&&card.id===130,
+      newest:cards[cards.length-1]?.name==='狂乱の木下(野球)',
+      startsAtZero:stage?.schedule?.some(item=>item.t===0&&item.enemy==='狂乱の木下(野球)'&&item.mult===1&&item.fixedMultiplier===true),
+      multipliersWithin1000:multipliers.length===21&&multipliers.every(value=>Number.isFinite(value)&&value<=10)
+    };
+  });
+  if(!baseballStageAudit.stage||!baseballStageAudit.boss||!baseballStageAudit.ally||!baseballStageAudit.newest||!baseballStageAudit.startsAtZero||!baseballStageAudit.multipliersWithin1000)throw new Error('Crazy Baseball Kinoshita browser stage audit failed: '+JSON.stringify(baseballStageAudit));
+  console.log('Crazy Baseball Kinoshita browser stage audit passed: '+JSON.stringify(baseballStageAudit));
   const audit=await page.evaluate(()=>window.KINOSHITA_CHARACTER_ID_AUDIT);
   const runtimeCards=await page.evaluate(()=>cards.map((card,id)=>card?{...card,id}:null));
   if(!audit||!Array.isArray(audit.roster)||audit.total!==audit.roster.length||!audit.idsAligned)throw new Error('Runtime character roster audit is inconsistent');
