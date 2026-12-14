@@ -26,6 +26,7 @@ on:
       - 'prism.js'
       - 'psychokinesis.js'
       - 'tests/psychokinesis.test.js'
+      - 'tests/crazy-baseball-kinoshita.test.js'
       - 'tests/prism-adaptation.test.js'
       - 'wamuu.js'
       - 'tests/wamuu-trial.test.js'
@@ -112,6 +113,7 @@ jobs:
           node --check prism.js
           node --check psychokinesis.js
           node tests/psychokinesis.test.js
+          node tests/crazy-baseball-kinoshita.test.js
           node --check evil-kinoshita.js
           node tests/evil-kinoshita.test.js
           node tests/prism-adaptation.test.js
