@@ -2699,7 +2699,7 @@ function resolveFollowupAttack(source,target,baseAttack,hitIndex){
  if(!isAbilitySealed(source)&&stopChance)applyDirectStop(target,stopChance,source.waveStopDuration??source.ability?.waveStopDuration,source);
  if(pvpMode&&target.isRemote)pvpSend({type:'hit',targetId:target.id,damage:dealt,attackerIndex:source.cardIndex});
  if(target.hp<=0){
-  if(!isAbilitySealed(source)&&source.ability?.yabayaba)spawnYabayabaClone(target,source.ability.yabayaba,true);
+  if(!isAbilitySealed(source)&&!baseballKinoshitaData(source)&&!target.baseballYabayabaDone&&source.ability?.yabayaba)spawnYabayabaClone(target,source.ability.yabayaba,true);
   if(target.key==='フェニックス'&&!target.phoenixRevived){revivePhoenix(target);removeEnemy(target,true);}
   else if(target.ability?.mythic==='resurrection'&&!target.mythicRevived){target.mythicRevived=true;target.hp=Math.max(1,Math.round(target.maxhp*Number(target.ability.revive||.5)));target.x=Math.max(120,target.x-90);target.cd=1.5;mythicPopup('☠️ 再臨',target);if(target.el){const hp=target.hpFillEl;if(hp)hp.style.width=Math.max(0,target.hp/target.maxhp*100)+'%';}}
   else removeEnemy(target);
