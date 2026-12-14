@@ -13,7 +13,7 @@ const context={cards,units,enemies,formation,ownedFlags,charLevel,charMaxLevel,c
  allyWaveAttack(){waveCount++;},removeEnemy(){},removeUnit(u){u.removed=true;},hasAbilityFlag(){return false;},isAbilitySealed(u){return !!u?.abilitySealed;},
  deploy(index){const u={...cards[index],cardIndex:index,hp:cards[index].hp,maxhp:cards[index].hp,isEnemy:false};units.push(u);return u;},
  triggerKnockback(target){target.cd=.22;return true;},damageAgainst(s,t,b){return b;},hit(t,d,s){t.hp=Math.max(0,t.hp-d);return d;},
- applyHaifuFormationEffects(u){u.haifuFormationBuffApplied=true;u.haifuFormationAllyFactor=2;u.spd*=2;u.cardSpeed=u.spd;speedApplied++;}
+ applyHaifuFormationEffects(u){u.haifuFormationBuffApplied=true;u.haifuFormationAllyFactor=2;if(!u.noFormationSpeedBuff)u.spd*=2;u.cardSpeed=u.spd;speedApplied++;}
 };
 context.window=context;vm.runInNewContext(fs.readFileSync('psychokinesis.js','utf8'),context);
 const c=cards[129];assert.equal(c.id,129,'Psychokinesis must be the newest registered character');assert.equal(c.name,'サイコキネシス木下');assert.equal(c.rarity,'UR');assert.equal(c.hp,110000);assert.equal(c.atk,119900);assert.equal(c.kb,20);assert.equal(c.interval,7);
