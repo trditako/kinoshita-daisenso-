@@ -2418,7 +2418,7 @@ function baseballKinoshitaCap(target,attacker){
  const targetB=baseballKinoshitaData(target);
  if(targetB)return Math.max(0,Number(targetB.damageCap||0));
  const attackerB=baseballKinoshitaData(attacker);
- if(attackerB){const base=Number(target?.ability?.iceWyvern?.damageCap??(target?.name==='サイコキネシス木下'?.1:target?.name==='MiraiK'?.25:0));return Math.min(1,Math.max(0,base+Number(attackerB.enemyDamageCapBonus||0)));}
+ if(attackerB){let base=Number(target?.ability?.iceWyvern?.damageCap||0);if(!base&&target?.name==='サイコキネシス木下')base=.1;else if(!base&&target?.name==='MiraiK')base=.25;return Math.min(1,Math.max(0,base+Number(attackerB.enemyDamageCapBonus||0)));}
  return 0;
 }
 function baseballKinoshitaOnHit(attacker,target,damage,isSurge=false){
@@ -2468,7 +2468,7 @@ function damageTakenBy(u,attacker){
   if(Math.abs(Number(u.x||0)-Number(attacker.x||0))>=threshold)mult*=1-armor;
  }
  if(u.metal){
-  if(baseballAttack)return Math.max(1,Math.round(effectiveAtk*mult));
+  if(baseballAttack){let metalDamage=effectiveAtk*mult;if(aa.criticalChance&&KinoshitaBattleCore.random()<Number(aa.criticalChance))metalDamage*=Number(aa.criticalMultiplier||2);return Math.max(1,Math.round(metalDamage));}
   let metalAtk=effectiveAtk;
   if(attacker.cursedUntil&&now<attacker.cursedUntil&&attacker.cursedAttackFactor)metalAtk*=Number(attacker.cursedAttackFactor)||1;
   if(aa.criticalChance&&KinoshitaBattleCore.random()<Number(aa.criticalChance)){
