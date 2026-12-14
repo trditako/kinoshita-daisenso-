@@ -2369,13 +2369,16 @@ function damageAgainst(u,target,baseAtk){
  const sealed=isAbilitySealed(u);
  const ability=sealed?{}:{...(u||{}),...(u?.ability||{})};
  const attacker=sealed&&u?{...u,phoenixLowHpMultiplier:0}:u;
+ const baseball=sealed?null:baseballKinoshitaData(u);
+ let attackBase=baseAtk;
+ if(baseball){const bonus=Math.max(0,Number(u.baseballPreviousDamageBonus||0));if(bonus){attackBase=Number(baseAtk??u.atk??1)+bonus;u.baseballPreviousDamageBonus=0;}}
  const resolved=KinoshitaBattleCore.calculateAttackDamage({
-  attacker:attacker||{},target:target||{},baseAttack:baseAtk,time:KinoshitaBattleCore.now()/1000,
+  attacker:attacker||{},target:target||{},baseAttack:attackBase,time:KinoshitaBattleCore.now()/1000,
   ability,random:KinoshitaBattleCore.random,traitMultiplier
  });
  if(u)u._lastDamageCritical=resolved.critical;
- if(target?.metal)return resolved.damage;
- let mult=1;
+ if(target?.metal){if(baseball){const critical=resolved.critical?Number(ability.criticalMultiplier||2):1;return Math.max(1,Math.round(Number(resolved.effectiveAttack||attackBase||u.atk||1)*critical*Number(baseball.damageDealtMultiplier||1)));}return resolved.damage;}
+ let mult=baseball?Number(baseball.damageDealtMultiplier||1):1;
  if(ability.cosmicFormationBonus&&units.includes(u)){
   const cosmicCount=formation.filter(i=>{const c=activeCard(i)||cards[i];return !!c&&(c.trait==='宇宙'||allyTraits[c.name]==='宇宙');}).length;
   mult*=1+Math.min(Number(ability.cosmicFormationBonus.maxBonus||1),cosmicCount*Number(ability.cosmicFormationBonus.perUnit||.15));
