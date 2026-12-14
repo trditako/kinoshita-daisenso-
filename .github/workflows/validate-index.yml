@@ -34,6 +34,7 @@ on:
       - 'tests/evil-kinoshita.test.js'
       - 'tests/hastur-stage.test.js'
       - 'tests/ai-roster-sync.test.js'
+      - 'tests/ability-regression.test.js'
       - 'scripts/export-character-roster.mjs'
       - 'character-roster.json'
       - 'supabase/functions/kwl-spectator-battle/character-data.json'
@@ -101,6 +102,7 @@ jobs:
           node --check battle-core.js
           node tests/battle-core.test.js
           node tests/castle-attack.test.js
+          node tests/ability-regression.test.js
           node --check kwl.js
           node tests/kwl-rehearsal.test.js
           node tests/kwl-server-rehearsal.test.js

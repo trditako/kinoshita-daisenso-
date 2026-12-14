@@ -13,6 +13,11 @@ const vm = require('node:vm');
 
 const htmlPath = process.argv[2] || path.join(__dirname, '..', 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
+const coreSource = fs.readFileSync(path.join(__dirname, '..', 'battle-core.js'), 'utf8');
+const coreSandbox = {};
+coreSandbox.globalThis = coreSandbox;
+vm.runInNewContext(coreSource, coreSandbox);
+const sharedBattleCore = coreSandbox.KinoshitaBattleCore;
 let passed = 0;
 
 function test(name, fn) {
@@ -47,6 +52,9 @@ function evaluate(source, context = {}) {
     applySlow: () => {},
     applyCurseStatus: () => {},
     isAbilitySealed: () => false,
+    KinoshitaBattleCore: { ...sharedBattleCore, now: () => 1000, random: () => 0 },
+    entityHasTrait: (entity, trait) => sharedBattleCore.hasTrait(entity, trait),
+    ivyIsEntity: entity => !!(entity && (entity.name === 'アイヴィ' || entity.ability?.ivySpecialSurgeRange)),
     ...context,
   };
   sandbox.Math.random = () => 0;
