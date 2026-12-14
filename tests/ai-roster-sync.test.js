@@ -33,4 +33,6 @@ console.log('KWL AI alliance auto-entry tests passed.');
 assert.match(worker,/PRISM_SSR=\[122,123,124,125,126\],PRISM_LR=127/,'AI recognizes the six new PRISM limited-exchange IDs');
 
 assert.match(exporter,/page\.addScriptTag\(\{path:path\.join\(root,'evil-kinoshita\.js'\)\}\)/,'evil Kinoshita is included in the final runtime roster export');
-assert.match(exporter,/KINOSHITA_CHARACTER_ID_AUDIT\.total===129/,'final roster audit includes reward character ID 128');
+assert.match(exporter,/KINOSHITA_CHARACTER_ID_AUDIT\.total===cards\.length/,'final roster audit derives its size from the live card registry');
+assert.ok(exporter.includes("cards[cards.length-1]?.name==='狂乱の木下(野球)'"),'exporter verifies the baseball reward is the final registered ID');
+assert.ok(exporter.indexOf('psychokinesis.js')<exporter.indexOf('evil-kinoshita.js'),'exporter uses the same late-module order as production');

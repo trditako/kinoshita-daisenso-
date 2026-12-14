@@ -16,7 +16,7 @@ assert.equal(characterData.length,runtimeRoster.count,'server battle data includ
 assert.ok(characterData.length>=runtimeRoster.count,'server battle data contains the currently published runtime roster');
 assert.deepEqual(characterData.slice(0,runtimeRoster.count).map((card,id)=>({id:card.id,name:card.name})),runtimeRoster.characters.map(card=>({id:card.id,name:card.name})),'published server battle character IDs match the current runtime manifest');
 for(const name of ['紅蓮プリズム木下','深淵プリズム木下','聖環プリズム木下','天翔プリズム木下','星界プリズム木下','万象プリズム木下'])assert.ok(characterData.some(card=>card.name===name),'server roster includes PRISM character '+name);
-for(const name of ['創世木下','創世討伐兵器・零式','ヒットマン木下','アイスワイバーン','最高神:ゼウス','最高神:ハスター','悪の木下'])assert.ok(characterData.some(card=>card.name===name),'server roster includes '+name);
+for(const name of ['創世木下','創世討伐兵器・零式','ヒットマン木下','アイスワイバーン','最高神:ゼウス','最高神:ハスター','悪の木下','狂乱の木下(野球)'])assert.ok(characterData.some(card=>card.name===name),'server roster includes '+name);
 const supabaseConfig=fs.readFileSync('supabase/config.toml','utf8');
 const sw=fs.readFileSync('service-worker.js','utf8');
 const aiWorker=fs.readFileSync('supabase/functions/ai-worker/index.ts','utf8');
