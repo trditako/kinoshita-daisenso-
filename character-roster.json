@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "fecbb8a440c786778017cce624dc70b23489f145",
-  "generatedAt": "2026-12-14T07:25:34.740Z",
-  "count": 130,
+  "sourceCommit": "d275babc61783ed600aad158369e580ad1f21129",
+  "generatedAt": "2026-12-14T08:16:22.205Z",
+  "count": 131,
   "characters": [
     {
       "id": 0,
@@ -1286,6 +1286,16 @@
     },
     {
       "id": 128,
+      "name": "サイコキネシス木下",
+      "rarity": "UR",
+      "specialReward": false,
+      "chapterReward": null,
+      "eventReward": null,
+      "rewardStage": null,
+      "series": "PRISM木下s"
+    },
+    {
+      "id": 129,
       "name": "悪の木下",
       "rarity": "UR",
       "specialReward": true,
@@ -1295,14 +1305,14 @@
       "series": "悪の木下降臨クリア報酬"
     },
     {
-      "id": 129,
-      "name": "サイコキネシス木下",
-      "rarity": "UR",
-      "specialReward": false,
+      "id": 130,
+      "name": "狂乱の木下(野球)",
+      "rarity": "伝説レア",
+      "specialReward": true,
       "chapterReward": null,
-      "eventReward": null,
-      "rewardStage": null,
-      "series": "PRISM木下s"
+      "eventReward": "狂乱の木下(野球)降臨",
+      "rewardStage": "狂乱の木下(野球)降臨",
+      "series": "狂乱シリーズ"
     }
   ],
   "eventRewards": [
@@ -1382,9 +1392,14 @@
       "stageName": "最高神:ハスター降臨"
     },
     {
-      "id": 128,
+      "id": 129,
       "name": "悪の木下",
       "stageName": "悪の木下降臨"
+    },
+    {
+      "id": 130,
+      "name": "狂乱の木下(野球)",
+      "stageName": "狂乱の木下(野球)降臨"
     }
   ]
 }
