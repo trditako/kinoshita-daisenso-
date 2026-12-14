@@ -527,9 +527,15 @@ if (typeof originalUpdateBarrierDisplay === 'function') {
 const originalRenderUnitElement = window.renderUnitElement;
 if (typeof originalRenderUnitElement === 'function') {
   window.renderUnitElement = function(actor) {
-    if (actor?.name === ALLY_NAME && !actor.isEnemy) initializeAlly(actor);
+    const isEvilAlly = actor?.name === ALLY_NAME && !actor.isEnemy;
+    if (isEvilAlly) initializeAlly(actor);
     const result = originalRenderUnitElement.apply(this, arguments);
-    if (actor?.name === ALLY_NAME && !actor.isEnemy) updateShieldLabel(actor);
+    // Rendering must not erase the initial form state; restore it if the renderer reset actor fields.
+    if (isEvilAlly) {
+      if (!actor.evilInitialized) initializeAlly(actor);
+      else if (!actor.evilPhase) setForm(actor, 'robot', 'ally');
+      updateShieldLabel(actor);
+    }
     return result;
   };
 }
