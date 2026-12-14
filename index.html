@@ -2441,9 +2441,11 @@ function baseballKinoshitaSurge(attacker,target){
  const endAt=KinoshitaBattleCore.now()+duration;
  const pulse=()=>{
   if(attacker.hp<=0||isAbilitySealed(attacker))return;
+  const hitTargetsThisPulse=new Set();
   for(const center of centers){
-   const affected=targets.filter(t=>t&&t.hp>0&&!t.muscleGrabbedBy&&Math.abs(Number(t.x||0)-center)<=88&&(!t.isFlying||attacker.airAttack));
+   const affected=targets.filter(t=>t&&t.hp>0&&!t.muscleGrabbedBy&&!hitTargetsThisPulse.has(t)&&Math.abs(Number(t.x||0)-center)<=88&&(!t.isFlying||attacker.airAttack));
    for(const t of affected){
+    hitTargetsThisPulse.add(t);
     const dealt=Math.max(1,Math.round(Number(damageAgainst(attacker,t))||Number(attacker.atk)||1));
     hit(t,dealt,attacker,{baseballSurge:true});
     baseballKinoshitaOnHit(attacker,t,dealt,true);
@@ -4954,7 +4956,7 @@ function loop(t){if(!running||paused)return;KinoshitaBattleCore.setFrameTime(t);
      : Math.abs(e.x-u.x)<detectionRange
    });
    u.target=target;
-   if(isThousandStep){if(u.chargeRemaining>0){u.state='charging';u.chargeRemaining=Math.max(0,u.chargeRemaining-dt);u.el?.classList.add('charging');if(u.chargeRemaining<=0){const targets=enemies.filter(e=>e&&e.hp>0&&!e.muscleGrabbedBy&&(!e.isFlying||u.airAttack)&&Math.abs(e.x-u.x)>=u.minRange&&Math.abs(e.x-u.x)<=effectiveRange);attackAnim(u.el);playSE('attack');for(const t of targets){attackEffect(u,t);const dealt=damageAgainst(u,t);hit(t,dealt,u);if(t.hp<=0){if(u.ability?.yabayaba)spawnYabayabaClone(t,u.ability.yabayaba,true);if(u.ability?.killAttackStack&&!isAbilitySealed(u)){u.killAttackStacks=Math.min(Math.ceil(Number(u.ability.killAttackStack.maxBonus||0)/Math.max(.001,Number(u.ability.killAttackStack.perKill||.05))),Number(u.killAttackStacks||0)+1);if(u.ability.healOnKill)u.hp=Math.min(u.maxhp,u.hp+Math.round(u.maxhp*Number(u.ability.healOnKill)));}removeEnemy(t)}}applyGlobalSlow(u);applyAreaAttackDown(u);u.cd=Math.max(0,u.interval-u.chargeTime);u.el?.classList.remove('charging');}}else if(target){u.state='attack';const stopped=simNow<(u.stopUntil||0);if(u.cd<=0&&!stopped){u.chargeRemaining=u.chargeTime;u.state='charging';u.el?.classList.add('charging');}}else{u.state='idle';u.el?.classList.remove('charging');}}
+   if(isThousandStep){if(u.chargeRemaining>0){u.state='charging';u.chargeRemaining=Math.max(0,u.chargeRemaining-dt);u.el?.classList.add('charging');if(u.chargeRemaining<=0){const targets=enemies.filter(e=>e&&e.hp>0&&!e.muscleGrabbedBy&&(!e.isFlying||u.airAttack)&&Math.abs(e.x-u.x)>=u.minRange&&Math.abs(e.x-u.x)<=effectiveRange);attackAnim(u.el);playSE('attack');for(const t of targets){attackEffect(u,t);const dealt=damageAgainst(u,t);hit(t,dealt,u);if(t.hp<=0){if(!baseballKinoshitaData(u)&&!t.baseballYabayabaDone&&u.ability?.yabayaba)spawnYabayabaClone(t,u.ability.yabayaba,true);if(u.ability?.killAttackStack&&!isAbilitySealed(u)){u.killAttackStacks=Math.min(Math.ceil(Number(u.ability.killAttackStack.maxBonus||0)/Math.max(.001,Number(u.ability.killAttackStack.perKill||.05))),Number(u.killAttackStacks||0)+1);if(u.ability.healOnKill)u.hp=Math.min(u.maxhp,u.hp+Math.round(u.maxhp*Number(u.ability.healOnKill)));}removeEnemy(t)}}applyGlobalSlow(u);applyAreaAttackDown(u);u.cd=Math.max(0,u.interval-u.chargeTime);u.el?.classList.remove('charging');}}else if(target){u.state='attack';const stopped=simNow<(u.stopUntil||0);if(u.cd<=0&&!stopped){u.chargeRemaining=u.chargeTime;u.state='charging';u.el?.classList.add('charging');}}else{u.state='idle';u.el?.classList.remove('charging');}}
    else if(target){u.state='attack';const stopped=(KinoshitaBattleCore.now()/1000)<(u.stopUntil||0);if(u.cd<=0&&!stopped){attackAnim(u.el);playSE('attack');if(u.name==='ノヴァ木下'&&u.novaMode==='rapid'&&!isAbilitySealed(u)&&simNow>=Number(u.novaMiniGunCooldownUntil||0)&&KinoshitaBattleCore.random()<.15){u.novaMiniGunUntil=simNow+8;u.novaMiniGunCooldownUntil=simNow+20;u.novaMiniGunBonus=Math.round(novaDestroyAttackValue(u)*.5);u.ability.knockbackChance=.35;applyNovaMode(u,'rapid',true);setStatusMark(u,'🔫','ミニガン発動（8秒）',8,'novaMiniGun');}const targets=u.attackType==='allrange'?enemies.filter(e=>e&&e.hp>0&&!e.muscleGrabbedBy&&(!e.isFlying||u.airAttack)&&enemyInAllRange({x:u.x,minRange:u.minRange??-500,maxRange:effectiveMaxRange},e)):u.attackType==='area'?enemies.filter(e=>e&&e.hp>0&&!e.muscleGrabbedBy&&(!e.isFlying||u.airAttack)&&Math.abs(e.x-u.x)<effectiveRange+28):[target];for(const t of targets){
  attackEffect(u,t);
  const sequence=getAttackSequence(u,t);
@@ -4979,7 +4981,7 @@ function loop(t){if(!running||paused)return;KinoshitaBattleCore.setFrameTime(t);
  if(pvpMode&&t.isRemote)pvpSend({type:'hit',targetId:t.id,damage:dealt,attackerIndex:u.cardIndex});
  if(t.hp<=0){
   if(u.name==='ノヴァ木下'&&u.novaMode==='destroy'&&!isAbilitySealed(u))novaRegisterKill(u);
-  if(!isAbilitySealed(u)&&u.ability?.yabayaba)spawnYabayabaClone(t,u.ability.yabayaba,true);
+  if(!isAbilitySealed(u)&&!baseballKinoshitaData(u)&&!t.baseballYabayabaDone&&u.ability?.yabayaba)spawnYabayabaClone(t,u.ability.yabayaba,true);
   if(!isAbilitySealed(u)&&u.ability?.killAttackStack){u.killAttackStacks=Math.min(Math.ceil(Number(u.ability.killAttackStack.maxBonus||0)/Math.max(.001,Number(u.ability.killAttackStack.perKill||.05))),Number(u.killAttackStacks||0)+1);if(u.ability.healOnKill)u.hp=Math.min(u.maxhp,u.hp+Math.round(u.maxhp*Number(u.ability.healOnKill)));}
   if(t.key==='フェニックス'&&!t.phoenixRevived){revivePhoenix(t);removeEnemy(t,true);}
   else if(t.ability?.mythic==='resurrection'&&!t.mythicRevived){t.mythicRevived=true;t.hp=Math.max(1,Math.round(t.maxhp*Number(t.ability.revive||.5)));t.x=Math.max(120,t.x-90);t.cd=1.5;mythicPopup('☠️ 再臨',t);if(t.el){const hp=t.hpFillEl;if(hp)hp.style.width=Math.max(0,t.hp/t.maxhp*100)+'%';}}
@@ -5062,7 +5064,7 @@ function reflectEnemyWave(sourceWave,reflector){
 function enemyInAllRange(e,u){const d=Number(u.x)-Number(e.x);return d>=Number(e.minRange??0)&&d<=Number(e.maxRange??e.range??0);}
 function applyPhoenixAttackAbility(source,target){const a=source?.ability||{};if(!source||!target||target.hp<=0||isAbilitySealed(source))return;if(a.curseChance&&(!a.curseTargets||entityTraitMatch(target,a.curseTargets)))applyCurseStatus(source,target);}
 function triggerPhoenixSurge(source,center,hitTargets=[]){
- if(!source||isAbilitySealed(source))return;
+ if(!source||isAbilitySealed(source)||baseballKinoshitaData(source))return;
  const a=source.ability||{},level=Number(source.phoenixSurgeLevel??a.phoenixSurgeLevel??0);if(!level)return;
  if(a.phoenixSurgeChance&&KinoshitaBattleCore.random()>=Number(a.phoenixSurgeChance))return;
  const isAlly=units.includes(source);
@@ -5148,7 +5150,7 @@ function triggerPhoenixSurge(source,center,hitTargets=[]){
  }
  if(t.hp<=0){
    const baseballKill=baseballKinoshitaData(e);if(baseballKill&&!t.baseballYabayabaDone&&Number(baseballKill.killYabayaba||0)>0&&!hasAbilityFlag(t,'yabayabaImmune')){t.baseballYabayabaDone=true;spawnYabayabaClone(t,Number(baseballKill.killYabayaba),false);}
-   if(!hasAbilityFlag(t,'yabayabaImmune')&&!sourceSealed&&Number(e.yabayaba||ea.yabayaba||0)>0&&KinoshitaBattleCore.random()<Number(e.yabayabaChance??ea.yabayabaChance??1)){
+   if(!baseballKinoshitaData(e)&&!t.baseballYabayabaDone&&!hasAbilityFlag(t,'yabayabaImmune')&&!sourceSealed&&Number(e.yabayaba||ea.yabayaba||0)>0&&KinoshitaBattleCore.random()<Number(e.yabayabaChance??ea.yabayabaChance??1)){
      try{spawnYabayabaClone(t,ea.yabayaba);}catch(err){console.warn('enemy Yabayaba clone skipped',err);}
    }
    if(e.ability?.killAttackStack&&!sourceSealed){e.killAttackStacks=Math.min(Math.ceil(Number(e.ability.killAttackStack.maxBonus||0)/Math.max(.001,Number(e.ability.killAttackStack.perKill||.05))),Number(e.killAttackStacks||0)+1);if(e.ability.healOnKill)e.hp=Math.min(e.maxhp,e.hp+Math.round(e.maxhp*Number(e.ability.healOnKill)));}if(e.name==='狂乱のマッチョ木下')muscleOnKill(e);
