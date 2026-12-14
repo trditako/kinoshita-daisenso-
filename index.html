@@ -2418,7 +2418,7 @@ function baseballKinoshitaCap(target,attacker){
  const targetB=baseballKinoshitaData(target);
  if(targetB)return Math.max(0,Number(targetB.damageCap||0));
  const attackerB=baseballKinoshitaData(attacker);
- if(attackerB)return Math.min(1,Math.max(0,Number(target?.ability?.iceWyvern?.damageCap??(target?.name==='サイコキネシス木下'?.1:0))+Number(attackerB.enemyDamageCapBonus||0)));
+ if(attackerB){const base=Number(target?.ability?.iceWyvern?.damageCap??(target?.name==='サイコキネシス木下'?.1:target?.name==='MiraiK'?.25:0));return Math.min(1,Math.max(0,base+Number(attackerB.enemyDamageCapBonus||0)));}
  return 0;
 }
 function baseballKinoshitaOnHit(attacker,target,damage,isSurge=false){
@@ -2462,12 +2462,13 @@ function damageTakenBy(u,attacker){
  let effectiveAtk=Number(attacker.atk||1);const baseballAttack=baseballKinoshitaData(attacker);if(baseballAttack){effectiveAtk*=Number(baseballAttack.damageDealtMultiplier||1);const bonus=Math.max(0,Number(attacker.baseballPreviousDamageBonus||0));if(bonus){effectiveAtk+=bonus;attacker.baseballPreviousDamageBonus=0;}}const attackerAbility=attacker.ability||{};if(attackerAbility.killAttackStack)effectiveAtk*=1+Math.min(Number(attackerAbility.killAttackStack.maxBonus||0),Number(attacker.killAttackStacks||0)*Number(attackerAbility.killAttackStack.perKill||.05));if(attackerAbility.hpThresholdAttackBonus&&attacker.hp>=attacker.maxhp*Number(attackerAbility.hpThresholdAttackBonus.threshold||.5))effectiveAtk*=Number(attackerAbility.hpThresholdAttackBonus.multiplier||1);if(attacker.attackDownUntil&&now<attacker.attackDownUntil)effectiveAtk*=Number(attacker.attackDownFactor||.01);if(attacker.festivalVoidUntil&&now<attacker.festivalVoidUntil)effectiveAtk*=Number(attacker.festivalVoidAttackFactor||.55);
  const ua={...(u||{}),...(u.ability||{})};
  const aa=isAbilitySealed(attacker)?{}:{...(attacker||{}),...(attacker.ability||{})};
- if(ivyIsEntity(u)){
+ if(!baseballAttack&&ivyIsEntity(u)){
   const threshold=Math.max(0,Number(ua.distanceThreshold??145));
   const armor=Math.max(0,Math.min(.99,Number(ua.distanceArmor??.9)));
   if(Math.abs(Number(u.x||0)-Number(attacker.x||0))>=threshold)mult*=1-armor;
  }
  if(u.metal){
+  if(baseballAttack)return Math.max(1,Math.round(effectiveAtk*mult));
   let metalAtk=effectiveAtk;
   if(attacker.cursedUntil&&now<attacker.cursedUntil&&attacker.cursedAttackFactor)metalAtk*=Number(attacker.cursedAttackFactor)||1;
   if(aa.criticalChance&&KinoshitaBattleCore.random()<Number(aa.criticalChance)){
@@ -2483,23 +2484,23 @@ function damageTakenBy(u,attacker){
  if(!isAbilitySealed(attacker)&&attacker?.ability?.mythicNew==='stacking')mult*=1+Math.min(Number(attacker.ability.maxStacks||5),Number(attacker.mythicStackCount||0))*Number(attacker.ability.stackFactor||.12);
  const targetTrait=u.trait||"無";
  const attackerTrait=attacker.trait||"無";
- if(ua.wyvernResistTraits&&entityTraitMatch(attacker,ua.wyvernResistTraits)&&!traitTableMatches(ua.resist,attacker))mult*=Number(ua.wyvernResistMultiplier||.25);
+ if(!baseballAttack&&ua.wyvernResistTraits&&entityTraitMatch(attacker,ua.wyvernResistTraits)&&!traitTableMatches(ua.resist,attacker))mult*=Number(ua.wyvernResistMultiplier||.25);
  mult*=traitMultiplier(aa.strong,u,'max');
- for(const trait of KinoshitaBattleCore.traits(u.trait)){
+ if(!baseballAttack){for(const trait of KinoshitaBattleCore.traits(u.trait)){
   const adapted=attacker.adaptationState?.[trait];
   if(adapted&&Number(adapted.until)>now){mult*=Math.max(.05,Math.min(1,Number(adapted.outgoingFactor??1)));break;}
- }
+ }}
  if(aa.ancientHunter&&entityHasTrait(u,'古代'))mult*=Number(aa.ancientHunter)||1;
  if(aa.attributeOverload&&!entityHasTrait(u,'古代'))mult*=Number(aa.attributeOverload.outgoing)||1;
 
- if(ua.ancientHunter&&entityHasTrait(attacker,'古代'))mult*=Number(ua.ancientHunterResist)||1;
- if(ua.attributeOverload&&!entityHasTrait(attacker,'古代')&&u?.series!=="機械防衛隊！木下s")mult*=Number(ua.attributeOverload.incoming)||1;
- if(u?.series==="機械防衛隊！木下s"&&!entityHasTrait(attacker,'古代'))mult*=2.5;
+ if(!baseballAttack&&ua.ancientHunter&&entityHasTrait(attacker,'古代'))mult*=Number(ua.ancientHunterResist)||1;
+ if(!baseballAttack&&ua.attributeOverload&&!entityHasTrait(attacker,'古代')&&u?.series!=="機械防衛隊！木下s")mult*=Number(ua.attributeOverload.incoming)||1;
+ if(!baseballAttack&&u?.series==="機械防衛隊！木下s"&&!entityHasTrait(attacker,'古代'))mult*=2.5;
 
  if(attacker.isEnemy&&!u.isEnemy){const haifuCount=units.filter(x=>x&&!x.isEnemy&&x.hp>0&&x.name==='覇風').length;if(haifuCount)mult*=Math.max(.3,1-Math.min(.7,haifuCount*.35));}
  if(attacker.cursedUntil&&now<attacker.cursedUntil&&attacker.cursedAttackFactor)mult*=Number(attacker.cursedAttackFactor)||1;
  if(u.cursedUntil&&now<u.cursedUntil&&aa.cursedAttackMultiplier)mult*=Number(aa.cursedAttackMultiplier)||1;
- if(u.name==='MiraiK'){
+ if(!baseballAttack&&u.name==='MiraiK'){
   if(Math.abs(Number(u.x||0)-Number(attacker.x||0))>=150)mult*=.15;
   if(attacker.attackType==='single')mult*=.75;
  }
