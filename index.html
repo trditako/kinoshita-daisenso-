@@ -2842,11 +2842,12 @@ function hit(target,damage,source,abilitySource){
  const resolution=KinoshitaBattleCore.resolveDamage({
   target:{...target,maxhp:target.maxhp,barrier:target.barrier,powerShield:target.powerShield},
   attacker:source||{},damage:dealt,time:KinoshitaBattleCore.now()/1000,ability:{},
-  random:KinoshitaBattleCore.random,traitMultiplier,curseFactor:1,shieldOrder:'power-first',hpDamageCapRatio:(!target.isEnemy&&target.name==='サイコキネシス木下')?.1:0
+  random:KinoshitaBattleCore.random,traitMultiplier,curseFactor:1,shieldOrder:'power-first',hpDamageCapRatio:(!target.isEnemy&&target.name==='サイコキネシス木下')?0.1:0
  });
  target.barrier=resolution.barrier;target.powerShield=resolution.powerShield;target.hp=resolution.hp;
  dealt=Math.max(0,resolution.mitigatedDamage-resolution.absorbedBarrier-resolution.absorbedPowerShield);
  let actualHealthDamage=resolution.damage;
+ if(!target.isEnemy&&target.name==='サイコキネシス木下')dealt=Math.min(dealt,actualHealthDamage);
  if(resolution.absorbedPowerShield>0){updatePowerShieldDisplay(target);popup('⚡ パワーシールドで'+Math.round(resolution.absorbedPowerShield).toLocaleString()+'ダメージを吸収',target.x,Math.max(25,field.clientHeight-145));}
  if(resolution.absorbedBarrier>0){
   if(target.el&&target.barrierMax>0){const bi=target.el.querySelector('.barrierBar i'),bl=target.el.querySelector('.barrierLabel');if(bi)bi.style.width=Math.max(0,target.barrier/target.barrierMax*100)+'%';if(bl)bl.textContent=target.barrier>0?'🛡 バリア '+Math.ceil(target.barrier).toLocaleString()+' / '+Math.ceil(target.barrierMax).toLocaleString():'🛡 バリア破壊！';if(target.barrier<=0&&bl)setTimeout(()=>{if(target.el?.isConnected)bl.remove()},900);}
