@@ -20,4 +20,8 @@ assert.match(html,/baseballKinoshitaDamageFactor\(target\)/,'incoming damage red
 assert.match(html,/baseballKinoshitaDamageFactor\(t\)/,'incoming damage reduction is applied in the enemy-attack path');
 assert.match(html,/baseballKinoshitaSurge\(u,target\)/,'ally attacks trigger baseball surges');
 assert.match(html,/baseballKinoshitaSurge\(e,t\)/,'boss attacks trigger baseball surges');
+assert.match(html,/money:30000,waveReflect:true,ability:\\{name:'狂乱の豪速球/,'boss reflects incoming ally waves');
+assert.match(html,/rarity:'伝説レア',waveReflect:true,ability:\\{name:'狂乱の豪速球/,'ally form reflects incoming enemy waves');
+assert.match(html,/if\\(!baseballAttack&&ua\\.wyvernResistTraits/,'baseball attacks bypass trait damage reduction');
+assert.match(html,/if\\(!baseballAttack&&u\\.name==='MiraiK'\\)/,'baseball attacks bypass the special incoming damage reduction');
 console.log('Crazy Baseball Kinoshita stage and combat regression checks passed');
