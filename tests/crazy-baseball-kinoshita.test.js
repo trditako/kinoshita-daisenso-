@@ -30,6 +30,9 @@ assert.match(html,/money:30000,waveReflect:true,ability:\{name:'狂乱の豪速�
 assert.ok(evil.includes("rarity:'伝説レア'")&&evil.includes('waveReflect:true'),'ally form reflects incoming enemy waves');
 assert.match(html,/if\(!baseballAttack&&ua\.wyvernResistTraits/,'baseball attacks bypass trait damage reduction');
 assert.match(html,/if\(!baseballAttack&&u\.name==='MiraiK'\)/,'baseball attacks bypass the special incoming damage reduction');
+assert.match(html,/if\(!baseballAttack&&attacker\.isEnemy&&!u\.isEnemy\)/,'baseball attacks bypass Haifu formation damage reduction');
+assert.match(html,/if\(angelGodTarget&&source\?\.isEnemy&&!baseballKinoshitaData\(source\)\)/,'baseball attacks bypass Angel God damage reduction');
+assert.match(html,/if\(t\.name==='ノヴァ木下'&&!baseballKinoshitaData\(e\)\)/,'baseball attacks bypass Nova hardcoded damage cap before raising it');
 assert.match(html,/function mythologyV2PreHit\(target,damage,source,ignoreReduction=false\)/,'mythology damage resolver supports reduction bypass');
 assert.match(html,/mythologyV2PreHit\(target,dealt,source,!!baseballKinoshitaData\(source\)\)/,'baseball attacks request mythology reduction bypass');
 assert.match(html,/if\(!ignoreReduction&&source&&mythologyV2Has\(target,'distanceArmor'\)/,'baseball attacks bypass mythology distance armor');
@@ -84,6 +87,8 @@ assert.equal(context.baseballKinoshitaDamageFactor(ally),.7,'ally receives 70% d
 assert.equal(context.baseballKinoshitaCap(ally,{}),.15,'ally caps each hit at 15% max HP');
 assert.equal(context.baseballKinoshitaCap({name:'サイコキネシス木下'},ally),.25,'baseball attack raises Psychokinesis damage cap from 10% to 25%');
 assert.equal(context.baseballKinoshitaCap({name:'MiraiK'},ally),.4,'baseball attack raises MiraiK damage cap from 25% to 40%');
+assert.equal(context.baseballKinoshitaCap({name:'ノヴァ木下'},ally),.4,'baseball attack raises Nova damage cap from 25% to 40%');
+assert.equal(context.baseballKinoshitaCap({name:'天使神:木下'},ally),.3,'baseball attack raises Angel God damage cap from 15% to 30%');
 assert.equal(context.baseballKinoshitaCap({name:'uncapped target'},ally),0,'baseball attacks do not impose a new damage cap on targets without one');
 assert.equal(context.baseballKinoshitaCap({name:'アイスワイバーン',ability:{iceWyvern:{damageCap:.15}}},ally),.3,'baseball attacks raise an existing Ice Wyvern cap by 15 percentage points');
 context.KinoshitaBattleCore.random=()=>0;
