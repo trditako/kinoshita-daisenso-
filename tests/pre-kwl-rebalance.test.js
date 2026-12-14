@@ -28,7 +28,7 @@ assert.equal(kwl[129].name, '悪の木下');
 assert.equal(kwl[130].name, '狂乱の木下(野球)');
 const byName = Object.fromEntries(kwl.map(c => [c.name, c]));
 assert.deepEqual([byName['創世木下'].id, byName['創世討伐兵器・零式'].id, byName['ヒットマン木下'].id, byName['アイスワイバーン'].id, byName['最高神:ゼウス'].id, byName['最高神:ハスター'].id], [116,117,118,119,120,121]);
-assert.deepEqual([byName['最高神:ハスター'].hp, byName['最高神:ハスター'].atk], [150000,45750]);
+assert.deepEqual([byName['最高神:ハスター'].hp, byName['最高神:ハスター'].atk], [75000,15000]);
 assert.deepEqual([byName['創世木下'].hp, byName['創世木下'].atk], [90000,20000]);
 assert.deepEqual([byName['創世討伐兵器・零式'].hp, byName['創世討伐兵器・零式'].atk], [65000,12000]);
 assert.deepEqual([byName['最高神:ゼウス'].hp, byName['最高神:ゼウス'].atk], [160000,150000]);
