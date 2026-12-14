@@ -308,8 +308,8 @@ context.units.push(ally);
 context.renderUnitElement(ally);
 assert.equal(ally.evilPhase, 'robot');
 assert.equal(ally.powerShield, 1500000);
-assert.equal(ally.maxhp, 2200000);
-assert.equal(ally.hp, 2200000);
+assert.equal(ally.maxhp, 500000, 'robot power shield is separate from the ally HP pool');
+assert.equal(ally.hp, 500000);
 assert.equal(ally.atk, 900);
 
 // A fully absorbed enemy hit must still compare the barrier without throwing.
