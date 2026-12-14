@@ -4348,6 +4348,64 @@
     }
   },
   {
+    "name": "狂乱の木下(野球)",
+    "cost": 1900,
+    "hp": 85000,
+    "atk": 16600,
+    "range": 130,
+    "spd": 1.1,
+    "interval": 0.9,
+    "recharge": 40,
+    "icon": "⚾",
+    "motion": "super",
+    "attackType": "single",
+    "kb": 2,
+    "trait": "古代",
+    "specialReward": true,
+    "rarity": "伝説レア",
+    "waveReflect": true,
+    "ability": {
+      "name": "狂乱の豪速球・反撃成長",
+      "desc": "全属性からの被ダメージ30%軽減。与ダメージ3倍。1回の被ダメージは最大HPの15%まで。攻撃時50%で別々の位置に烈波Lv1を3つ発生。敵撃破時100%でヤバヤバLv2。攻撃時50%で1秒停止（烈波にも適用）。停止・鈍足無効、波動反射。攻撃ごとに攻撃力+5%（最大+50%）・防御力+2%（最大+20%）。被ダメージの25%回復・10%反射。直前の被ダメージを次の攻撃に加算。敵のダメージ軽減を無視し、敵の1回あたりの被ダメージ上限を15ポイント引き上げる。クリティカル率50%。",
+      "baseballKinoshita": {
+        "version": 1,
+        "damageCap": 0.15,
+        "damageTakenFactor": 0.7,
+        "damageDealtMultiplier": 3,
+        "attackGrowthPerHit": 0.05,
+        "attackGrowthMax": 0.5,
+        "defenseGrowthPerHit": 0.02,
+        "defenseGrowthMax": 0.2,
+        "healDamageRatio": 0.25,
+        "reflectDamageRatio": 0.1,
+        "previousDamageBonus": true,
+        "ignoreDamageReduction": true,
+        "enemyDamageCapBonus": 0.15,
+        "surgeCount": 3,
+        "surgeLevel": 1,
+        "surgeChance": 0.5,
+        "stopChance": 0.5,
+        "stopDuration": 1,
+        "killYabayaba": 2,
+        "criticalChance": 0.5
+      },
+      "damageCap": 0.15,
+      "reflectDamage": 0.1,
+      "criticalChance": 0.5,
+      "criticalMultiplier": 2,
+      "phoenixSurgeLevel": 1,
+      "phoenixSurgeChance": 0.5,
+      "stopChance": 0.5,
+      "stopDuration": 1,
+      "yabayaba": 2,
+      "yabayabaChance": 1,
+      "stopImmune": true,
+      "slowImmune": true,
+      "waveReflect": true
+    },
+    "id": 116
+  },
+  {
     "name": "創世木下",
     "cost": 6000,
     "hp": 90000,
@@ -4590,7 +4648,7 @@
       "yabayabaImmune": true,
       "reflectImmune": true
     },
-    "id": 116
+    "id": 117
   },
   {
     "name": "創世討伐兵器・零式",
@@ -4631,7 +4689,7 @@
       "genesisCounterBonusChance": 0.1,
       "genesisCounterBonusMultiplier": 2
     },
-    "id": 117
+    "id": 118
   },
   {
     "name": "ヒットマン木下",
@@ -4706,10 +4764,10 @@
     "stopImmune": true,
     "waveImmune": true,
     "reflectImmune": true,
-    "id": 118
+    "id": 119
   },
   {
-    "id": 119,
+    "id": 120,
     "name": "アイスワイバーン",
     "cost": 5200,
     "hp": 80000,
@@ -4782,7 +4840,7 @@
     }
   },
   {
-    "id": 120,
+    "id": 121,
     "name": "最高神:ゼウス",
     "cost": 6000,
     "hp": 90000,
@@ -4904,7 +4962,7 @@
     "waveDamageFactor": 0.5
   },
   {
-    "id": 121,
+    "id": 122,
     "name": "最高神:ハスター",
     "cost": 3500,
     "hp": 75000,
@@ -5042,7 +5100,7 @@
     "waveLevel": 3,
     "wave": true,
     "barrierBreak": true,
-    "id": 122,
+    "id": 123,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5145,7 +5203,7 @@
     "criticalChance": 0.18,
     "criticalMultiplier": 2.5,
     "barrierBreak": true,
-    "id": 123,
+    "id": 124,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5249,7 +5307,7 @@
     "waveChance": 0.25,
     "waveLevel": 2,
     "wave": true,
-    "id": 124,
+    "id": 125,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5357,7 +5415,7 @@
     "waveChance": 0.25,
     "waveLevel": 2,
     "wave": true,
-    "id": 125,
+    "id": 126,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5463,7 +5521,7 @@
     "waveLevel": 3,
     "wave": true,
     "barrierBreak": true,
-    "id": 126,
+    "id": 127,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5581,7 +5639,7 @@
     "waveLevel": 4,
     "wave": true,
     "barrierBreak": true,
-    "id": 127,
+    "id": 128,
     "series": "PRISM木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "PRISM木下s",
@@ -5667,7 +5725,7 @@
     ]
   },
   {
-    "id": 128,
+    "id": 129,
     "name": "悪の木下",
     "cost": 1800,
     "hp": 500000,
@@ -5857,6 +5915,6 @@
     "psychicHitbacks": 0,
     "psychicAttackBonus": 0,
     "psychicCounter": true,
-    "id": 129
+    "id": 130
   }
 ]
