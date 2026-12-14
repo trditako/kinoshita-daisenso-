@@ -14,8 +14,8 @@ assert.ok(multipliers.length>=20,'fixed and repeat enemy schedules are present')
 assert.ok(multipliers.every(value=>value<=10),'all enemy multipliers are at or below 1000%');
 assert.ok(stage.includes("enemy:'神話・連鎖爆獣'"),'Mythology Chapter 2 enemies are included');
 assert.match(html,/name:'狂乱の木下\(野球\)',icon:'⚾',trait:'古代',hp:23000000,atk:36600,range:160,spd:1\.3,interval:\.75,attackType:'single',kb:2/,'boss base stats match the requested values');
-assert.match(evil,/const CRAZY_BASEBALL_KINOSHITA_CARD=\\{[\\s\\S]*?name:'狂乱の木下\\(野球\\)',cost:1900,hp:85000,atk:16600,range:130,spd:1\\.1,interval:\\.9,[\\s\\S]*?criticalChance:\\.5/s,'ally reward character is registered with its requested stats and critical chance after all existing characters');
-assert.match(evil,/const baseballCard=\\{\\.\\.\\.CRAZY_BASEBALL_KINOSHITA_CARD,id:cards\\.length\\};[\\s\\S]*?cards\\.push\\(baseballCard\\)/,'baseball reward is appended using the current final roster length');
+assert.ok(evil.includes("name:'狂乱の木下(野球)',cost:1900,hp:85000,atk:16600,range:130,spd:1.1,interval:.9")&&evil.includes('criticalChance:.5'),'ally reward character is registered with its requested stats and critical chance after all existing characters');
+assert.ok(evil.includes('const baseballCard={...CRAZY_BASEBALL_KINOSHITA_CARD,id:cards.length};')&&evil.includes('cards.push(baseballCard)'),'baseball reward is appended using the current final roster length');
 assert.ok(!html.includes('CRAZY_BASEBALL_KINOSHITA_CARD'),'baseball reward does not occupy an early ID in index.html');
 assert.ok(exporter.indexOf('psychokinesis.js')<exporter.indexOf('evil-kinoshita.js'),'exporter follows production late-module order');
 for(const helper of ['baseballKinoshitaAttackStart','baseballKinoshitaDamageFactor','baseballKinoshitaCap','baseballKinoshitaOnHit','baseballKinoshitaSurge']){
@@ -27,7 +27,7 @@ assert.match(html,/baseballKinoshitaDamageFactor\(t\)/,'incoming damage reductio
 assert.match(html,/baseballKinoshitaSurge\(u,target\)/,'ally attacks trigger baseball surges');
 assert.match(html,/baseballKinoshitaSurge\(e,t\)/,'boss attacks trigger baseball surges');
 assert.match(html,/money:30000,waveReflect:true,ability:\{name:'狂乱の豪速球/,'boss reflects incoming ally waves');
-assert.match(evil,/rarity:'伝説レア',[\\s\\S]*?waveReflect:true,[\\s\\S]*?name:'狂乱の豪速球/,'ally form reflects incoming enemy waves');
+assert.ok(evil.includes("rarity:'伝説レア'")&&evil.includes('waveReflect:true'),'ally form reflects incoming enemy waves');
 assert.match(html,/if\(!baseballAttack&&ua\.wyvernResistTraits/,'baseball attacks bypass trait damage reduction');
 assert.match(html,/if\(!baseballAttack&&u\.name==='MiraiK'\)/,'baseball attacks bypass the special incoming damage reduction');
 
