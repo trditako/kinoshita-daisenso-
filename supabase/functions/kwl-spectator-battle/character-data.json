@@ -3248,8 +3248,8 @@
   {
     "name": "超越木下・創世神",
     "cost": 6000,
-    "hp": 180000,
-    "atk": 28000,
+    "hp": 280000,
+    "atk": 42000,
     "range": 360,
     "spd": 0.38,
     "interval": 2.1,
@@ -3266,14 +3266,14 @@
     "limitedExchangeSeries": "超木下祭",
     "growth": true,
     "trait": "神話",
-    "growthDesc": "創世律動は18秒ごとに発動し、味方回復2%、敵全体追加ダメージ10%から開始。",
+    "growthDesc": "成長1段階：HP・攻撃力×1.8、射程+35、速度×1.12、攻撃間隔×0.86。12秒ごとの味方回復が5%、敵全体ダメージが攻撃力の30%に上昇。\n成長2段階：味方回復7%、敵全体ダメージ40%。\n成長3段階：味方回復9%、敵全体ダメージ50%。設定上の上限は回復15%、敵全体ダメージ60%。",
     "ability": {
       "name": "創世律動",
-      "desc": "18秒ごとに味方全員を最大HPの2%回復し、敵全員へ自身の攻撃力10%分の追加ダメージ。",
+      "desc": "12秒ごとに1回発動する。生存している味方全員のHPを各自の最大HPの3%回復し、生存している敵全員に創世神の攻撃力の20%分の追加ダメージを与える。通常攻撃とは別に発動し、敵を倒した場合は通常の撃破処理を行う。成長で回復率と敵全体への追加ダメージ率が上がる。",
       "genesisPulse": {
-        "cooldown": 18,
-        "allyHeal": 0.02,
-        "enemyDamage": 0.1
+        "cooldown": 12,
+        "allyHeal": 0.03,
+        "enemyDamage": 0.2
       }
     },
     "id": 89
@@ -3300,7 +3300,7 @@
     "growthDesc": "成長1段階：全ステータスを15%上昇。成長2段階：さらに全ステータスを25%上昇。成長3段階：さらに全ステータスを40%上昇。各段階の必要木下マネーは2,500／5,000／8,500。天使属性の編成数による強化、攻撃命中ごとの攻撃力上昇、再生産時間短縮は成長と別に累積する。",
     "ability": {
       "name": "天使神の超越支配",
-      "desc": "天使編成強化と攻撃命中による成長は維持。復活時HP50%。1回の被ダメージ上限20%。実HPダメージの10%を回復・反射。HP40%以上で全属性から25%軽減。対象属性への特効4倍。",
+      "desc": "【自身の編成強化】\n天使属性の味方編成数（自身を含む）1体につき、HP・攻撃力・射程・移動速度・攻撃頻度・再生産時間を+7%。上限は+30%。\n【味方天使強化】天使神が編成にいる間、ほかの天使属性味方の全ステータス+55%。呪い・波動・烈波を無効化。\n【自身の状態異常無効】呪い・波動・烈波・停止・鈍足・攻撃力低下・ふっとばし・ヤバヤバ化を無効。\n【復活】致命傷を受けた時、1度だけ最大HPと攻撃力を入れ替え、入れ替え後の最大HP100%で復活。復活時に攻撃成長はリセット。\n【被ダメージ上限】1回の攻撃によるダメージは最大HPの15%まで。\n【ダメージ軽減】HPが最大HPの40%以上なら被ダメージ35%軽減。古代・赤・黒・浮・神話属性からはさらに20%軽減。\n【ダメージ回復】受けた実HPダメージの15%を回復。\n【ダメージ反射】被弾直前のHPが最大HPの40%以上なら、受けた実HPダメージの15%を攻撃者へ反射。\n【攻撃命中成長】敵にダメージを与えるたび攻撃力+2%。最大+70%。同時に再生産残り時間を2%短縮。\n【撃破時効果】敵撃破時、最大HPの1.5%回復し、2秒間移動速度3。\n【属性特効】古代・赤・黒・浮・神話属性に8倍ダメージ。",
       "angelGod": true,
       "curseImmune": true,
       "waveImmune": true,
@@ -3310,13 +3310,13 @@
       "attackDownImmune": true,
       "knockbackImmune": true,
       "yabayabaImmune": true,
-      "damageCapRatio": 0.2,
-      "damageReflectRatio": 0.1,
-      "damageHealRatio": 0.1,
+      "damageCapRatio": 0.15,
+      "damageReflectRatio": 0.15,
+      "damageHealRatio": 0.15,
       "highHpThreshold": 0.4,
-      "highHpDamageReduction": 0.25,
-      "traitDamageReduction": 0.35,
-      "traitDamageBonus": 4
+      "highHpDamageReduction": 0.35,
+      "traitDamageReduction": 0.2,
+      "traitDamageBonus": 8
     },
     "id": 90
   },
@@ -3799,7 +3799,7 @@
     "name": "覇風",
     "cost": 880,
     "hp": 49725,
-    "atk": 6000,
+    "atk": 11250,
     "range": 90,
     "spd": 1.3,
     "interval": 0.6,
@@ -3813,7 +3813,7 @@
     "series": "エレメンタル木下s",
     "limitedExchange": true,
     "limitedExchangeSeries": "エレメンタル木下s",
-    "waveLevel": 3,
+    "waveLevel": 5,
     "waveChance": 1,
     "waveImmune": true,
     "reflectImmune": true,
@@ -3832,52 +3832,27 @@
       {
         "id": "haifu_five_summon_storm",
         "name": "五召喚の大嵐",
-        "description": "5回召喚ごとに敵全体へ攻撃力150%分のダメージ、与えたダメージの25%分を味方全体へ回復。",
+        "description": "覇風が5回召喚されるごとに、敵全体へ自身の攻撃力250%分のダメージを与え、与えたダメージの50%分を味方全体へ回復する。",
         "trigger": "5回目の召喚時",
         "everySummons": 5,
-        "damageMultiplier": 1.5,
-        "healRatio": 0.25
+        "damageMultiplier": 2.5,
+        "healRatio": 0.5
       },
       {
         "id": "haifu_guts",
         "name": "根性だけで勝ちます",
-        "description": "攻撃時10%で、対象と自身の攻撃力合計×1.5の追加ダメージ。",
+        "description": "攻撃時15%で、対象の攻撃力と自身の攻撃力の合計×3の追加ダメージを与える。",
         "trigger": "攻撃時",
-        "chance": 0.1,
+        "chance": 0.15,
         "cooldown": 13,
-        "damageMultiplier": 1.5
+        "damageMultiplier": 3
       }
     ],
     "ability": {
       "name": "覇風の絶対支配",
-      "desc": "編成自己強化+15%/体（最大+75%）、味方強化+15%/体（最大+50%）。敵攻撃力低下20%（最大40%）。味方シールドは攻撃力40%分。召喚成長+3%（最大+15%）。宇宙・赤・天使に4倍、同属性から40%軽減。被弾防御成長+1%（最大10%）。被ダメージ上限25%。波動Lv3。",
+      "desc": "編成中のウルトラレア以外の味方1体につき自身のHP・攻撃力・攻撃間隔・再生産時間+35%（最大+200%、射程・移動速度は対象外）。編成中のウルトラレア1体につき全味方のHP・攻撃力・移動速度・攻撃間隔+35%（最大+95%、射程・再生産時間は対象外）。場にいる間、敵全体の攻撃力を35%低下（最大70%）。編成中は全味方に自身の攻撃力80%分のパワーシールドを付与。召喚後2秒ごとにHP・攻撃力+7%（最大+35%）。宇宙・赤・天使に8倍ダメージ、同属性からの被ダメージ55%軽減。被弾ごとに防御力+2.5%（最大+20%）。1回の被ダメージは最大HPの20%まで。攻撃時100%で波動Lv5。敵の反射攻撃を無効化。",
       "waveImmune": true,
-      "reflectImmune": true,
-      "strong": {
-        "宇宙": 4,
-        "赤": 4,
-        "天使": 4
-      },
-      "resist": {
-        "宇宙": 0.6,
-        "赤": 0.6,
-        "天使": 0.6
-      },
-      "haifuBalance": {
-        "selfFormationStep": 0.15,
-        "selfFormationMax": 0.75,
-        "teamFormationStep": 0.15,
-        "teamFormationMax": 0.5,
-        "enemyAttackDown": 0.2,
-        "enemyAttackDownMax": 0.4,
-        "shieldRatio": 0.4,
-        "summonGrowthStep": 0.03,
-        "summonGrowthMax": 0.15,
-        "traitMultiplier": 4,
-        "damageCap": 0.25,
-        "defensePerHit": 0.01,
-        "defenseMax": 0.1
-      }
+      "reflectImmune": true
     },
     "id": 102
   },
@@ -3945,8 +3920,8 @@
   {
     "name": "狂乱のマッチョ木下",
     "cost": 4200,
-    "hp": 40000,
-    "atk": 15000,
+    "hp": 50000,
+    "atk": 23000,
     "range": 110,
     "spd": 0.5,
     "interval": 0.9,
@@ -3970,16 +3945,16 @@
       {
         "id": "muscle_right_grab",
         "name": "右手拘束",
-        "description": "最高攻撃力の敵を拘束。自身が最大HPの30%分のダメージを受けると対象を敵城前へ飛ばし、最大HPの30%分の割合ダメージと2.5秒の鈍足を与える。拘束ごとに攻撃力+25%（最大+75%）。再使用60秒。",
+        "description": "最高攻撃力の敵を右手で拘束する。拘束中は対象の攻撃力を加算し、自身が最大HPの20%分のダメージを受けると対象を敵城前へ飛ばして最大HPの50%分の割合ダメージと3秒間の鈍足を与える。拘束するたび自身の攻撃力+50%（最大+200%）。",
         "trigger": "右手の発動条件を満たした時",
-        "cooldown": 60
+        "cooldown": 45
       },
       {
         "id": "muscle_left_grab",
         "name": "左手拘束",
-        "description": "最高HPの敵を拘束し、対象に自身の最大HPの最大30%分のダメージを肩代わりさせる。解除時に敵城前へ飛ばす。再使用90秒。",
+        "description": "最高HPの敵を左手で拘束し、対象に自身の最大HPの最大50%分のダメージを肩代わりさせる。拘束解除時、対象を敵城前へ飛ばし、残りHPに応じたパワーシールドを獲得する。",
         "trigger": "左手の発動条件を満たした時",
-        "cooldown": 90
+        "cooldown": 75
       }
     ],
     "ability": {
@@ -3990,32 +3965,32 @@
       "knockbackImmune": true,
       "curseImmune": true,
       "name": "双腕拘束・狂乱の筋肉",
-      "desc": "被ダメージ上限は最大HPの35%。被弾防御成長+2%（最大25%）。撃破時のHP回復1%、攻撃力+2%（最大+20%）。右手拘束の割合ダメージ30%、攻撃力成長+25%（最大+75%）。左手の肩代わり上限30%。",
+      "desc": "場にいる間、神話・天使・赤属性から受けるダメージを15%軽減し、同属性への与ダメージ+20%。1回の被ダメージは最大HPの25%まで。被弾ごとに防御力+5%（最大+50%）。敵撃破ごとに最大HPの2%回復・攻撃力+5%（最大+50%）。呪い・停止・烈波・吹っ飛ばす無効、波動反射。攻撃時50%で烈波Lv2、50%で3秒停止。右手：最高攻撃力の敵を拘束し、攻撃力を加算。自身が最大HPの20%分のダメージを受けると敵城前へ飛ばして最大HP50%の割合ダメージと3秒鈍足。掴むたび攻撃力+50%（最大+200%）、CT45秒。左手：最高HPの敵を拘束し、被ダメージを最大HPの50%分肩代わりさせる。解除時に敵城前へ飛ばし、残りHP分のパワーシールドを獲得。CT75秒。",
       "muscleHands": {
-        "rightCooldown": 60,
-        "leftCooldown": 90,
-        "rightDamageThreshold": 0.3,
-        "rightDamagePercent": 0.3,
-        "rightAtkPerGrab": 0.25,
-        "rightAtkMaxBonus": 0.75,
-        "leftAbsorbMax": 0.3,
-        "leftSlowDuration": 2.5,
-        "leftSlowFactor": 0.6
+        "rightCooldown": 45,
+        "leftCooldown": 75,
+        "rightDamageThreshold": 0.2,
+        "rightDamagePercent": 0.5,
+        "rightAtkPerGrab": 0.5,
+        "rightAtkMaxBonus": 2,
+        "leftAbsorbMax": 0.5,
+        "leftSlowDuration": 3,
+        "leftSlowFactor": 0.5
       },
       "muscleKillGrowth": {
-        "perKill": 0.02,
-        "maxBonus": 0.2,
-        "heal": 0.01
+        "perKill": 0.05,
+        "maxBonus": 0.5,
+        "heal": 0.02
       },
       "muscleDefenseGrowth": {
-        "perHit": 0.02,
-        "maxBonus": 0.25
+        "perHit": 0.05,
+        "maxBonus": 0.5
       },
-      "damageCap": 0.35,
-      "phoenixSurgeLevel": 1,
-      "phoenixSurgeChance": 0.25,
-      "stopChance": 0.25,
-      "stopDuration": 2
+      "damageCap": 0.25,
+      "phoenixSurgeLevel": 2,
+      "phoenixSurgeChance": 0.5,
+      "stopChance": 0.5,
+      "stopDuration": 3
     },
     "id": 104
   },
@@ -4313,37 +4288,22 @@
     ],
     "ability": {
       "name": "切り替え・破壊砲・ミニガン",
-      "desc": "連射モード：黒・天使・神話・無属性に3倍、被ダメージ50%軽減。攻撃ごとに攻撃間隔-0.01秒（最大0.6秒）、攻撃力+1%（最大+60%）。撃破成長+10%（最大+50%）。ミニガン発動率10%、追加攻撃力25%、吹っ飛ばし20%。破壊モードの呪いの木下達1体あたり+75%（最大+200%）。",
+      "desc": "編成上段から出撃中、木下マネー3,000で破壊モード／連射モードを切り替える。味方の攻撃力・攻撃間隔バフ無効。編成中は初期所持金+750。呪い・波動無効。一度に受けるダメージは最大HPの25%。破壊モード：呪いの木下達1体につき攻撃力+150%・攻撃間隔+2秒。神話1体につき攻撃力-95%（最大-500%）。与ダメージの5%回復。敵撃破で破壊欲を獲得（最大5）：1個につき攻撃力+25%・攻撃間隔-1秒。5個で破壊砲を発射し、敵に攻撃力120%のダメージ。連射モード：対空可能。攻撃ごとに攻撃間隔-0.01秒（最大0.4秒）、攻撃力+3%（最大180%）。黒・天使・神話・無属性に5倍ダメージ、被ダメージ75%軽減。攻撃時15%でミニガン発動（8秒間、破壊モード攻撃力の50%を上乗せ・攻撃時35%吹っ飛ばし、再使用20秒）。",
       "modeSwitch": true,
       "curseImmune": true,
       "waveImmune": true,
       "waveImmunity": true,
       "resist": {
-        "黒": 0.5,
-        "天使": 0.5,
-        "神話": 0.5,
-        "無": 0.5
+        "黒": 0.25,
+        "天使": 0.25,
+        "神話": 0.25,
+        "無": 0.25
       },
       "strong": {
-        "黒": 3,
-        "天使": 3,
-        "神話": 3,
-        "無": 3
-      },
-      "novaBalance": {
-        "destructionPerCursedAlly": 75,
-        "destructionMax": 200,
-        "mythPenaltyPerAlly": 50,
-        "mythPenaltyMax": 250,
-        "killStackPerKill": 10,
-        "killStackMax": 50,
-        "rapidAttackPerHit": 0.01,
-        "rapidAttackMax": 0.6,
-        "traitMultiplier": 3,
-        "damageReduction": 0.5,
-        "miniGunChance": 0.1,
-        "miniGunBonus": 0.25,
-        "knockbackChance": 0.2
+        "黒": 5,
+        "天使": 5,
+        "神話": 5,
+        "無": 5
       }
     }
   },
@@ -4729,7 +4689,7 @@
       {
         "id": "ice_wyvern_flight",
         "name": "飛行",
-        "description": "55秒おきに3秒間飛行。通過した地面に4秒間エリアを残し、敵を2秒凍結、1秒ごとに最大HPの8%ダメージ。",
+        "description": "55秒おきに3秒間飛行モードになり、攻撃せず敵を無視して移動速度+1で進む。通過した地面に4秒間アイスエリアを残し、侵入した敵を凍結させ、1秒ごとに最大HPの15%ダメージを与える。",
         "trigger": "55秒ごと",
         "cooldown": 55,
         "duration": 3
@@ -4737,7 +4697,7 @@
       {
         "id": "ice_wyvern_beam",
         "name": "冷凍ビーム",
-        "description": "46秒おきに射程600へ攻撃力150%分のダメージと2秒凍結。",
+        "description": "46秒おきに前方射程600へ冷凍ビームを発射。命中した敵に攻撃力250%のダメージと3秒凍結を与え、与えたダメージの10%を回復（合計2回まで）。",
         "trigger": "46秒ごと",
         "cooldown": 46,
         "range": 600
@@ -4745,37 +4705,37 @@
     ],
     "ability": {
       "name": "氷竜の加護",
-      "desc": "神話属性から40%軽減・与ダメージ3倍・被ダメージ15%回復。スキル反射10%。1回の被ダメージ上限20%。攻撃成長+2%（最大+50%）、攻撃間隔短縮1%（最大15%）。被弾成長+1%（最大40%）。クリティカル30%、烈波Lv1・ヤバヤバLv1。",
+      "desc": "神話属性からの被ダメージ65%軽減・与ダメージ5倍・受けたダメージの30%回復。神話属性の戦闘中の能力強化を解除し、神話属性からのスキルダメージ25%反射、被弾時100%で3秒回復不能、神話属性からのデバフ無効。神話属性へのダメージ上限を通常の2倍まで緩和。自身の被ダメージは最大HPの15%まで。攻撃ごとに攻撃力+5%（最大+100%）・攻撃間隔-2%（最大-30%）。烈波・呪い・停止無効。パワーシールド所持者へ3倍ダメージ。攻撃時55%クリティカル・烈波Lv2・ヤバヤバLv2。被弾ごとに全ステータス+3%（最大+90%）。",
       "iceWyvern": {
-        "mythDamageTaken": 0.6,
-        "mythDamageDealt": 3,
-        "mythHeal": 0.15,
-        "skillReflect": 0.1,
-        "damageCap": 0.2,
-        "attackPerHit": 0.02,
-        "attackMax": 0.5,
-        "intervalPerHit": 0.01,
-        "intervalMax": 0.15,
-        "damageGrowthPerHit": 0.01,
-        "damageGrowthMax": 0.4,
-        "shieldMultiplier": 2,
+        "mythDamageTaken": 0.35,
+        "mythDamageDealt": 5,
+        "mythHeal": 0.3,
+        "skillReflect": 0.25,
+        "damageCap": 0.15,
+        "attackPerHit": 0.05,
+        "attackMax": 1,
+        "intervalPerHit": 0.02,
+        "intervalMax": 0.3,
+        "damageGrowthPerHit": 0.03,
+        "damageGrowthMax": 0.9,
+        "shieldMultiplier": 3,
         "flightInterval": 55,
         "flightDuration": 3,
         "flightSpeed": 1.5,
         "beamInterval": 46,
         "beamRange": 600,
-        "beamFreeze": 2,
-        "beamHeal": 0.05,
-        "beamHits": 1,
-        "areaFreeze": 2,
-        "areaDamage": 0.08
+        "beamFreeze": 3,
+        "beamHeal": 0.1,
+        "beamHits": 2,
+        "areaFreeze": 3,
+        "areaDamage": 0.15
       },
-      "criticalChance": 0.3,
-      "criticalMultiplier": 1.5,
-      "phoenixSurgeLevel": 1,
-      "phoenixSurgeChance": 0.5,
-      "yabayaba": 1,
-      "yabayabaChance": 0.5,
+      "criticalChance": 0.55,
+      "criticalMultiplier": 2,
+      "phoenixSurgeLevel": 2,
+      "phoenixSurgeChance": 1,
+      "yabayaba": 2,
+      "yabayabaChance": 1,
       "curseImmune": true,
       "stopImmune": true,
       "surgeImmune": true
