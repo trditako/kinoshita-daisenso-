@@ -1,6 +1,8 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+assert.ok(html.indexOf('./psychokinesis.js?v=')>html.indexOf('./mythology-chapter2-data.js'),'Psychokinesis extension loads after all existing character extensions to preserve its newest ID');
 const cards=Array.from({length:129},(_,id)=>({id,name:'dummy-'+id,rarity:'R'}));
 const units=[],enemies=[{name:'counter-target',hp:1000000,maxhp:1000000,x:600,cd:0,isEnemy:true,kb:4,el:{classList:{add(){},remove(){}}}}];
 const formation=[0,1,2,3,4],ownedFlags=Array(129).fill(false),charLevel=Array(129).fill(1),charMaxLevel=Array(129).fill(20),charForm=Array(129).fill(1),normalEvolved=Array(129).fill(false),rechargeLeft=Array(129).fill(0);
