@@ -79,6 +79,8 @@ assert.equal(context.baseballKinoshitaDamageFactor(ally),.7,'ally receives 70% d
 assert.equal(context.baseballKinoshitaCap(ally,{}),.15,'ally caps each hit at 15% max HP');
 assert.equal(context.baseballKinoshitaCap({name:'サイコキネシス木下'},ally),.25,'baseball attack raises Psychokinesis damage cap from 10% to 25%');
 assert.equal(context.baseballKinoshitaCap({name:'MiraiK'},ally),.4,'baseball attack raises MiraiK damage cap from 25% to 40%');
+assert.equal(context.baseballKinoshitaCap({name:'uncapped target'},ally),0,'baseball attacks do not impose a new damage cap on targets without one');
+assert.equal(context.baseballKinoshitaCap({name:'アイスワイバーン',ability:{iceWyvern:{damageCap:.15}}},ally),.3,'baseball attacks raise an existing Ice Wyvern cap by 15 percentage points');
 context.KinoshitaBattleCore.random=()=>0;
 const killed={hp:0,maxhp:100,name:'test victim'};
 context.baseballKinoshitaOnHit(boss,killed,100);
