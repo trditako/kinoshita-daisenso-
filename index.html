@@ -8,8 +8,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>木下大戦争</title>
 <script>
-const GAME_VERSION='v1.9.95';
+const GAME_VERSION='v1.9.96';
 const UPDATE_LOG=[
+  {date:'2026-12-14',version:'v1.9.96',title:'🛡️ ヤバヤバ複製の連鎖生成と戦闘停止を修正',items:['ヤバヤバ複製から再び同じキャラが複製される連鎖を防止','通常攻撃・波動・烈波の撃破経路で複製済み判定を共通化']},
   {date:'2026-12-14',version:'v1.9.95',title:'⚾ 狂乱の木下(野球)降臨と三重烈波能力を追加',items:['狂乱シリーズ第4弾「狂乱の木下(野球)降臨」を追加。開始0秒にボス100%で出現し、神話編2章の敵が最大1000%で登場','ボス版・味方報酬版の狂乱の木下(野球)を登録し、指定ステータス・攻撃倍率・被ダメージ上限・回復・反射・成長を実装','3地点烈波、停止、撃破時ヤバヤバ、クリティカル、波動反射を戦闘処理へ接続'],details:['ボス版：HP23,000,000／攻撃力36,600／射程160。全属性からの被ダメージ70%軽減、与ダメージ8倍、1回の被ダメージ上限6%。攻撃ごとに攻撃力+5%（最大+500%）・防御力+2%（最大+90%）。','味方版：HP85,000／攻撃力16,600／射程130。全属性からの被ダメージ30%軽減、与ダメージ3倍、1回の被ダメージ上限15%。攻撃ごとに攻撃力+5%（最大+50%）・防御力+2%（最大+20%）。','両形態に被ダメージ回復・反射、直前の被ダメージ加算、敵のダメージ軽減無視・被ダメージ上限+15ポイント、3地点烈波を実装。ボスは烈波Lv3・100%、味方は烈波Lv1・50%。']},
   {date:'2026-11-29',version:'v1.9.94',title:'💰 サイコキネシス木下の交換価格・ID監査を修正',items:['PRISM木下sのUR交換価格を50,000コインに明示修正（従来の10,000コイン誤価格を解消）','キャラクターロスターの同期確認によりサイコキネシス木下ID 128、悪の木下ID 129を維持','交換所の価格表示をUR・伝説レア50,000コインへ更新']},
   {date:'2026-11-28',version:'v1.9.91',title:'🔄 天使神の固有能力表示を強制更新',items:['固有能力の最新設定値を表示するHTMLへ更新','Service Workerのキャッシュ世代を更新し、旧HTMLキャッシュを削除'],details:['天使神の能力表示が古い内容のまま残る問題に対し、HTMLとService Workerの双方を再更新。']},
@@ -4838,14 +4839,14 @@ function finishRank(win){
 }
 
 function spawnYabayabaClone(deadUnit,level,asAlly=false){
- if(!deadUnit||deadUnit.ivyYabayaba)return;
+ if(!deadUnit||deadUnit.ivyYabayaba||deadUnit.role==='clone'||deadUnit.key==='ヤバヤバ複製')return;
  const ratio=Math.min(1,Math.max(.2,Number(level||1)*.2));
  const hp=Math.max(1,Math.round(deadUnit.maxhp*ratio)),atk=Math.max(1,Math.round((deadUnit.atk||0)*ratio));
  // ヤバヤバ複製は元のキャラの能力を引き継ぐ。味方ヤバすぎ木下による撃破時は味方側として生成する。
  let inheritedAbility;
  try{inheritedAbility=deadUnit.ability?JSON.parse(JSON.stringify(deadUnit.ability)):undefined;}catch(e){inheritedAbility=deadUnit.ability||undefined;}
  const baseX=Math.max(145,Math.min(worldWidth-190,deadUnit.x));
- const clone={name:deadUnit.name+"（ヤバヤバ複製）",icon:deadUnit.icon,trait:deadUnit.trait||"無",hp,maxhp:hp,atk,range:deadUnit.range,spd:deadUnit.spd,interval:deadUnit.interval,attackType:deadUnit.attackType,kb:Math.max(1,deadUnit.kb||1),money:0,key:"ヤバヤバ複製",x:baseX,cd:.15,state:"move",slowUntil:0,slowFactor:1,barrier:deadUnit.barrier||0,stageMultiplier:ratio,kbRemaining:Math.max(1,deadUnit.kb||1),isEnemy:!asAlly,role:"clone",ability:inheritedAbility,waveLevel:Number(deadUnit.waveLevel||inheritedAbility?.waveLevel||0),stopImmune:!!deadUnit.stopImmune,attackDownImmune:!!deadUnit.attackDownImmune,spawnProtectedUntil:asAlly?0:KinoshitaBattleCore.now()/1000+1.0,owner:asAlly?'local':undefined,cardIndex:asAlly?-1:undefined,motion:deadUnit.motion||'basic',id:asAlly?('yabayaba-'+Date.now()+'-'+KinoshitaBattleCore.random()):undefined};
+ const clone={name:deadUnit.name+"（ヤバヤバ複製）",icon:deadUnit.icon,trait:deadUnit.trait||"無",hp,maxhp:hp,atk,range:deadUnit.range,spd:deadUnit.spd,interval:deadUnit.interval,attackType:deadUnit.attackType,kb:Math.max(1,deadUnit.kb||1),money:0,key:"ヤバヤバ複製",x:baseX,cd:.15,state:"move",slowUntil:0,slowFactor:1,barrier:deadUnit.barrier||0,stageMultiplier:ratio,kbRemaining:Math.max(1,deadUnit.kb||1),isEnemy:!asAlly,role:"clone",ivyYabayaba:true,yabayabaImmune:true,ability:inheritedAbility,waveLevel:Number(deadUnit.waveLevel||inheritedAbility?.waveLevel||0),stopImmune:!!deadUnit.stopImmune,attackDownImmune:!!deadUnit.attackDownImmune,spawnProtectedUntil:asAlly?0:KinoshitaBattleCore.now()/1000+1.0,owner:asAlly?'local':undefined,cardIndex:asAlly?-1:undefined,motion:deadUnit.motion||'basic',id:asAlly?('yabayaba-'+Date.now()+'-'+KinoshitaBattleCore.random()):undefined};
  if(asAlly){
    renderUnitElement(clone);
    units.push(clone);
