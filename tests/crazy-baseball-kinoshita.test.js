@@ -69,7 +69,7 @@ assert.equal(context.baseballKinoshitaCap(boss,{}),.06,'boss caps each hit at 6%
 const allyAbility={...bossAbility,damageCap:.15,damageTakenFactor:.7,damageDealtMultiplier:3,attackGrowthPerHit:.05,attackGrowthMax:.5,defenseGrowthPerHit:.02,defenseGrowthMax:.2,healDamageRatio:.25,reflectDamageRatio:.1,surgeLevel:1,surgeChance:.5,killYabayaba:2};
 const ally={name:'狂乱の木下(野球)',hp:85000,maxhp:85000,atk:16600,ability:{baseballKinoshita:allyAbility}};
 assert.equal(context.damageAgainst(ally,{hp:100000}),49800,'ally baseball attack multiplier is applied to normal attacks');
-assert.equal(context.damageAgainst(boss,{hp:100000}),292800,'enemy baseball attack multiplier is applied to surge damage calculations');
+assert.equal(context.damageAgainst(boss,{hp:100000}),307440,'enemy baseball attack multiplier includes its first attack-growth stack');
 ally.baseballPreviousDamageBonus=100;
 assert.equal(context.damageAgainst(ally,{hp:100000}),50100,'the preceding damage instance is added before the ally attack multiplier');
 assert.equal(ally.baseballPreviousDamageBonus,0,'preceding damage bonus is consumed by the next attack');
