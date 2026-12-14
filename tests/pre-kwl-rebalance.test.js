@@ -17,7 +17,7 @@ for (const name of targets) assert.ok(html.includes(name), '更新ログに対�
 
 assert.match(genesis, /genesisCard\.hp=90000;genesisCard\.atk=20000/);
 assert.match(genesis, /genesisCounterCard\.hp=65000;genesisCounterCard\.atk=12000;genesisCounterCard\.range=900;genesisCounterCard\.interval=3\.8/);
-assert.match(hastur, /const card=\{id:-1,name:NAME,cost:3500,hp:150000,atk:45750,range:150/);
+assert.match(hastur, /const card=\{id:-1,name:NAME,cost:3500,hp:75000,atk:15000,range:150/);
 assert.match(hitman, /name: NAME, cost: 2200, hp: 100000, atk: 8500, secondAtk: 5100/);
 assert.match(hitman, /multiAttack: \[8500, 5100\]/);
 assert.match(sw, /kinoshita-daisen-v\d+/);
