@@ -480,6 +480,42 @@ if (allyIndex >= 0) {
   if (typeof save === 'function') save();
 }
 
+const CRAZY_BASEBALL_KINOSHITA_CARD={
+  name:'狂乱の木下(野球)',cost:1900,hp:85000,atk:16600,range:130,spd:1.1,interval:.9,recharge:40,
+  icon:'⚾',motion:'super',attackType:'single',kb:2,trait:'古代',specialReward:true,
+  rarity:'伝説レア',series:'狂乱シリーズ',eventReward:'狂乱の木下(野球)降臨',waveReflect:true,
+  ability:{
+    name:'狂乱の豪速球・反撃成長',
+    desc:'全属性からの被ダメージ30%軽減。与ダメージ3倍。1回の被ダメージは最大HPの15%まで。攻撃時50%で別々の位置に烈波Lv1を3つ発生。敵撃破時100%でヤバヤバLv2。攻撃時50%で1秒停止（烈波にも適用）。停止・鈍足無効、波動反射。攻撃ごとに攻撃力+5%（最大+50%）・防御力+2%（最大+20%）。被ダメージの25%回復・10%反射。直前の被ダメージを次の攻撃に加算。敵のダメージ軽減を無視し、敵の1回あたりの被ダメージ上限を15ポイント引き上げる。クリティカル率50%。',
+    baseballKinoshita:{version:1,damageCap:.15,damageTakenFactor:.7,damageDealtMultiplier:3,attackGrowthPerHit:.05,attackGrowthMax:.5,defenseGrowthPerHit:.02,defenseGrowthMax:.2,healDamageRatio:.25,reflectDamageRatio:.1,previousDamageBonus:true,ignoreDamageReduction:true,enemyDamageCapBonus:.15,surgeCount:3,surgeLevel:1,surgeChance:.5,stopChance:.5,stopDuration:1,killYabayaba:2,criticalChance:.5},
+    damageCap:.15,reflectDamage:.1,criticalChance:.5,criticalMultiplier:2,phoenixSurgeLevel:1,phoenixSurgeChance:.5,
+    stopChance:.5,stopDuration:1,yabayaba:2,yabayabaChance:1,stopImmune:true,slowImmune:true,waveReflect:true
+  }
+};
+if(Array.isArray(cards)&&!cards.some(card=>card?.name===CRAZY_BASEBALL_KINOSHITA_CARD.name)){
+  const baseballCard={...CRAZY_BASEBALL_KINOSHITA_CARD,id:cards.length};
+  cards.push(baseballCard);
+  const baseballIndex=baseballCard.id;
+  for(const [array,fill] of [[charLevel,1],[charMaxLevel,20],[charForm,1],[normalEvolved,false],[ownedFlags,false],[rechargeLeft,0]]){
+    if(Array.isArray(array))while(array.length<cards.length)array.push(fill);
+  }
+  const savedNames=Array.isArray(ownedCharacterNamesAtBoot)?ownedCharacterNamesAtBoot:[];
+  const stageCleared=typeof eventClears!=='undefined'&&eventClears?.['狂乱の木下(野球)降臨']===true;
+  if(savedNames.includes(baseballCard.name)||stageCleared)ownedFlags[baseballIndex]=true;
+  const savedFormationNames=Array.isArray(formationStableNamesAtBoot)&&formationStableNamesAtBoot.length
+    ?formationStableNamesAtBoot
+    :Array.isArray(formationCharacterNamesAtBoot)?formationCharacterNamesAtBoot:[];
+  if(savedFormationNames.includes(baseballCard.name)&&ownedFlags[baseballIndex]){
+    const restored=savedFormationNames.map(name=>cards.findIndex(card=>card?.name===name)).filter(index=>index>=0&&hasCharacter(index)).slice(0,10);
+    if(restored.length)formation=restored;
+    if(typeof normalizeFormation==='function')normalizeFormation();
+    if(typeof saveFormationStableNames==='function')saveFormationStableNames();
+  }
+  if(typeof CURRENT_CHARACTER_COUNT!=='undefined')CURRENT_CHARACTER_COUNT=cards.length;
+  if(typeof syncOwnedCount==='function')syncOwnedCount();
+  if(typeof save==='function')save();
+}
+
 const originalUpdateBarrierDisplay = window.updateBarrierDisplay;
 if (typeof originalUpdateBarrierDisplay === 'function') {
   window.updateBarrierDisplay = function(actor) {
