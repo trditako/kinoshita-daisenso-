@@ -80,7 +80,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
 
-  e.respondWith(fetch(e.request,(e.request.mode==="navigate"||e.request.headers.get("accept")?.includes("text/html")||/(trade|hitman|genesis|zeus|hastur|prism|kwl|wamuu|evil-kinoshita|battle-core)\.js/.test(url))?{cache:"reload"}:undefined)
+  e.respondWith(fetch(e.request,(e.request.mode==="navigate"||e.request.headers.get("accept")?.includes("text/html")||/(trade|hitman|genesis|zeus|hastur|prism|kwl|wamuu|evil-kinoshita|psychokinesis|battle-core)\.js/.test(url))?{cache:"reload"}:undefined)
     .then(async response=>{
       const type=response.headers.get('content-type')||'';
       if(type.includes('text/html')){
