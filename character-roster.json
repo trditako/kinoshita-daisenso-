@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "97615e32654338ac3a98907138b7fc42f6f3cfc1",
-  "generatedAt": "2026-12-14T09:01:24.683Z",
-  "count": 131,
+  "sourceCommit": "601607b8bee5bbe10f8d581ce6194e47959b33c1",
+  "generatedAt": "2026-12-23T07:20:00.000Z",
+  "count": 132,
   "characters": [
     {
       "id": 0,
@@ -1313,6 +1313,16 @@
       "eventReward": "狂乱の木下(野球)降臨",
       "rewardStage": "狂乱の木下(野球)降臨",
       "series": "狂乱シリーズ"
+    },
+    {
+      "id": 131,
+      "name": "サンタ木下",
+      "rarity": "伝説レア",
+      "specialReward": true,
+      "chapterReward": null,
+      "eventReward": null,
+      "rewardStage": null,
+      "series": "特別真髄"
     }
   ],
   "eventRewards": [

@@ -34,6 +34,7 @@
     let next=x+direction*speed*60*dt*factors;
     if(Number.isFinite(Number(o.minX)))next=Math.max(Number(o.minX),next);
     if(Number.isFinite(Number(o.maxX)))next=Math.min(Number(o.maxX),next);
+    if(direction>0&&typeof root.KinoshitaSantaTreeBarrier==='function')next=root.KinoshitaSantaTreeBarrier(x,next);
     return next;
   }
   function scaleLevelStat(base,level,growth=1.04){const b=Number(base),lv=Math.max(1,Number(level)||1),g=Number(growth);return b*Math.pow(Number.isFinite(g)&&g>0?g:1,lv-1);}
