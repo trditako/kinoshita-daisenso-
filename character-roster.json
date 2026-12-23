@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "601607b8bee5bbe10f8d581ce6194e47959b33c1",
-  "generatedAt": "2026-12-23T07:20:00.000Z",
+  "sourceCommit": "3b4b8d01ebfa650f737a5db847b998bec638ae03",
+  "generatedAt": "2026-12-23T09:06:18.841Z",
   "count": 132,
   "characters": [
     {
@@ -1317,7 +1317,7 @@
     {
       "id": 131,
       "name": "サンタ木下",
-      "rarity": "伝説レア",
+      "rarity": "LR",
       "specialReward": true,
       "chapterReward": null,
       "eventReward": null,
