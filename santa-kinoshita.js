@@ -60,6 +60,7 @@ function applyTeamImmunities() {
   }
 }
 function applyFormationBuff() {
+  if (!hasSantaInFormation()) return;
   const urCount = formation.filter(i => cards[i]?.rarity === 'UR').length;
   const factor = 1 + Math.min(5, urCount) * 0.10;
   for (const ally of units) {
