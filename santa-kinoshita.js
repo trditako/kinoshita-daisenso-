@@ -251,85 +251,13 @@ if (typeof originalRenderCards === 'function') {
     return result;
   };
 }
-const originalAdvance = window.KinoshitaBattleCore?.advancePosition;
-if (typeof originalAdvance === 'function') {
-  window.KinoshitaBattleCore.advancePosition = function(args) {
-    let result = originalAdvance.call(this, args);
-    if (Number(args?.direction) > 0) {
-      for (const tree of units.filter(u => u?.isSantaTree && alive(u))) {
-        if (result >= Number(tree.x||0) - 42 && Number(args?.x||0) < Number(tree.x||0)) {
-          result = Number(tree.x||0) - 42;
-          break;
-        }
-      }
-    }
-    return result;
-  };
-}
-
-const originalRenderSpecialShinju = window.renderSpecialShinju;
-if (typeof originalRenderSpecialShinju === 'function') {
-  window.renderSpecialShinju = function() {
-    const result = originalRenderSpecialShinju.apply(this, arguments);
-    const rates = document.querySelector('.specialShinjuRates');
-    if (rates) rates.innerHTML = '<span>🎅 サンタ木下 <b>2%</b></span><span>👑 伝説レアの金 <b>1%</b></span><span>🌟 超激レアの金 <b>25%</b></span><span>🌈 パワー宝箱 <b>72%</b></span>';
-    return result;
-  };
-}
-const originalShowSpecialReveal = window.showSpecialShinjuReveal;
-if (typeof originalShowSpecialReveal === 'function') {
-  window.showSpecialShinjuReveal = function(rewards) {
-    const result = originalShowSpecialReveal.apply(this, arguments);
-    if (rewards?.some(reward => reward.tier === 'santa')) {
-      setTimeout(() => {
-        const overlay = document.getElementById('specialShinjuRevealOverlay');
-        const title = overlay?.querySelector('h2');
-        const orb = overlay?.querySelector('.specialRevealOrb');
-        const text = overlay?.querySelector('#specialShinjuRevealText');
-        if (title) title.textContent = '🎅 サンタ木下 降臨！';
-        if (orb) orb.textContent = '🎅';
-        if (text) text.textContent = '特別真髄から新キャラクター「サンタ木下」が登場！';
-      }, 0);
-    }
-    return result;
-  };
-}
-const originalDrawSpecialShinju = window.drawSpecialShinju;
-if (typeof originalDrawSpecialShinju === 'function') {
-  window.drawSpecialShinju = function(count) {
-    const cost = count === 11 ? 120000 : 12000;
-    if (gachaCoins < cost) return;
-    gachaCoins -= cost;
-    const results = [];
-    for (let n = 0; n < count; n++) {
-      const roll = Math.random();
-      if (roll < 0.02) {
-        if (santaId >= 0 && !ownedFlags[santaId]) {
-          ownedFlags[santaId] = true;
-          results.push({label:'🎅 サンタ木下（伝説レア）',tier:'santa'});
-        } else {
-          addRarityGold('伝説レア', 1);
-          results.push({label:'🎅 サンタ木下（所持済み）→ 伝説レアの金×1',tier:'legendary'});
-        }
-      } else if (roll < 0.03) {
-        addRarityGold('伝説レア', 1);
-        results.push({label:'👑 伝説レアの金×1',tier:'legendary'});
-      } else if (roll < 0.28) {
-        addRarityGold('超激レア', 1);
-        results.push({label:'🌟 超激レアの金×1',tier:'super'});
-      } else {
-        inventoryAddItem('power_chest', 1);
-        results.push({label:'🌈 パワー宝箱×1',tier:'power'});
-      }
-    }
-    syncOwnedCount(); normalizeFormation(); save();
-    renderGacha(); renderOwnedStart(); renderFormation(); renderCards(); renderInventory();
-    const out = document.getElementById('specialShinjuResults');
-    if (out) out.innerHTML = '<div class="gachaResult"><b>抽選結果（'+count+'回）</b><ul style="text-align:left;margin:8px 0;padding-left:22px">'+results.map(x=>'<li>'+x.label+'</li>').join('')+'</ul></div>';
-    showSpecialShinjuReveal(results);
-  };
-}
-
+window.KinoshitaSantaTreeBarrier = function(from, to) {
+  if (Number(to) <= Number(from)) return to;
+  for (const tree of units.filter(u => u?.isSantaTree && alive(u))) {
+    if (Number(to) >= Number(tree.x||0) - 42 && Number(from) < Number(tree.x||0)) return Number(tree.x||0) - 42;
+  }
+  return to;
+};
 if (typeof window.KINOSHITA_REFRESH_CHARACTER_ROSTER_AUDIT === 'function') window.KINOSHITA_REFRESH_CHARACTER_ROSTER_AUDIT();
 if (typeof window.renderCards === 'function') window.renderCards();
 if (typeof window.renderOwnedStart === 'function') window.renderOwnedStart();
