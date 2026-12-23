@@ -66,19 +66,16 @@ function applyFormationBuff() {
     if (!ally || ally.isEnemy || !alive(ally) || ally.name === NAME) continue;
     const card = cards[Number(ally.cardIndex)];
     if (!card || card.rarity === 'UR') continue;
-    if (!ally.santaBaseStats) ally.santaBaseStats = {
-      hp: Number(ally.maxhp||1), atk:Number(ally.atk||1), range:Number(ally.range||1),
-      spd:Number(ally.spd||0), interval:Number(ally.interval||1)
-    };
-    const base = ally.santaBaseStats;
-    const oldFactor = Number(ally.santaFormationFactor || 1);
+    const oldFactor = Math.max(0.01, Number(ally.santaFormationFactor || 1));
     const ratio = factor / oldFactor;
-    ally.maxhp = Math.max(1, Math.round(base.hp * factor));
-    ally.hp = Math.min(ally.maxhp, Math.max(1, Math.round(ally.hp * ratio)));
-    ally.atk = Math.max(1, Math.round(base.atk * factor));
-    ally.range = base.range * factor;
-    ally.spd = base.spd * factor;
-    ally.interval = Math.max(0.05, base.interval / factor);
+    ally.maxhp = Math.max(1, Math.round(Number(ally.maxhp||1) * ratio));
+    ally.hp = Math.min(ally.maxhp, Math.max(1, Math.round(Number(ally.hp||ally.maxhp) * ratio)));
+    ally.atk = Math.max(1, Math.round(Number(ally.atk||1) * ratio));
+    ally.range = Number(ally.range||1) * ratio;
+    ally.spd = Number(ally.spd||0) * ratio;
+    ally.cardSpeed = ally.spd;
+    ally.interval = Math.max(0.05, Number(ally.interval||1) / ratio);
+    ally.recharge = Math.max(1, Number(ally.recharge||1) / ratio);
     ally.santaFormationFactor = factor;
     refreshHp(ally);
   }
