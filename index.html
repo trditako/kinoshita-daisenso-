@@ -5335,7 +5335,7 @@ function renderGacha(){
 }
 function renderSpecialShinju(){
  const banner=document.getElementById('gachaBanner'),result=document.getElementById('gachaResult');
- if(banner)banner.innerHTML='<div class="specialShinjuBanner"><div class="specialShinjuSigil">✦ 💎 ✦</div><div class="specialShinjuKicker">SPECIAL RELIC • LIMITED DRAW</div><h2>特別真髄</h2><p class="specialShinjuLead">特別な力を秘めた報酬を解放せよ。</p><div class="specialShinjuRates"><span>🌗 MiraiK <b>2%</b></span><span>👑 伝説レアの金 <b>1%</b></span><span>🌟 超激レアの金 <b>25%</b></span><span>🌈 パワー宝箱 <b>72%</b></span></div><div class="specialShinjuPrice">1連 <b>12,000</b> コイン　／　11連 <b>120,000</b> コイン</div></div>';
+ if(banner)banner.innerHTML='<div class="specialShinjuBanner"><div class="specialShinjuSigil">✦ 💎 ✦</div><div class="specialShinjuKicker">SPECIAL RELIC • LIMITED DRAW</div><h2>特別真髄</h2><p class="specialShinjuLead">特別な力を秘めた報酬を解放せよ。</p><div class="specialShinjuRates"><span>🎅 サンタ木下 <b>2%</b></span><span>👑 伝説レアの金 <b>1%</b></span><span>🌟 超激レアの金 <b>25%</b></span><span>🌈 パワー宝箱 <b>72%</b></span></div><div class="specialShinjuPrice">1連 <b>12,000</b> コイン　／　11連 <b>120,000</b> コイン</div></div>';
  if(!result)return;
  result.innerHTML='<div class="gachaResult" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="gachaGetBtn" id="specialShinjuOne" '+(gachaCoins>=12000?'':'disabled')+'>💎 1連（12,000）</button><button class="gachaGetBtn" id="specialShinjuEleven" '+(gachaCoins>=120000?'':'disabled')+'>💎 11連（120,000）</button></div><div id="specialShinjuResults" style="margin-top:10px"></div>';
  document.getElementById('specialShinjuOne')?.addEventListener('click',()=>drawSpecialShinju(1));
@@ -5347,9 +5347,9 @@ function drawSpecialShinju(count){
  for(let n=0;n<count;n++){
   const roll=Math.random();
   if(roll<.02){
-   const i=cards.findIndex(c=>c.name==='MiraiK');
-   if(i>=0&&!ownedFlags[i]){ownedFlags[i]=true;results.push({label:'🌗 MiraiK（ウルトラレア）',tier:'miraiK'});}
-   else{addRarityGold('ウルトラレア',1);results.push({label:'🌗 MiraiK（所持済み）→ ウルトラレアの金×1',tier:'ultra'});}
+   const i=cards.findIndex(c=>c.name==='サンタ木下');
+   if(i>=0&&!ownedFlags[i]){ownedFlags[i]=true;results.push({label:'🎅 サンタ木下（伝説レア）',tier:'santa'});}
+   else{addRarityGold('伝説レア',1);results.push({label:'🎅 サンタ木下（所持済み）→ 伝説レアの金×1',tier:'legendary'});}
   }else if(roll<.03){addRarityGold('伝説レア',1);results.push({label:'👑 伝説レアの金×1',tier:'legendary'});}
   else if(roll<.28){addRarityGold('超激レア',1);results.push({label:'🌟 超激レアの金×1',tier:'super'});}
   else{inventoryAddItem('power_chest',1);results.push({label:'🌈 パワー宝箱×1',tier:'power'});}
@@ -5361,18 +5361,18 @@ function drawSpecialShinju(count){
 }
 function showSpecialShinjuReveal(rewards){
  const old=document.getElementById('specialShinjuRevealOverlay');if(old)old.remove();
- const tier=rewards.some(x=>x.tier==='miraiK')?'miraiK':rewards.some(x=>x.tier==='ultra')?'ultra':rewards.some(x=>x.tier==='legendary')?'legendary':rewards.some(x=>x.tier==='super')?'super':'normal';
- const colors={miraiK:['#67e8f9','#7c3aed'],ultra:['#67e8f9','#2563eb'],legendary:['#fbbf24','#f97316'],super:['#c4b5fd','#7c3aed'],power:['#67e8f9','#2563eb'],normal:['#60a5fa','#1e3a8a']};
+ const tier=rewards.some(x=>x.tier==='santa')?'miraiK':rewards.some(x=>x.tier==='ultra')?'ultra':rewards.some(x=>x.tier==='legendary')?'legendary':rewards.some(x=>x.tier==='super')?'super':'normal';
+ const colors={santa:['#67e8f9','#7c3aed'],ultra:['#67e8f9','#2563eb'],legendary:['#fbbf24','#f97316'],super:['#c4b5fd','#7c3aed'],power:['#67e8f9','#2563eb'],normal:['#60a5fa','#1e3a8a']};
  const palette=colors[tier]||colors.normal;
  const ov=document.createElement('div');ov.id='specialShinjuRevealOverlay';
  Object.assign(ov.style,{position:'fixed',inset:'0',zIndex:'10000',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px',background:'radial-gradient(circle at center,'+palette[0]+'55,rgba(76,29,149,.35) 35%,rgba(2,6,23,.97) 75%)',backdropFilter:'blur(5px)'});
- ov.innerHTML='<div style="width:min(92vw,560px);max-height:88vh;overflow:auto;text-align:center;color:#fff;background:linear-gradient(160deg,#1e1b4b,#111827 60%,#312e81);border:3px solid '+palette[0]+';border-radius:22px;padding:20px;box-shadow:0 0 45px '+palette[0]+',0 0 100px '+palette[1]+'88"><div style="font-size:12px;letter-spacing:4px;color:'+palette[0]+'">SPECIAL RELIC REVEAL</div><div class="specialRevealRays" style="font-size:25px;letter-spacing:7px;color:#fef3c7;text-shadow:0 0 18px '+palette[0]+';animation:shinjuRays .7s ease-in-out infinite alternate">✦ ✧ ✦ ✧ ✦</div><div class="specialRevealOrb" style="font-size:82px;margin:10px;filter:drop-shadow(0 0 22px '+palette[0]+');animation:shinjuRarePulse .5s ease-in-out infinite alternate">'+(tier==='miraiK'||tier==='ultra'?'🌗':tier==='legendary'?'👑':tier==='super'?'🌟':'🌈')+'</div><h2 style="margin:8px 0;color:'+palette[0]+';text-shadow:0 0 15px '+palette[1]+'">'+(tier==='miraiK'?'🌗 MiraiK 降臨！':tier==='ultra'?'💠 ウルトラレアの金！':tier==='legendary'?'👑 伝説レア報酬！':tier==='super'?'🌟 超激レア報酬！':'🌈 パワー解放！')+'</h2><p id="specialShinjuRevealText">特別真髄を開封中…</p><div id="specialShinjuRevealList"></div><button type="button" id="specialShinjuRevealClose" style="display:none;margin-top:12px;padding:11px 24px;border:2px solid '+palette[0]+';border-radius:12px;background:#312e81;color:#fff;font-weight:900">結果を見る</button></div>';
+ ov.innerHTML='<div style="width:min(92vw,560px);max-height:88vh;overflow:auto;text-align:center;color:#fff;background:linear-gradient(160deg,#1e1b4b,#111827 60%,#312e81);border:3px solid '+palette[0]+';border-radius:22px;padding:20px;box-shadow:0 0 45px '+palette[0]+',0 0 100px '+palette[1]+'88"><div style="font-size:12px;letter-spacing:4px;color:'+palette[0]+'">SPECIAL RELIC REVEAL</div><div class="specialRevealRays" style="font-size:25px;letter-spacing:7px;color:#fef3c7;text-shadow:0 0 18px '+palette[0]+';animation:shinjuRays .7s ease-in-out infinite alternate">✦ ✧ ✦ ✧ ✦</div><div class="specialRevealOrb" style="font-size:82px;margin:10px;filter:drop-shadow(0 0 22px '+palette[0]+');animation:shinjuRarePulse .5s ease-in-out infinite alternate">'+(tier==='santa'?'🎅':tier==='ultra'?'🌗':tier==='legendary'?'👑':tier==='super'?'🌟':'🌈')+'</div><h2 style="margin:8px 0;color:'+palette[0]+';text-shadow:0 0 15px '+palette[1]+'">'+(tier==='miraiK'?'🎅 サンタ木下 降臨！':tier==='ultra'?'💠 ウルトラレアの金！':tier==='legendary'?'👑 伝説レア報酬！':tier==='super'?'🌟 超激レア報酬！':'🌈 パワー解放！')+'</h2><p id="specialShinjuRevealText">特別真髄を開封中…</p><div id="specialShinjuRevealList"></div><button type="button" id="specialShinjuRevealClose" style="display:none;margin-top:12px;padding:11px 24px;border:2px solid '+palette[0]+';border-radius:12px;background:#312e81;color:#fff;font-weight:900">結果を見る</button></div>';
  document.body.appendChild(ov);
  const list=ov.querySelector('#specialShinjuRevealList'),txt=ov.querySelector('#specialShinjuRevealText');
  rewards.forEach((reward,i)=>setTimeout(()=>{
   const d=document.createElement('div');d.textContent=(i+1)+'. '+reward.label;
-  const c=reward.tier==='miraiK'?['#cffafe','#7c3aed']:reward.tier==='ultra'?['#cffafe','#2563eb']:reward.tier==='legendary'?['#fde68a','#f97316']:reward.tier==='super'?['#ede9fe','#a78bfa']:['#cffafe','#67e8f9'];
-  Object.assign(d.style,{padding:reward.tier==='miraiK'||reward.tier==='ultra'?'15px':'11px',margin:'8px 0',borderRadius:'12px',background:'linear-gradient(100deg,'+c[0]+','+c[1]+')',color:'#111827',fontWeight:'900',border:reward.tier==='miraiK'||reward.tier==='ultra'?'3px solid #fff7ad':'1px solid #e2e8f0',boxShadow:'0 0 18px '+c[1]+'99',animation:'shinjuRarePop .45s ease-out'});
+  const c=reward.tier==='santa'?['#cffafe','#7c3aed']:reward.tier==='ultra'?['#cffafe','#2563eb']:reward.tier==='legendary'?['#fde68a','#f97316']:reward.tier==='super'?['#ede9fe','#a78bfa']:['#cffafe','#67e8f9'];
+  Object.assign(d.style,{padding:reward.tier==='santa'||reward.tier==='ultra'?'15px':'11px',margin:'8px 0',borderRadius:'12px',background:'linear-gradient(100deg,'+c[0]+','+c[1]+')',color:'#111827',fontWeight:'900',border:reward.tier==='santa'||reward.tier==='ultra'?'3px solid #fff7ad':'1px solid #e2e8f0',boxShadow:'0 0 18px '+c[1]+'99',animation:'shinjuRarePop .45s ease-out'});
   list.appendChild(d);txt.textContent=i===rewards.length-1?'✨ 全ての特別真髄報酬を獲得しました！':'次の報酬を開封中…';
  },500+i*260));
  const close=ov.querySelector('#specialShinjuRevealClose');setTimeout(()=>close.style.display='inline-block',500+rewards.length*260+300);close.onclick=()=>ov.remove();
