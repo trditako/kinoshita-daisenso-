@@ -126,6 +126,7 @@ if (typeof originalHit === 'function') {
     const before = Number(target?.hp||0);
     const result = originalHit.call(this, target, damage, source, abilitySource);
     capAndResolveSantaHit(target, before, source);
+    if (target?.isSantaTree && target.hp <= 0 && typeof removeUnit === 'function') removeUnit(target);
     if (source?.name === SNOWMAN && target?.isEnemy && alive(target)) {
       const t = now();
       if (!target.curseImmune && !target.ability?.curseImmune) {
@@ -152,6 +153,7 @@ if (typeof originalEnemyAttackTarget === 'function') {
     const before = Number(target?.hp||0);
     const result = originalEnemyAttackTarget.apply(this, arguments);
     capAndResolveSantaHit(target, before, enemy);
+    if (target?.isSantaTree && target.hp <= 0 && typeof removeUnit === 'function') removeUnit(target);
     if (target?.name === SNOWMAN && alive(enemy) && Math.random() < 0.5) {
       enemy.attackDownUntil = Math.max(Number(enemy.attackDownUntil||0), now() + 3);
       enemy.attackDownFactor = 0.5;
