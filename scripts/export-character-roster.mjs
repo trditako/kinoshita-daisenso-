@@ -19,6 +19,9 @@ try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({serviceWorkers:'block'});
   const page=await context.newPage();
+  const browserErrors=[];
+  page.on('pageerror',error=>browserErrors.push(String(error.stack||error)));
+  page.on('console',message=>{if(message.type()==='error')browserErrors.push(message.text());});
   page.setDefaultTimeout(45000);
   await page.goto('http://127.0.0.1:4173/index.html',{waitUntil:'domcontentloaded',timeout:45000});
   await page.waitForFunction(()=>typeof cards!=='undefined'&&Array.isArray(cards)&&cards.some(c=>c&&c.name==='最高神:ゼウス'),null,{timeout:45000});
@@ -27,7 +30,12 @@ try{
   await page.addScriptTag({path:path.join(root,'psychokinesis.js')});
   await page.addScriptTag({path:path.join(root,'evil-kinoshita.js')});
   await page.addScriptTag({path:path.join(root,'santa-kinoshita.js')});
+  try {
   await page.waitForFunction(()=>Array.isArray(window.KINOSHITA_CHARACTER_ROSTER)&&window.KINOSHITA_CHARACTER_ID_AUDIT?.phase==='final-runtime-roster'&&window.KINOSHITA_CHARACTER_ID_AUDIT.total===cards.length&&cards.some(c=>c&&c.name==='悪の木下')&&cards[cards.length-1]?.name==='サンタ木下',null,{timeout:15000});
+  } catch(error) {
+    const state=await page.evaluate(()=>({cards:typeof cards==='undefined'?null:cards.length,last:typeof cards==='undefined'?null:cards[cards.length-1]?.name,hasAudit:!!window.KINOSHITA_CHARACTER_ID_AUDIT,audit:window.KINOSHITA_CHARACTER_ID_AUDIT?{phase:window.KINOSHITA_CHARACTER_ID_AUDIT.phase,total:window.KINOSHITA_CHARACTER_ID_AUDIT.total}:null,hasEvil:typeof cards!=='undefined'&&cards.some(c=>c?.name==='悪の木下')}));
+    throw new Error('Runtime roster wait failed: '+JSON.stringify({state,browserErrors})+'; '+error);
+  }
   const baseballStageAudit=await page.evaluate(()=>{
     const stage=eventStages.find(item=>item?.name==='狂乱の木下(野球)降臨');
     const boss=enemyTypes['狂乱の木下(野球)'];
