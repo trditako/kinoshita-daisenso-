@@ -2,7 +2,7 @@
 'use strict';
 if (window.__SANTA_KINOSHITA_V1__) return;
 window.__SANTA_KINOSHITA_V1__ = true;
-if (!Array.isArray(window.cards)) return;
+if (typeof cards === 'undefined' || !Array.isArray(cards)) return;
 
 const NAME = 'サンタ木下';
 const SNOWMAN = '雪だるま';
@@ -151,7 +151,11 @@ const originalEnemyAttackTarget = window.enemyAttackTarget;
 if (typeof originalEnemyAttackTarget === 'function') {
   window.enemyAttackTarget = function(enemy, target, enemyAbility, time, sealed) {
     const before = Number(target?.hp||0);
-    const result = originalEnemyAttackTarget.apply(this, arguments);
+    const originalAtk = Number(enemy?.atk||0);
+    if (target?.name === NAME && enemy) enemy.atk = originalAtk * 0.5;
+    let result;
+    try { result = originalEnemyAttackTarget.apply(this, arguments); }
+    finally { if (enemy) enemy.atk = originalAtk; }
     capAndResolveSantaHit(target, before, enemy);
     if (target?.name === SNOWMAN && alive(enemy) && Math.random() < 0.5) {
       enemy.attackDownUntil = Math.max(Number(enemy.attackDownUntil||0), now() + 3);
@@ -164,7 +168,7 @@ if (typeof originalEnemyAttackTarget === 'function') {
 function addSummon(data) {
   if (!Array.isArray(units) || typeof renderUnitElement !== 'function') return;
   const unit = {
-    ...data, id: 'santa-' + Date.now() + '-' + Math.random(), x: data.x,
+    ...data, id: Date.now() + Math.random(), x: data.x,
     cd: 0.1, state:'move', isEnemy:false, owner:'local', cardIndex:-1,
     hp:data.maxhp, ability:data.ability||{}, kbRemaining:data.kb, target:null
   };
@@ -202,7 +206,7 @@ function grantGift(santa) {
     santa.santaSwordUntil = t + 7;
     santa.icon = '⚔️🎅⚔️';
     if (santa.el) santa.el.querySelector('.unitNameLabel')?.replaceChildren(document.createTextNode(NAME + ' ⚔️'));
-    setTimeout(() => { if (alive(santa) && now() >= santa.santaSwordUntil) { santa.icon='🎅'; if(santa.el){const face=santa.el.children[3];if(face)face.textContent='🎅';} } }, 7100);
+    setTimeout(() => { if (alive(santa) && now() >= santa.santaSwordUntil) { santa.icon='🎅'; if(santa.el){const face=santa.el.children[2];if(face)face.textContent='🎅';} } }, 7100);
     setMark(santa,'⚔️','二刀流：追加ダメージ100%',7,'santaGift');
   } else if (gift === 'tree') {
     placeTree(santa);
