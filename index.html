@@ -2343,9 +2343,12 @@ function applySkillTreeEffect(ability,profile){
  if(e.damageReduce){const old=ability.damageReduce||{},next=e.damageReduce;ability.damageReduce={chance:Math.min(1,Number(old.chance||0)+Number(next.chance||0)),factor:Math.min(Number(old.factor??1),Number(next.factor??1))};}
  return ability;
 }
+function santaFormationActive(){return formation.some(i=>Number.isInteger(i)&&hasCharacter(i)&&cards[i]?.name==='サンタ木下');}
+function santaFormationFactor(i){if(!santaFormationActive())return 1;const c=activeCard(i)||cards[i];if(!c||c.rarity==='UR'||c.rarity==='ウルトラレア')return 1;const n=formation.filter(j=>Number.isInteger(j)&&hasCharacter(j)&&['UR','ウルトラレア'].includes((activeCard(j)||cards[j])?.rarity)).length;return 1+Math.min(.5,n*.1);}
 function statAt(i,key){
  const c=activeCard(i)||cards[i],lv=charLevel[i]||1,growth={hp:1.04,atk:1.04},rankMul=rankPowerMultiplier(),weakMul=seasonWeakMultiplier(i),tree=skillTreeFor(i);
  if(key==='cost')return c[key];
+ const santaFactor=santaFormationFactor(i);
  if(key==='range'||key==='spd'||key==='interval'||key==='recharge'){
   let v=Number(c[key]||0);
   if(rankMode&&key==='range')v*=rankMul*weakMul;else if(rankMode&&key==='spd')v*=rankMul*weakMul;else if(rankMode&&key==='interval')v/=rankMul*weakMul;
@@ -2354,13 +2357,13 @@ function statAt(i,key){
   if(key==='spd'&&tree.ability1)v*=1+Number(SKILL_TREE_ABILITY_PROFILES[i]?.[0]?.effect?.spdBonus||0);
   if(key==='interval')v*=Math.max(.55,1-tree.interval*.04);
   if(key==='recharge')v*=Math.max(.55,1-tree.recharge*.05);
-  return Math.round(v*100)/100;
+  return Math.round((key==='interval'||key==='recharge'?v/santaFactor:v*santaFactor)*100)/100;
  }
  let v=KinoshitaBattleCore.scaleLevelStat(c[key],lv,growth[key]||1);
  if(rankMode&&(key==='hp'||key==='atk'))v*=rankMul*weakMul;
  if(key==='hp')v*=1+tree.hp*.05;
  if(key==='atk')v*=1+tree.atk*.05;
- return Math.round(v*100)/100;
+ return Math.round(v*santaFactor*100)/100;
 }
 function xpNeed(i){const lv=Math.max(1,Number(charLevel[i]||1));return Math.round(250*lv*Math.pow(1+lv/10,2.5));}
 function abilityText(i){return cards[i]?.ability?.name||"なし";}
@@ -2379,6 +2382,7 @@ function damageAgainst(u,target,baseAtk){
  if(u)u._lastDamageCritical=resolved.critical;
  if(target?.metal){if(baseball){const critical=resolved.critical?Number(ability.criticalMultiplier||2):1;return Math.max(1,Math.round(Number(resolved.effectiveAttack||attackBase||u.atk||1)*critical*Number(baseball.damageDealtMultiplier||1)));}return resolved.damage;}
  let mult=baseball?Number(baseball.damageDealtMultiplier||1):1;
+ if(u?.name==='サンタ木下'&&!sealed){mult*=5;if(Number(target?.barrier||0)>0||Number(target?.powerShield||0)>0||Number(target?.mythBarrier||0)>0)mult*=7;}
  if(ability.cosmicFormationBonus&&units.includes(u)){
   const cosmicCount=formation.filter(i=>{const c=activeCard(i)||cards[i];return !!c&&(c.trait==='宇宙'||allyTraits[c.name]==='宇宙');}).length;
   mult*=1+Math.min(Number(ability.cosmicFormationBonus.maxBonus||1),cosmicCount*Number(ability.cosmicFormationBonus.perUnit||.15));
@@ -2593,7 +2597,7 @@ function applyFrogAbility(target){
    setStatusMark(target,'⬇️','攻撃力99%低下',3,'attackDown');
  }
 }
-function hasAbilityFlag(entity,flag){return !!(entity&&(entity[flag]||entity.ability?.[flag]||(entity.isEnemy&&muscleEnemyAuraActive()&&['waveImmune','stopImmune','knockbackImmune','surgeImmune'].includes(flag))));}
+function hasAbilityFlag(entity,flag){return !!(entity&&((!entity.isEnemy&&santaFormationActive()&&['waveImmune','curseImmune','surgeImmune'].includes(flag))||entity[flag]||entity.ability?.[flag]||(entity.isEnemy&&muscleEnemyAuraActive()&&['waveImmune','stopImmune','knockbackImmune','surgeImmune'].includes(flag))));}
 function entityHasTrait(entity,trait){return KinoshitaBattleCore.hasTrait(entity,trait);}
 function entityTraitMatch(entity,traits){return KinoshitaBattleCore.matchesTrait(entity,traits);}
 function traitTableMatches(table,entity){return KinoshitaBattleCore.tableMatches(table,entity);}
@@ -2899,6 +2903,7 @@ function hit(target,damage,source,abilitySource){
  if(target.isEnemy&&target.ability?.mythologyV2){const pre=mythologyV2PreHit(target,dealt,source,!!baseballKinoshitaData(source));if(pre?.handled)return 0;dealt=Number(pre?.damage??dealt);}const iceTarget=target.ability?.iceWyvern;if(iceTarget&&!baseballKinoshitaData(source)){const iceResolution=KinoshitaBattleCore.resolveIceWyvernIncomingDamage({attacker:source,target,damage:dealt});dealt=iceResolution.damage;if(source&&iceResolution.mythologyAttacker){source.healingDisabledUntil=KinoshitaBattleCore.now()/1000+3;setStatusMark(source,'🚫','回復不能',3,'iceHealBlock');source.killAttackStacks=0;source.muscleKillStacks=0;source.muscleRightBonusAtk=0;source.mythSoulAtkFactor=1;if(source.iceWyvernBaseAtk)source.atk=Number(source.iceWyvernBaseAtk);if(source.iceWyvernBaseSpd)source.spd=Number(source.iceWyvernBaseSpd);if(source.iceWyvernBaseInterval)source.interval=Number(source.iceWyvernBaseInterval);setStatusMark(source,'❄️','神話能力強化解除',3,'iceWyvernReset');}}
  const angelGodTarget=!target.isEnemy&&target.name==='天使神:木下';
  if(target.name==='MiraiK'&&source?.isEnemy&&!baseballKinoshitaData(source))dealt=miraiKLimitDamage(target,source,dealt);
+ if(!target.isEnemy&&target.name==='サンタ木下'&&source?.isEnemy&&!isAbilitySealed(target))dealt*=.5;
  if(!baseballKinoshitaData(source)){dealt=haifuPrepareDamage(target,source,dealt);dealt=muscleInterceptLeftHandDamage(target,dealt,KinoshitaBattleCore.now()/1000);dealt=muscleMitigateIncoming(target,dealt);}dealt*=baseballKinoshitaDamageFactor(target);
  if(target.name==='ノヴァ木下'&&!baseballKinoshitaData(source))dealt=Math.min(dealt,Math.max(1,target.maxhp*.25));
  if(angelGodTarget&&source?.isEnemy&&!baseballKinoshitaData(source)){if(target.hp>=target.maxhp*.4)dealt*=.65;if(entityTraitMatch(source,['古代','赤','黒','浮','神話']))dealt*=.8;dealt=Math.min(dealt,Math.max(1,target.maxhp*.15));}
@@ -2919,6 +2924,10 @@ function hit(target,damage,source,abilitySource){
  if(iceTarget&&actualHealthDamage>0){if(source&&entityHasTrait(source,'神話')&&abilitySource&&abilitySource!==source&&Number(iceTarget.skillReflect||0)>0)hit(source,Math.max(1,Math.round(actualHealthDamage*Number(iceTarget.skillReflect))),target,{reflectBounce:true});const iceGrowth=KinoshitaBattleCore.resolveIceWyvernAfterHit({target,attacker:source,actualDamage:actualHealthDamage});if(iceGrowth.applied){target.hp=iceGrowth.hp;target.maxhp=iceGrowth.maxHp;target.atk=iceGrowth.atk;target.spd=iceGrowth.spd;target.range=iceGrowth.range;target.interval=iceGrowth.interval;target.iceDamageStacks=iceGrowth.iceDamageStacks;target.iceWyvernBaseStats=iceGrowth.iceWyvernBaseStats;target.iceWyvernAppliedGrowth=iceGrowth.iceWyvernAppliedGrowth;setStatusMark(target,'❄️','被弾成長 +'+Math.round((iceGrowth.growth-1)*100)+'%',999999,'iceWyvernGrowth');}}muscleAfterDamage(target,actualHealthDamage,source,abilitySource,KinoshitaBattleCore.now()/1000);const targetBaseball=baseballKinoshitaData(target);if(targetBaseball&&actualHealthDamage>0){target.baseballPreviousDamageBonus=actualHealthDamage;const heal=Math.round(actualHealthDamage*Number(targetBaseball.healDamageRatio||0));if(heal>0)target.hp=Math.min(target.maxhp,target.hp+heal);if(source&&Number(targetBaseball.reflectDamageRatio||0)>0&&!abilitySource?.baseballReflect){const reflected=Math.max(1,Math.round(actualHealthDamage*Number(targetBaseball.reflectDamageRatio||0)));hit(source,reflected,target,{baseballReflect:true});}}if(target.hp<=0&&source?.name==='狂乱のマッチョ木下')muscleOnKill(source);
  if(target.isEnemy&&target.ability?.reflectDamage&&source&&!source.isEnemy&&!source.ability?.reflectImmune&&!abilitySource?.reflectBounce&&actualHealthDamage>0){const reflected=Math.max(1,Math.round(actualHealthDamage*Number(target.ability.reflectDamage||0)));if(reflected>0){if(target.name==='狂乱の強化木下'){source.hp=Math.max(0,Number(source.hp||0)-reflected);if(source.el){const hpBar=source.hpFillEl;if(hpBar)hpBar.style.width=Math.max(0,source.hp/Math.max(1,source.maxhp||1)*100)+'%';const hpLabel=source.el.querySelector('.hpLabel');if(hpLabel)hpLabel.textContent=Math.ceil(source.hp).toLocaleString()+' / '+Math.ceil(source.maxhp||0).toLocaleString();}if(source.hp<=0)removeUnit(source);}else hit(source,reflected,target,{reflectBounce:true});}}
  if(angelGodTarget&&target.hp<=0&&!target.angelGodRevived){target.angelGodRevived=true;const previousMaxHp=Math.max(1,Number(target.maxhp||1)),previousAtk=Math.max(1,Number(target.atk||1));target.maxhp=previousAtk;target.hp=target.maxhp;target.atk=previousMaxHp;target.angelGodBaseAtk=target.atk;target.angelGodAttackStacks=0;target.angelGodReviveStatSwap={previousMaxHp,previousAtk,newMaxHp:target.maxhp,newAtk:target.atk};if(target.el){const hpBar=target.hpFillEl;if(hpBar)hpBar.style.width='100%';const hpText=target.el.querySelector('.hpLabel');if(hpText)hpText.textContent=Math.ceil(target.hp).toLocaleString()+' / '+Math.ceil(target.maxhp).toLocaleString();}setStatusMark(target,'👼','復活済み：HP '+Number(target.hp).toLocaleString()+' / '+Number(target.maxhp).toLocaleString('ja-JP')+'・攻撃力 '+Number(target.atk).toLocaleString(),999999,'angelGodRevive');popup('👼 天使神の復活！ HP・攻撃力を入れ替え、HP100%で復活',target.x,90,'criticalPop');}
+ if(!target.isEnemy&&target.name==='サンタ木下'&&!isAbilitySealed(target)&&source?.isEnemy&&actualHealthDamage>0&&entityTraitMatch(source,['天使','神話','氷'])){
+ target.hp=Math.min(target.maxhp,target.hp+Math.round(actualHealthDamage*.75));
+ if(!abilitySource?.santaReflect)hit(source,Math.max(1,Math.round(actualHealthDamage*.5)),target,{santaReflect:true});
+ }
  if(angelGodTarget&&actualHealthDamage>0&&target.hp>0){target.hp=Math.min(target.maxhp,target.hp+Math.round(actualHealthDamage*.15));if(source?.isEnemy&&before>=targetMaxHpBefore*.4){const reflected=Math.max(1,Math.round(actualHealthDamage*.15));hit(source,reflected,target,{angelGodReflection:true});}}
  if(!target.isEnemy&&target.hp<=0&&target.ability?.causalityReversal&&!target.causalityReversed){target.causalityReversed=true;target.hp=Math.max(1,Math.min(target.maxhp,Math.round(target.maxhp*Number(target.ability.causalityReversal.heal??target.ability.causalityReversal.revivePercent??.4))));target.causalityInvulnUntil=KinoshitaBattleCore.now()/1000+Number(target.ability.causalityReversal.invulnerable||3);popup('⏳ 因果反転！',target.x,90,'criticalPop');}
  if(target.el){target.el.classList.remove('hit');target.el.classList.add('hit');setTimeout(()=>target.el?.classList.remove('hit'),170);}
