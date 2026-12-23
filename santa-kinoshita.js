@@ -101,7 +101,6 @@ if (typeof originalDamageAgainst === 'function') {
   window.damageAgainst = function(source, target, baseAttack) {
     let damage = originalDamageAgainst.apply(this, arguments);
     if (source?.name === NAME && alive(source)) {
-      damage *= 5;
       if (Number(target?.barrier||0) > 0 || Number(target?.powerShield||0) > 0 || Number(target?.mythBarrier||0) > 0) damage *= 7;
       if (Number(source.santaSwordUntil||0) > now()) damage *= 2;
     }
@@ -151,11 +150,7 @@ const originalEnemyAttackTarget = window.enemyAttackTarget;
 if (typeof originalEnemyAttackTarget === 'function') {
   window.enemyAttackTarget = function(enemy, target, enemyAbility, time, sealed) {
     const before = Number(target?.hp||0);
-    const originalAtk = Number(enemy?.atk||0);
-    if (target?.name === NAME && enemy) enemy.atk = originalAtk * 0.5;
-    let result;
-    try { result = originalEnemyAttackTarget.apply(this, arguments); }
-    finally { if (enemy) enemy.atk = originalAtk; }
+    const result = originalEnemyAttackTarget.apply(this, arguments);
     capAndResolveSantaHit(target, before, enemy);
     if (target?.name === SNOWMAN && alive(enemy) && Math.random() < 0.5) {
       enemy.attackDownUntil = Math.max(Number(enemy.attackDownUntil||0), now() + 3);
