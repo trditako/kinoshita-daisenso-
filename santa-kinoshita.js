@@ -179,7 +179,7 @@ function addSummon(data) {
 function placeTree(santa) {
   const hp = Math.max(1, Number(santa.maxhp||1) * 3);
   return addSummon({
-    name:'クリスマスツリー', icon:'🎄', cost:0, maxhp:hp, hp, atk:0, range:0,
+    name:'クリスマスツリー', icon:'🎄', cost:0, maxhp:hp, hp, atk:0, range:-1000,
     spd:0, interval:9999, recharge:9999, motion:'super', attackType:'single',
     kb:1, trait:'無', isSantaTree:true, santaTreeOwner:santa.id, x:Number(santa.x||0),
     ability:{curseImmune:true,stopImmune:true,slowImmune:true}
@@ -205,7 +205,7 @@ function grantGift(santa) {
   if (gift === 'sword') {
     santa.santaSwordUntil = t + 7;
     santa.icon = '⚔️🎅⚔️';
-    if (santa.el) santa.el.querySelector('.unitNameLabel')?.replaceChildren(document.createTextNode(NAME + ' ⚔️'));
+    if (santa.el) { santa.el.querySelector('.unitNameLabel')?.replaceChildren(document.createTextNode(NAME + ' ⚔️')); const face=santa.el.children[2]; if(face)face.textContent='⚔️🎅⚔️'; }
     setTimeout(() => { if (alive(santa) && now() >= santa.santaSwordUntil) { santa.icon='🎅'; if(santa.el){const face=santa.el.children[2];if(face)face.textContent='🎅';} } }, 7100);
     setMark(santa,'⚔️','二刀流：追加ダメージ100%',7,'santaGift');
   } else if (gift === 'tree') {
