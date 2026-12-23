@@ -5918,5 +5918,65 @@
       "waveReflect": true
     },
     "id": 130
+  },
+  {
+    "id": 131,
+    "name": "サンタ木下",
+    "cost": 1999,
+    "hp": 95888,
+    "atk": 9500,
+    "range": 220,
+    "spd": 1.3,
+    "interval": 0.8,
+    "recharge": 60,
+    "icon": "🎅",
+    "motion": "super",
+    "attackType": "area",
+    "kb": 3,
+    "trait": "赤・氷",
+    "rarity": "LR",
+    "series": "特別真髄",
+    "specialReward": true,
+    "ability": {
+      "name": "聖夜の贈り物",
+      "desc": "1回の被ダメージは最大HPの10%まで。全属性からの被ダメージ50%軽減、全属性へ5倍ダメージ。シールド所持者へ7倍ダメージ。天使・神話・氷属性から受けたHPダメージの75%を回復し、50%を反射。呪い・波動無効。編成中UR1体につきUR以外の味方全ステータス+10%（最大+50%）。編成中は味方全員が波動・呪い・烈波無効。上段出撃中に木下マネー2,000でプレゼントを使用（CT10秒、同じプレゼントは連続しない）。",
+      "santaKinoshita": true,
+      "damageCap": 0.1,
+      "resist": {
+        "*": 0.5
+      },
+      "strong": {
+        "*": 5
+      },
+      "curseImmune": true,
+      "waveImmune": true,
+      "surgeImmune": true
+    },
+    "skills": [
+      {
+        "id": "santa_sword",
+        "name": "二刀流",
+        "description": "おもちゃの剣。7秒間、攻撃対象に通常ダメージと同量の追加ダメージ。",
+        "trigger": "プレゼント"
+      },
+      {
+        "id": "santa_tree",
+        "name": "クリスマスツリー",
+        "description": "現在位置にHPが自身の最大HPの3倍の障害物を設置。敵は破壊するまで通過できず、ツリーを攻撃対象にする。",
+        "trigger": "プレゼント"
+      },
+      {
+        "id": "santa_gingerbread",
+        "name": "ジンジャーブレッド",
+        "description": "味方全員をそれぞれの最大HPの15%回復。",
+        "trigger": "プレゼント"
+      },
+      {
+        "id": "santa_snowman",
+        "name": "雪だるま",
+        "description": "雪だるまを召喚。",
+        "trigger": "プレゼント"
+      }
+    ]
   }
 ]
